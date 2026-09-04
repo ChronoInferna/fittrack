@@ -69,5 +69,4 @@ Testing/
 .cache/
 
 # Clion generated files
-.idea
 cmake-build*

@@ -3,8 +3,7 @@ cmake_minimum_required(VERSION 3.28)
 set(CMAKE_CXX_STANDARD 26)
 
 #Compilation options
-#While emscripten can detect some compilers, emscripten isn't one of them
-#This is my current solution. Enable the one you are building.
+#Enable the option for the build you are making.
 
 option( fittrack_BUILD_BACKEND
         "Build the backend. Values: { ON, OFF }."
@@ -33,20 +32,20 @@ if (fittrack_BUILD_BACKEND)
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
 
-    #[[
-    target_sources(
-            fittrack_backend
-            PUBLIC
-            FILE_SET HEADERS
-            BASE_DIRS
-            "${CMAKE_CURRENT_SOURCE_DIR}/include"
-            "${CMAKE_CURRENT_BINARY_DIR}/include"
-    )
-    #]]
-
     add_executable(fittrack_backend
             src/fittrack/backend/backend.cpp
     )
+
+    #[[
+    target_sources(
+        fittrack_backend
+        PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_BINARY_DIR}/include"
+    )
+    #]]
 
     set_target_properties(
             fittrack_backend
@@ -72,14 +71,15 @@ if (fittrack_BUILD_FRONTEND)
             VERSION 0.1.0
     )
 
-    #emscripten automatically generates an html page if the output is set to .html
-    #TODO create a webpage that doesn't have the emscripten watermark
-    set(CMAKE_EXECUTABLE_SUFFIX ".html")
+    find_package(Qt6 REQUIRED COMPONENTS Core)
 
-    add_executable(fittrack_frontend
+    qt_standard_project_setup()
+
+    qt_add_executable(fittrack_frontend
             src/fittrack/frontend/frontend.cpp
     )
 
+    target_link_libraries(fittrack_frontend PRIVATE Qt6::Core)
 
     set_target_properties(
             fittrack_frontend
