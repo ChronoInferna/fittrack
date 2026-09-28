@@ -18,6 +18,5 @@ EM_JS(void, test_alert, (), {
 });
 
 int main(int argc, char** argv) {
-  qDebug() << "hello world 1\n";
-  test_alert();
+  qDebug() << "hello world with conan\n";
 }
