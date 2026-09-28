@@ -12,12 +12,5 @@ QWindow* window = nullptr;
 AppWidget* appWidget = nullptr;
 
 int main(int argc, char** argv) {
-
-  app = new QApplication(argc, argv);
-  window = new QWindow();
-
-  appWidget = new AppWidget();
-  appWidget->show();
-
-  return 0;
+  qDebug() << "hello world with conan\n";
 }

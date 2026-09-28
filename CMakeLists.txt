@@ -75,10 +75,9 @@ endif()
 if (fittrack_BUILD_FRONTEND)
 
     project(
-        fittrack_frontend
-        DESCRIPTION
-        LANGUAGES CXX
-        VERSION 0.1.0
+            fittrack_frontend
+            LANGUAGES CXX
+            VERSION 0.1.0
     )
 
     #Emsdk doesn't need to be imported

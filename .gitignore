@@ -63,7 +63,7 @@ vcpkg_installed/
 
 # conan
 CMakeUserPresets.json
-conandata.yml
+conan_provider.cmake
 
 # debug information files
 *.dwo
