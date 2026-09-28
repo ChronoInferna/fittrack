@@ -63,7 +63,6 @@ if (fittrack_BUILD_FRONTEND)
 
     project(
             fittrack_frontend
-            DESCRIPTION
             LANGUAGES CXX
             VERSION 0.1.0
     )

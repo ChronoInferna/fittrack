@@ -61,6 +61,10 @@ compile_commands.json
 # vcpkg
 vcpkg_installed/
 
+# conan
+CMakeUserPresets.json
+conan_provider.cmake
+
 # debug information files
 *.dwo
 

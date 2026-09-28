@@ -1,7 +1,8 @@
 from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps
 
-
+#conan w/ clion tutorial
+#https://github.com/conan-io/conan-clion-plugin#using-the-plugin
 class fittrackRecipe(ConanFile):
     name = "fittrack"
     version = "0.1.0"
@@ -9,6 +10,10 @@ class fittrackRecipe(ConanFile):
 
     def layout(self):
         cmake_layout(self)
+
+    def package_info(self):
+        f = "C:/Qt/6.11.2/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake"
+        self.conf_info.define("tools.cmake.cmaketoolchain:user_toolchain", [f])
 
     def generate(self):
         deps = CMakeDeps(self)

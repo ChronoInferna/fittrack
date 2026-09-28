@@ -5,5 +5,5 @@
 #include <Qdebug>
 
 int main(int argc, char** argv) {
-  qDebug() << "hello world\n";
+  qDebug() << "hello world with conan\n";
 }
