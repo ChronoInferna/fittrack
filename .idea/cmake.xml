@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CMakeSharedSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug-Emscriptem" ENABLED="true" CONFIG_NAME="Debug" TOOLCHAIN_NAME="Emscriptem" GENERATION_OPTIONS="-Dfittrack_BUILD_FRONTEND=&quot;ON&quot; -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=&quot;C:/Qt/6.11.2/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake&quot; -DCMAKE_TOOLCHAIN_FILE=C:\Users\dougl\.vcpkg-clion\vcpkg\scripts\buildsystems\vcpkg.cmake" />
+      <configuration PROFILE_NAME="Release-Emscriptem" ENABLED="true" CONFIG_NAME="Release" TOOLCHAIN_NAME="Emscriptem" GENERATION_OPTIONS="-Dfittrack_BUILD_FRONTEND=&quot;ON&quot; -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=&quot;C:/Qt/6.11.2/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake&quot; -DVCPKG_TARGET_TRIPLET=&quot;wasm32-emscripten&quot; -DCMAKE_TOOLCHAIN_FILE=C:\Users\dougl\.vcpkg-clion\vcpkg\scripts\buildsystems\vcpkg.cmake" />
+      <configuration PROFILE_NAME="Debug-Backend" ENABLED="true" CONFIG_NAME="Debug" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot;" />
+      <configuration PROFILE_NAME="Release-Backend" ENABLED="true" CONFIG_NAME="Release" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot;" />
+    </configurations>
+  </component>
+</project>
