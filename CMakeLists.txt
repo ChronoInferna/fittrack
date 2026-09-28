@@ -5,18 +5,23 @@ set(CMAKE_CXX_STANDARD 23)
 # Compilation options
 # Enable the option for the build you are making.
 
-option( fittrack_BUILD_BACKEND
-        "Build the backend. Values: { ON, OFF }."
-        OFF
+option(fittrack_BUILD_BACKEND
+    "Build the backend.
+    Values: { ON, OFF }."
+    OFF
 )
-option( fittrack_BUILD_FRONTEND
-        "Build the frontend. Expects an emscripten build environment. Values: { ON, OFF }."
-        OFF
+option(fittrack_BUILD_FRONTEND
+    "Build the frontend.
+    Expects an emscripten build environment.
+    Values: { ON, OFF }."
+    OFF
 )
 option(
-        fittrack_BUILD_TESTS
-        "Enable building tests and test infrastructure. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."
-        ${PROJECT_IS_TOP_LEVEL}
+    fittrack_BUILD_TESTS
+    "Enable building tests and test infrastructure.
+    Default: ${PROJECT_IS_TOP_LEVEL}.
+    Values: { ON, OFF }."
+    ${PROJECT_IS_TOP_LEVEL}
 )
 
 if (fittrack_BUILD_BACKEND)
@@ -35,8 +40,10 @@ if (fittrack_BUILD_BACKEND)
     )
 
     find_package(libpqxx)
+    find_package(Drogon)
     target_link_libraries(fittrack_backend
-            PRIVATE
+        PRIVATE
+            Drogon::Drogon
             libpqxx::pqxx
     )
 
@@ -68,9 +75,10 @@ endif()
 if (fittrack_BUILD_FRONTEND)
 
     project(
-            fittrack_frontend
-            LANGUAGES CXX
-            VERSION 0.1.0
+        fittrack_frontend
+        DESCRIPTION
+        LANGUAGES CXX
+        VERSION 0.1.0
     )
 
     #Emsdk doesn't need to be imported
@@ -93,7 +101,7 @@ if (fittrack_BUILD_FRONTEND)
     )
 
     set_target_properties(
-            fittrack_frontend
-            PROPERTIES VERIFY_INTERFACE_HEADER_SETS ${PROJECT_IS_TOP_LEVEL}
+        fittrack_frontend
+        PROPERTIES VERIFY_INTERFACE_HEADER_SETS ${PROJECT_IS_TOP_LEVEL}
     )
 endif()

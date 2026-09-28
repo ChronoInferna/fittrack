@@ -11,6 +11,11 @@ class fittrackRecipe(ConanFile):
     version = "0.1.0"
     settings = "os", "compiler", "build_type", "arch"
 
+    requires = (
+        "libpqxx/8.0.2",
+        "drogon/1.9.13",
+    )
+
     def layout(self):
         cmake_layout(self)
 
