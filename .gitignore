@@ -64,6 +64,8 @@ vcpkg_installed/
 # conan
 CMakeUserPresets.json
 conan_provider.cmake
+conan_config.txt
+conandata.yml
 
 #copied files for frontend/backend only builds
 backend/CMakePresets.json
