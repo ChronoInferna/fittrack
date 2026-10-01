@@ -82,7 +82,7 @@ if (fittrack_BUILD_FRONTEND)
 
     #Emsdk doesn't need to be imported
     #Qt probably does that on its own
-    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
+    find_package(Qt6 REQUIRED COMPONENTS Core)
 
     qt_standard_project_setup()
 
@@ -95,8 +95,6 @@ if (fittrack_BUILD_FRONTEND)
     target_link_libraries(fittrack_frontend
             PRIVATE
             Qt6::Core
-            Qt6::Widgets
-            Qt6::Gui
     )
 
     set_target_properties(

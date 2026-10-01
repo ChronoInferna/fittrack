@@ -4,8 +4,8 @@
     <configurations>
       <configuration PROFILE_NAME="Debug-Emscriptem" ENABLED="true" CONFIG_NAME="Debug" TOOLCHAIN_NAME="Emscriptem" GENERATION_OPTIONS="-Dfittrack_BUILD_FRONTEND=&quot;ON&quot; -DCMAKE_TOOLCHAIN_FILE=&quot;C:/Qt/6.11.2/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
       <configuration PROFILE_NAME="Release-Emscriptem" ENABLED="true" CONFIG_NAME="Release" TOOLCHAIN_NAME="Emscriptem" GENERATION_OPTIONS="-Dfittrack_BUILD_FRONTEND=&quot;ON&quot; -DCMAKE_TOOLCHAIN_FILE=&quot;C:/Qt/6.11.2/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
-      <configuration PROFILE_NAME="Debug-Backend" ENABLED="true" CONFIG_NAME="Debug" TOOLCHAIN_NAME="MinGW" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
-      <configuration PROFILE_NAME="Release-Backend" ENABLED="true" CONFIG_NAME="Release" TOOLCHAIN_NAME="MinGW" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
+      <configuration PROFILE_NAME="Debug-Backend" ENABLED="true" CONFIG_NAME="Debug" TOOLCHAIN_NAME="Export" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
+      <configuration PROFILE_NAME="Release-Backend" ENABLED="true" CONFIG_NAME="Release" TOOLCHAIN_NAME="Export" GENERATION_OPTIONS="-Dfittrack_BUILD_BACKEND=&quot;ON&quot; -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=&quot;conan_provider.cmake&quot;" />
     </configurations>
   </component>
 </project>
