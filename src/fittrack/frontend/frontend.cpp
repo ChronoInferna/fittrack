@@ -12,5 +12,6 @@ EM_JS(void, test_alert, (), {
 
 int main(int argc, char** argv) {
   qDebug() << "hello world 1\n";
+  qDebug() << "test 3";
   test_alert();
 }
