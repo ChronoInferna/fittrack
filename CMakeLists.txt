@@ -34,6 +34,12 @@ if (fittrack_BUILD_BACKEND)
             src/fittrack/backend/backend.cpp
     )
 
+    find_package(libpqxx)
+    target_link_libraries(fittrack_backend
+            PRIVATE
+            libpqxx::pqxx
+    )
+
     #[[
     target_sources(
         fittrack_backend
@@ -63,11 +69,12 @@ if (fittrack_BUILD_FRONTEND)
 
     project(
             fittrack_frontend
-            DESCRIPTION
             LANGUAGES CXX
             VERSION 0.1.0
     )
 
+    #Emsdk doesn't need to be imported
+    #Qt probably does that on its own
     find_package(Qt6 REQUIRED COMPONENTS Core)
 
     qt_standard_project_setup()
@@ -76,7 +83,10 @@ if (fittrack_BUILD_FRONTEND)
             src/fittrack/frontend/frontend.cpp
     )
 
-    target_link_libraries(fittrack_frontend PRIVATE Qt6::Core)
+    target_link_libraries(fittrack_frontend
+            PRIVATE
+            Qt6::Core
+    )
 
     set_target_properties(
             fittrack_frontend

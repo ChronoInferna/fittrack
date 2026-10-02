@@ -1,9 +1,16 @@
 
 #include <cstdio>
 
+#include <emscripten.h>
+
 #include <Qt>
 #include <Qdebug>
 
+EM_JS(void, test_alert, (), {
+  alert('hi from js');
+});
+
 int main(int argc, char** argv) {
-  qDebug() << "hello world\n";
+  qDebug() << "hello world 1\n";
+  test_alert();
 }
