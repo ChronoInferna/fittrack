@@ -39,6 +39,11 @@ jobs:
             c_compiler: emcc
             cpp_compiler: em++
             use_ctest: false
+        exclude:
+          - c_compiler: gcc
+            use_ctest: false
+          - c_compiler: emcc
+            use_ctest: true
 
     steps:
     - uses: actions/checkout@v4
