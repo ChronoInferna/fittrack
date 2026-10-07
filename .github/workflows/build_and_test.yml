@@ -35,6 +35,7 @@ jobs:
             cpp_compiler: g++
             native: true
             wasm: false
+            additional_commands: -Dfittrack_BUILD_BACKEND="ON" -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="conan_provider.cmake"
           #- os: ubuntu-latest
           #  c_compiler: emcc
           #  cpp_compiler: em++
@@ -163,12 +164,14 @@ jobs:
         DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        ${{ matrix.additional_commands }}
         S ${{ github.workspace }}
         
         cmake -B ${{ steps.strings.outputs.build-output-dir }}
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        ${{ matrix.additional_commands }}
         -S ${{ github.workspace }}
 
     - name: Read CMakeCache
