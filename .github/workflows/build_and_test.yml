@@ -3,15 +3,15 @@
 
 name: Build and Test Frontend and Backend
 
-env:
-  QT_ROOT_DIR = dummy
-
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
 
+env:
+  QT_ROOT_DIR: dummy
+  
 jobs:
   build:
     runs-on: ${{ matrix.os }}
