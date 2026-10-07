@@ -1,17 +1,23 @@
 
-#include <cstdio>
-
 #include <emscripten.h>
 
 #include <Qt>
-#include <Qdebug>
+#include <QApplication>
+#include <QWindow>
 
-EM_JS(void, test_alert, (), {
-  alert('hi from js');
-});
+#include "AppWidget.h"
+
+QApplication* app = nullptr;
+QWindow* window = nullptr;
+AppWidget* appWidget = nullptr;
 
 int main(int argc, char** argv) {
-  qDebug() << "hello world 1\n";
-  qDebug() << "test 3";
-  test_alert();
+
+  app = new QApplication(argc, argv);
+  window = new QWindow();
+
+  appWidget = new AppWidget();
+  appWidget->show();
+
+  return 0;
 }

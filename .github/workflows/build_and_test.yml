@@ -1,0 +1,205 @@
+# This starter workflow is for a CMake project running on multiple platforms. There is a different starter workflow if you just want a single platform.
+# See: https://github.com/actions/starter-workflows/blob/main/ci/cmake-single-platform.yml
+
+name: Build and Test Frontend and Backend
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  QT_ROOT_DIR: dummy
+  
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
+      fail-fast: true
+
+      # Set up a matrix to run the following 3 configurations:
+      # 1. <Windows, Release, latest MSVC compiler toolchain on the default runner image, default generator>
+      # 2. <Linux, Release, latest GCC compiler toolchain on the default runner image, default generator>
+      # 3. <Linux, Release, latest Clang compiler toolchain on the default runner image, default generator>
+      #
+      # To add more build types (Release, Debug, RelWithDebInfo, etc.) customize the build_type list.
+      matrix:
+        build_type: [Release]
+        c_compiler: [gcc, emcc]
+        include:
+          - os: ubuntu-latest
+            c_compiler: gcc
+            cpp_compiler: g++
+            native: true
+            wasm: false
+            additional_commands: -Dfittrack_BUILD_BACKEND="ON"
+          - os: ubuntu-latest
+            c_compiler: emcc
+            cpp_compiler: em++
+            native: false
+            wasm: true
+            additional_commands: -Dfittrack_BUILD_FRONTEND="ON"
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Qt
+      if: ${{ matrix.wasm }}
+      # You may pin to the exact commit or the version.
+      # uses: jurplel/install-qt-action@48d3ad6db93f3627c8ee7a0454bc6f3744f7e730
+      uses: jurplel/install-qt-action@v4.3.1
+      with:
+          # Directory to install Qt
+          #dir: # optional
+          # Version of Qt to install
+          version: 6.11.2
+          # Host platform
+          host: all_os
+          # Target platform for build
+          target: wasm
+          # Architecture for Windows/Android
+          arch: wasm_multithread
+          # Whether or not to install Qt dependencies on Linux
+          #install-deps: # optional, default is true
+          # Additional Qt modules to install
+          #modules: # optional
+          # Specify which Qt archive to install
+          #archives: # optional
+          # Whether or not to cache Qt automatically
+          #cache: # optional
+          # Cache key prefix for automatic cache
+          #cache-key-prefix: # optional, default is install-qt-action
+          # Whether or not to automatically run setup-python to find a valid python version.
+          #setup-python: # optional, default is true
+          # Qt tools to download -- specify comma-separated argument lists which are themselves separated by spaces: <tool_name>,<tool_version>,<tool_arch>
+          #tools: # optional
+          # When true, prepends directories of tools to PATH environment variable.
+          #add-tools-to-path: # optional, default is true
+          # Whether or not to set environment variables after running aqtinstall
+          #set-env: # optional, default is true
+          # Turns off installation of Qt. Useful for installing tools, source, documentation, or examples.
+          #no-qt-binaries: # optional
+          # Synonym for `no-qt-binaries`, used for backwards compatibility.
+          #tools-only: # optional
+          # Location to source aqtinstall from in case of issues
+          #aqtsource: # optional
+          # Version of aqtinstall to use in case of issues
+          #aqtversion: # optional, default is ==3.3.*
+          # Version of py7zr to use in case of issues
+          #py7zrversion: # optional, default is ==1.0.*
+          # Any extra arguments to append to the back
+          #extra: # optional
+          # Whether or not to install Qt source code.
+          #source: # optional
+          # Space-separated list of .7z source archives to install. Used to reduce download/image sizes.
+          #src-archives: # optional
+          # Whether or not to install Qt documentation.
+          #documentation: # optional
+          # Space-separated list of .7z docs archives to install. Used to reduce download/image sizes.
+          #doc-archives: # optional
+          # Space-separated list of additional documentation modules to install.
+          #doc-modules: # optional
+          # Whether or not to install Qt example code.
+          #examples: # optional
+          # Space-separated list of .7z example archives to install. Used to reduce download/image sizes.
+          #example-archives: # optional
+          # Space-separated list of additional example modules to install.
+          #example-modules: # optional
+          # Whether to use aqtinstall to install Qt using the official installer, requires email & pw
+          #use-official: # optional
+          # Your Qt email
+          #email: # optional, default is 
+          # Your Qt password
+          #pw: # optional, default is 
+
+    - name: Install Conan
+      id: conan
+      uses: turtlebrowser/get-conan@main
+      with:
+        version: 2.32.0
+
+    - name: Setup Emscripten toolchain
+      if: ${{ matrix.wasm }}
+   #   # You may pin to the exact commit or the version.
+      # uses: emscripten-core/setup-emsdk@4528d102f7230f0e7b276855c01ea1159be0e984
+      uses: emscripten-core/setup-emsdk@v16
+      with:
+        # Version emscripten to install
+        version: 4.0.7
+        # Version of emsdk to install (set if not the same as emscripten version)
+        #emsdk-version: # optional, default is 
+        # If true will not download any version of Emscripten. emsdk will still be added to PATH.
+        #no-install: # optional
+        # If true will not cache any downloads with tc.cacheDir.
+        #no-cache: # optional
+        # Directory to cache emsdk in. This folder will go under $GITHUB_HOME (I.e. build dir) and be cached using @actions/cache.
+        #actions-cache-folder: # optional, default is 
+        # Override the cache key. By default, it is `{Github workflow name}-{Emscripten version}-{OS type}-${CPU architecture}`.
+        #cache-key: # optional, default is 
+        # Fetch package information for all the new tools and SDK versions
+        #update: # optional
+        # Deprecated in favor of `update`.
+        #update-tags: # optional
+
+    - name: Set reusable strings
+      # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
+      id: strings
+      shell: bash
+      run: |
+        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+
+    - name: Setup Qt Toolchain
+      id: qtToolchain
+      shell: bash
+      #we make sure QT_ROOT_DIR exists before accessing it. A dummy value is set for case where qt isn't loaded
+      run: |
+        echo "qt-tool-comm=${{ case(matrix.native == true, '', format('-DCMAKE_TOOLCHAIN_FILE="{0}/lib/cmake/Qt6/qt.toolchain.cmake"', env.QT_ROOT_DIR)) }}" >>"$GITHUB_OUTPUT"
+      
+        
+      
+
+    - name: Configure CMake
+      # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
+      # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
+
+      run: >
+        echo B ${{ steps.strings.outputs.build-output-dir }}
+        DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
+        DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
+        DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        ${{ matrix.additional_commands }}
+        -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="conan_provider.cmake"
+        ${{ steps.qtToolchain.outputs.qt-tool-comm }}
+        S ${{ github.workspace }}
+        
+        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
+        -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
+        -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        ${{ matrix.additional_commands }}
+        -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="conan_provider.cmake"
+        ${{ steps.qtToolchain.outputs.qt-tool-comm }}
+        -S ${{ github.workspace }}
+        
+    - name: Build
+      # Build your program with the given configuration. Note that --config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
+      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config ${{ matrix.build_type }}
+
+    #for testing built page in the future: https://github.com/marketplace/actions/page-test-action
+    - name: Test
+      if: ${{ matrix.native }}
+      working-directory: ${{ steps.strings.outputs.build-output-dir }}
+      # Execute tests defined by the CMake configuration. Note that --build-config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
+      # See https://cmake.org/cmake/help/latest/manual/ctest.1.html for more detail
+      run: ctest --build-config ${{ matrix.build_type }}
+
+    - name: Web Test
+      uses: remarkablemark/page-test-action@v1 
+      if: ${{ matrix.wasm }}
+      with:
+       url: http://localhost:6931
+       start: emrun ${{ steps.strings.outputs.build-output-dir }}/fittrack_frontend.html
+       wait-on: http://localhost:6931

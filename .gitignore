@@ -63,8 +63,6 @@ vcpkg_installed/
 
 # conan
 CMakeUserPresets.json
-conan_provider.cmake
-conan_config.txt
 conandata.yml
 
 # debug information files
