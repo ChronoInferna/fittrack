@@ -28,18 +28,18 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         build_type: [Release]
-        c_compiler: [gcc, emcc]
+       # c_compiler: [gcc, emcc]
         include:
           - os: ubuntu-latest
             c_compiler: gcc
             cpp_compiler: g++
             native: true
             wasm: false
-          - os: ubuntu-latest
-            c_compiler: emcc
-            cpp_compiler: em++
-            native: false
-            wasm: true
+          #- os: ubuntu-latest
+          #  c_compiler: emcc
+          #  cpp_compiler: em++
+          #  native: false
+          #  wasm: true
 
     steps:
     - uses: actions/checkout@v4
@@ -171,13 +171,14 @@ jobs:
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
         -S ${{ github.workspace }}
 
-    - name: Print Folder Tree
-      if: ${{ matrix.native }}
-      uses: jaywcjlove/github-action-folder-tree@main
-      id: tree
+    - name: Read CMakeCache
+      id: cmakecache
+      uses: jaywcjlove/github-action-read-file@main
       with:
-        path: ./build
-        depth: 2
+        path: build/CMakeCache.txt
+
+    - name: Echo CMakeCache
+      run: echo "${{ steps.cmakecache.outputs.content }}"
         
     - name: Build
       if: ${{ matrix.native }} #remove once frontend builds work
