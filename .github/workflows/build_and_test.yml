@@ -18,7 +18,7 @@ jobs:
 
     strategy:
       # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
-      fail-fast: false
+      fail-fast: true
 
       # Set up a matrix to run the following 3 configurations:
       # 1. <Windows, Release, latest MSVC compiler toolchain on the default runner image, default generator>
@@ -28,14 +28,14 @@ jobs:
       # To add more build types (Release, Debug, RelWithDebInfo, etc.) customize the build_type list.
       matrix:
         build_type: [Release]
-        #c_compiler: [gcc, emcc]
+        c_compiler: [gcc, emcc]
         include:
-          #- os: ubuntu-latest
-          #  c_compiler: gcc
-          #  cpp_compiler: g++
-          #  native: true
-          #  wasm: false
-          #  additional_commands: -Dfittrack_BUILD_BACKEND="ON"
+          - os: ubuntu-latest
+            c_compiler: gcc
+            cpp_compiler: g++
+            native: true
+            wasm: false
+            additional_commands: -Dfittrack_BUILD_BACKEND="ON"
           - os: ubuntu-latest
             c_compiler: emcc
             cpp_compiler: em++
@@ -120,9 +120,6 @@ jobs:
       uses: turtlebrowser/get-conan@main
       with:
         version: 2.32.0
-
-    - name: Conan version
-      run: echo "${{ steps.conan.outputs.version }}"
 
     - name: Setup Emscripten toolchain
       if: ${{ matrix.wasm }}
