@@ -34,24 +34,26 @@ jobs:
             c_compiler: gcc
             cpp_compiler: g++
             native: true
+            wasm: false
           - os: ubuntu-latest
             c_compiler: emcc
             cpp_compiler: em++
             native: false
+            wasm: true
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install Qt
-      if: ! ${{ matrix.native }}
+    #- name: Install Qt
+    #  if: ! ${{ matrix.native }}
       # You may pin to the exact commit or the version.
       # uses: jurplel/install-qt-action@48d3ad6db93f3627c8ee7a0454bc6f3744f7e730
-      uses: jurplel/install-qt-action@v4.3.1
-      with:
+    #  uses: jurplel/install-qt-action@v4.3.1
+    #  with:
           # Directory to install Qt
           #dir: # optional
           # Version of Qt to install
-          version: 6.11.2
+    #      version: 6.11.2
           # Host platform
           #host: # optional
           # Target platform for build
@@ -120,14 +122,14 @@ jobs:
     - name: Conan version
       run: echo "${{ steps.conan.outputs.version }}"
 
-    - name: Setup Emscripten toolchain
-      if: ! ${{ matrix.native }}
-      # You may pin to the exact commit or the version.
+   # - name: Setup Emscripten toolchain
+   #   if: ! ${{ matrix.native }}
+   #   # You may pin to the exact commit or the version.
       # uses: emscripten-core/setup-emsdk@4528d102f7230f0e7b276855c01ea1159be0e984
-      uses: emscripten-core/setup-emsdk@v16
-      with:
+   #   uses: emscripten-core/setup-emsdk@v16
+   #   with:
         # Version emscripten to install
-        version: 4.0.7
+   #     version: 4.0.7
         # Version of emsdk to install (set if not the same as emscripten version)
         #emsdk-version: # optional, default is 
         # If true will not download any version of Emscripten. emsdk will still be added to PATH.
@@ -169,6 +171,14 @@ jobs:
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
         -S ${{ github.workspace }}
 
+    - name: Print Folder Tree
+      if: ${{ matrix.native }}
+      uses: jaywcjlove/github-action-folder-tree@main
+      id: tree
+      with:
+        path: ./build
+        depth: 2
+        
     - name: Build
       if: ${{ matrix.native }} #remove once frontend builds work
       # Build your program with the given configuration. Note that --config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
