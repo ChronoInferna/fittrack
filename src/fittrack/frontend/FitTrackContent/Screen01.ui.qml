@@ -14,14 +14,14 @@ import QtQuick.Layouts
 
 Rectangle {
     id: rectangle
-    width: Constants.width
-    height: Constants.height
+    width: 1024
+    height: 768
     color: "#a6a6a6"
 
     Rectangle {
         id: header
-        width: 1920
-        height: 106
+        width: 1024
+        height: 77
         color: "#ffffff"
         anchors.top: parent.top
         anchors.topMargin: 0
@@ -29,44 +29,54 @@ Rectangle {
 
         RowLayout {
             id: signedOutButtons
-            width: 548
+            width: 363
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.leftMargin: 20
-            anchors.topMargin: 20
-            anchors.bottomMargin: 20
+            anchors.topMargin: 8
+            anchors.bottomMargin: 14
             uniformCellSizes: false
             spacing: 30
+        }
+
+        RowLayout {
+            id: rowLayout
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.leftMargin: 20
+            anchors.topMargin: 12
+            spacing: 15
             Button {
                 id: signUpButton
                 text: qsTr("Sign Up")
+                scale: 1
                 highlighted: false
-                font.pointSize: 24
+                font.pointSize: 12
                 flat: false
-                Layout.preferredWidth: 261
-                Layout.preferredHeight: 60
+                Layout.preferredWidth: 100
+                Layout.preferredHeight: 50
             }
 
             Button {
                 id: logInButton
                 text: qsTr("Log In")
-                font.pointSize: 24
-                Layout.preferredWidth: 261
-                Layout.preferredHeight: 60
+                font.pointSize: 12
+                Layout.preferredWidth: 100
+                Layout.preferredHeight: 50
             }
         }
     }
 
     Image {
         id: image
-        height: 313
+        height: 200
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 600
-        anchors.rightMargin: 600
-        anchors.bottomMargin: 519
+        anchors.leftMargin: 300
+        anchors.rightMargin: 300
+        anchors.bottomMargin: 300
         source: "images/TempLogo.png"
         sourceSize.height: 720
         sourceSize.width: 1152
