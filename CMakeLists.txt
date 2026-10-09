@@ -66,34 +66,5 @@ if (fittrack_BUILD_BACKEND)
 endif()
 
 if (fittrack_BUILD_FRONTEND)
-
-    project(
-            fittrack_frontend
-            LANGUAGES CXX
-            VERSION 0.1.0
-    )
-
-    #Emsdk doesn't need to be imported
-    #Qt probably does that on its own
-    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
-
-    qt_standard_project_setup()
-
-    qt_add_executable(fittrack_frontend
-            src/fittrack/frontend/frontend.cpp
-            src/fittrack/frontend/AppWidget.cpp
-            src/fittrack/frontend/AppWidget.h
-    )
-
-    target_link_libraries(fittrack_frontend
-            PRIVATE
-            Qt6::Core
-            Qt6::Widgets
-            Qt6::Gui
-    )
-
-    set_target_properties(
-            fittrack_frontend
-            PROPERTIES VERIFY_INTERFACE_HEADER_SETS ${PROJECT_IS_TOP_LEVEL}
-    )
+    include(src/fittrack/frontend/frontend.cmake)
 endif()
