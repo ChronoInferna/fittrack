@@ -5,19 +5,19 @@
 #include <QApplication>
 #include <QWindow>
 
-#include "AppWidget.h"
+#include "UI/MainPage/MainPageWidget.h"
 
-QApplication* app = nullptr;
+QApplication * app = nullptr;
 QWindow* window = nullptr;
-AppWidget* appWidget = nullptr;
+MainPageWidget* frontPage = nullptr;
 
 int main(int argc, char** argv) {
 
   app = new QApplication(argc, argv);
   window = new QWindow();
 
-  appWidget = new AppWidget();
-  appWidget->show();
+  frontPage = new MainPageWidget();
+  frontPage->show();
 
   return 0;
 }
