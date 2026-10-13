@@ -83,10 +83,24 @@ if (fittrack_BUILD_FRONTEND)
     qt_standard_project_setup()
 
     qt_add_executable(fittrack_frontend
-            src/fittrack/frontend/frontend.cpp
-            src/fittrack/frontend/UI/MainPage/MainPageWidget.cpp
-            src/fittrack/frontend/UI/MainPage/MainPageWidget.h
-    )
+        
+        src/fittrack/frontend/frontend.cpp
+        
+        src/fittrack/frontend/UI/MainPage/MainPageWidget.cpp
+        src/fittrack/frontend/UI/MainPage/MainPageWidget.h
+
+        src/fittrack/frontend/frontedn_files/mainwindow.cpp
+        src/fittrack/frontend/frontedn_files/mainwindow.h
+        src/fittrack/frontend/frontedn_files/mainwindow.ui
+
+        src/fittrack/frontend/frontedn_files/loginwindow.cpp
+        src/fittrack/frontend/frontedn_files/loginwindow.h
+        src/fittrack/frontend/frontedn_files/loginwindow.ui
+
+        src/fittrack/frontend/frontedn_files/user_registration.cpp
+        src/fittrack/frontend/frontedn_files/user_registration.h
+        src/fittrack/frontend/frontedn_files/user_registration.ui
+)
 
     target_link_libraries(fittrack_frontend
             PRIVATE
