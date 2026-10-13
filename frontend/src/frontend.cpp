@@ -9,7 +9,7 @@
 
 #include "AppWidget.h"
 
-QApplication* app = nullptr;
+QApplication * app = nullptr;
 QWindow* window = nullptr;
 AppWidget* appWidget = nullptr;
 
