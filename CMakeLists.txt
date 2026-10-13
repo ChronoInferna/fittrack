@@ -66,7 +66,8 @@ if (fittrack_BUILD_BACKEND)
 endif()
 
 if (fittrack_BUILD_FRONTEND)
-
+    include(src/fittrack/frontend/frontend.cmake)
+    
     project(
             fittrack_frontend
             LANGUAGES CXX
