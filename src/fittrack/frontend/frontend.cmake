@@ -21,23 +21,25 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickTimeline Sh
 qt_standard_project_setup()
 
 
+
 qt_add_executable(${CMAKE_PROJECT_NAME})
+
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        src/fittrack/frontend/frontedn_files/mainwindow.cpp
+        src/fittrack/frontend/frontedn_files/mainwindow.h
+        src/fittrack/frontend/frontedn_files/mainwindow.ui
+        src/fittrack/frontend/frontedn_files/loginwindow.cpp
+        src/fittrack/frontend/frontedn_files/loginwindow.h
+        src/fittrack/frontend/frontedn_files/loginwindow.ui
+        src/fittrack/frontend/frontedn_files/user_registration.cpp
+        src/fittrack/frontend/frontedn_files/user_registration.h
+        src/fittrack/frontend/frontedn_files/user_registration.ui
+)
 qt_add_resources(${CMAKE_PROJECT_NAME} "configuration"
     PREFIX "/"
     FILES
         src/fittrack/frontend/qtquickcontrols2.conf)
 
-# qds.cmake
-add_subdirectory(src/fittrack/frontend/FitTrack)
-add_subdirectory(src/fittrack/frontend/FitTrackContent)
-add_subdirectory(src/fittrack/frontend/App)
-add_subdirectory(src/fittrack/frontend/Dependencies)
-
-target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
-        FitTrackplugin
-        FitTrackContentplugin
-        QtQuickDesignerComponents)
-# /qds.cmake
 
 if (BUILD_QDS_COMPONENTS)
     include(qmlcomponents OPTIONAL)
