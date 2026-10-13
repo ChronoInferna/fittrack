@@ -65,6 +65,13 @@ vcpkg_installed/
 CMakeUserPresets.json
 conandata.yml
 
+#copied files for frontend/backend only builds
+backend/CMakePresets.json
+backend/conanfile.py
+
+frontend/CMakePresets.json
+frontend/conanfile.py
+
 # debug information files
 *.dwo
 
@@ -74,3 +81,5 @@ Testing/
 
 # Clion generated files
 cmake-build*
+frontend/CMakePresets.json
+frontend/conanfile.py
