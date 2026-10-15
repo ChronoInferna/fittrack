@@ -17,10 +17,10 @@ qt_add_executable(frontedn_files
 
 )
 
-qt_add_translations(
-    TARGETS frontedn_files
-    TS_FILES frontedn_files_en_US.ts
-)
+#qt_add_translations(
+#    TARGETS frontedn_files
+#    TS_FILES frontedn_files_en_US.ts
+#)
 
 target_link_libraries(frontedn_files
     PRIVATE
