@@ -4,8 +4,9 @@ from conan.tools.files import save, load
 
 import re
 
-#conan w/ clion tutorial
-#https://github.com/conan-io/conan-clion-plugin#using-the-plugin
+
+# conan w/ clion tutorial
+# https://github.com/conan-io/conan-clion-plugin#using-the-plugin
 class fittrackRecipe(ConanFile):
     name = "fittrack"
     version = "0.1.0"
@@ -23,11 +24,12 @@ class fittrackRecipe(ConanFile):
             self.requires("libpqxx/8.0.2")
             self.requires("drogon/1.9.13")
 
-
     def generate(self):
         deps = CMakeDeps(self)
         deps.generate()
         tc = CMakeToolchain(self)
+        tc.variables["CMAKE_CXX_STANDARD"] = "23"
+        tc.variables["CMAKE_CXX_STANDARD_REQUIRED"] = "ON"
         tc.generate()
 
     def build(self):

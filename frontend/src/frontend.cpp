@@ -2,6 +2,8 @@
 
 #include <emscripten.h>
 
+#include <emscripten.h>
+
 #include <Qt>
 #include <QApplication>
 #include <QWindow>

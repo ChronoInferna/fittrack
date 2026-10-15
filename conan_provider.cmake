@@ -239,7 +239,10 @@ function(detect_compiler compiler compiler_version compiler_runtime compiler_run
     message(STATUS "CMake-Conan: CMake compiler=${_compiler}")
     message(STATUS "CMake-Conan: CMake compiler version=${_compiler_version}")
 
-    if(_compiler MATCHES MSVC)
+    if(EMSCRIPTEN)
+        set(_compiler "clang")
+        set(_compiler_version "22")
+    elseif(_compiler MATCHES MSVC)
         set(_compiler "msvc")
         string(SUBSTRING ${MSVC_VERSION} 0 3 _compiler_version)
         # Configure compiler.runtime and compiler.runtime_type settings for MSVC
@@ -470,7 +473,7 @@ endfunction()
 
 
 function(conan_install)
-    set(conan_output_folder ${CMAKE_BINARY_DIR}/conan)
+    set(conan_output_folder ${CMAKE_SOURCE_DIR}/conan)
     # Invoke "conan install" with the provided arguments
     set(conan_args -of=${conan_output_folder})
     list(JOIN ARGN " " argn_str)
@@ -547,7 +550,7 @@ function(conan_version_check)
     if(NOT conan_version_check_MINIMUM)
         message(FATAL_ERROR "CMake-Conan: Required parameter MINIMUM not set!")
     endif()
-        if(NOT conan_version_check_CURRENT)
+    if(NOT conan_version_check_CURRENT)
         message(FATAL_ERROR "CMake-Conan: Required parameter CURRENT not set!")
     endif()
 
@@ -604,7 +607,7 @@ macro(conan_provide_dependency method package_name)
         endif()
 
         get_property(_multiconfig_generator GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
-        
+
         if(DEFINED CONAN_INSTALL_BUILD_CONFIGURATIONS)
             # Configurations are specified by the project or user
             set(_build_configs "${CONAN_INSTALL_BUILD_CONFIGURATIONS}")
@@ -615,13 +618,13 @@ macro(conan_provide_dependency method package_name)
             endif()
             unset(_build_configs_length)
         else()
-            # No configuration overrides, provide sensible defaults            
+            # No configuration overrides, provide sensible defaults
             if(_multiconfig_generator)
                 set(_build_configs Release Debug)
             else()
                 set(_build_configs ${CMAKE_BUILD_TYPE})
             endif()
-            
+
         endif()
 
         list(JOIN _build_configs ", " _build_configs_msg)
