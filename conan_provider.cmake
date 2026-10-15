@@ -473,7 +473,7 @@ endfunction()
 
 
 function(conan_install)
-    set(conan_output_folder ${CMAKE_BINARY_DIR}/conan)
+    set(conan_output_folder ${CMAKE_SOURCE_DIR}/conan)
     # Invoke "conan install" with the provided arguments
     set(conan_args -of=${conan_output_folder})
     list(JOIN ARGN " " argn_str)

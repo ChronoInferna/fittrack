@@ -34,15 +34,15 @@ class fittrackRecipe(ConanFile):
 
     def requirements(self):
         if self.settings.os != "Emscripten":
-            self.requires = (
-                "libpqxx/8.0.2",
-                "drogon/1.9.13",
-            )
+            self.requires("libpqxx/8.0.2")
+            self.requires("drogon/1.9.13")
 
     def generate(self):
         deps = CMakeDeps(self)
         deps.generate()
         tc = CMakeToolchain(self)
+        tc.variables["CMAKE_CXX_STANDARD"] = "23"
+        tc.variables["CMAKE_CXX_STANDARD_REQUIRED"] = "ON"
         tc.generate()
 
     def build(self):

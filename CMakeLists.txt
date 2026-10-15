@@ -28,21 +28,18 @@ set(CMAKE_PROJECT_TOP_LEVEL_INCLUDES "conan_provider.cmake")
 
 project(
         fittrack
+        LANGUAGES CXX
+        VERSION 0.1.0
 )
 
 if (fittrack_BUILD_BACKEND)
-
-    project(
-        fittrack_backend
-        LANGUAGES CXX
-        VERSION 0.1.0
-    )
 
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
 
     add_executable(fittrack_backend
-            src/fittrack/backend/backend.cpp
+            backend/src/backend.cpp
+            backend/src/User.cpp
     )
 
     find_package(libpqxx)
@@ -53,7 +50,6 @@ if (fittrack_BUILD_BACKEND)
             libpqxx::pqxx
     )
 
-    #[[
     target_sources(
         fittrack_backend
         PUBLIC
@@ -62,7 +58,6 @@ if (fittrack_BUILD_BACKEND)
         "${CMAKE_CURRENT_SOURCE_DIR}/include"
         "${CMAKE_CURRENT_BINARY_DIR}/include"
     )
-    #]]
 
     set_target_properties(
             fittrack_backend
@@ -79,12 +74,6 @@ if (fittrack_BUILD_BACKEND)
 endif()
 
 if (fittrack_BUILD_FRONTEND)
-
-    project(
-            fittrack_frontend
-            LANGUAGES CXX
-            VERSION 0.1.0
-    )
 
     #Emsdk doesn't need to be imported
     #Qt probably does that on its own
@@ -107,4 +96,5 @@ if (fittrack_BUILD_FRONTEND)
         fittrack_frontend
         PROPERTIES VERIFY_INTERFACE_HEADER_SETS ${PROJECT_IS_TOP_LEVEL}
     )
+
 endif()
