@@ -70,7 +70,12 @@ if (fittrack_BUILD_BACKEND)
     #    # add_subdirectory(tests/fittrack)
     #endif()
 
+project(
+        fittrack
+)
 
+if (fittrack_BUILD_BACKEND)
+    add_subdirectory(backend)
 endif()
 
 if (fittrack_BUILD_FRONTEND)
