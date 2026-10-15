@@ -66,6 +66,7 @@ CMakeUserPresets.json
 conan_provider.cmake
 conan_config.txt
 conandata.yml
+conan/
 
 #copied files for frontend/backend only builds
 backend/CMakePresets.json

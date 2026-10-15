@@ -7,13 +7,13 @@ qt_standard_project_setup()
 
 qt_add_executable(frontedn_files
     WIN32 MACOSX_BUNDLE
-    main.cpp
-    loginwindow.cpp
-    loginwindow.h
+        main.cpp
+        loginwindow.cpp
+        loginwindow.h
 
-    mainwindow.h mainwindow.cpp mainwindow.ui
-    loginwindow.ui
-    user_registration.h user_registration.cpp user_registration.ui
+        mainwindow.h mainwindow.cpp mainwindow.ui
+        loginwindow.ui
+        user_registration.h user_registration.cpp user_registration.ui
 
 )
 
