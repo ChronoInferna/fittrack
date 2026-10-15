@@ -42,7 +42,7 @@ void LoginWindow::user_signupButton_click(){
   //opens Sign Up Modal window
   this->close();
   User_Registration window;
-  window.exec();
+  window.open();
 }
 
 void LoginWindow::gym_signupButton_click(){

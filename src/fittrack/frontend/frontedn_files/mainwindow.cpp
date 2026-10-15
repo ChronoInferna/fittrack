@@ -12,5 +12,5 @@ MainWindow::~MainWindow() { delete ui; }
 
 void MainWindow::profileTButton_click(){
   LoginWindow window;
-  window.exec();
+  window.open();
 }

@@ -19,5 +19,5 @@ int main(int argc, char **argv) {
   frontPage = new MainWindow();
   frontPage->show();
 
-  return app->exec();
+  return 0;
 }

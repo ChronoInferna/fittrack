@@ -66,7 +66,7 @@ if (fittrack_BUILD_BACKEND)
 endif()
 
 if (fittrack_BUILD_FRONTEND)
-    include(src/fittrack/frontend/frontend.cmake)
+    #include(src/fittrack/frontend/frontend.cmake)
     
     project(
             fittrack_frontend
@@ -82,6 +82,8 @@ if (fittrack_BUILD_FRONTEND)
     find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui OpenGLWidgets)
 
     qt_standard_project_setup()
+
+    set ( CMAKE_C_FLAGS "-g" )
 
     qt_add_executable(fittrack_frontend
         
