@@ -1,6 +1,8 @@
 
 #include <emscripten.h>
 
+#include <emscripten.h>
+
 #include <Qt>
 #include <QApplication>
 #include <QWindow>
@@ -11,13 +13,11 @@ QApplication * app = nullptr;
 QWindow* window = nullptr;
 AppWidget* appWidget = nullptr;
 
+EM_JS(void, test_alert, (), {
+  alert('hi from js');
+});
+
 int main(int argc, char** argv) {
-
-  app = new QApplication(argc, argv);
-  window = new QWindow();
-
-  appWidget = new AppWidget();
-  appWidget->show();
-
-  return 0;
+  qDebug() << "hello world 1\n";
+  test_alert();
 }

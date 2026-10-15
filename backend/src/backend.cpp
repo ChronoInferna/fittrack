@@ -1,7 +1,10 @@
-#include <cstdio>
+#include <drogon/drogon.h>
 
-#include <pqxx/pqxx>
-
-int main(int argc, char** argv) {
-  printf("hello world\n");
+int main() {
+  drogon::app()
+      .setLogPath("./")
+      .setLogLevel(trantor::Logger::kWarn)
+      .addListener("127.0.0.1", 8080)
+      .setThreadNum(16)
+      .run();
 }
