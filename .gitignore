@@ -85,3 +85,5 @@ Testing/
 cmake-build*
 frontend/CMakePresets.json
 frontend/conanfile.py
+
+.idea
