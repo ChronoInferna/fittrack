@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 
+#include "../Modules/ModuleController.h"
+
 namespace Ui {
 class MainWindow;
 }
@@ -18,6 +20,7 @@ public:
 
 private:
   Ui::MainWindow *ui;
+  ModuleController* modules;
 };
 
 #endif // MAINWINDOW_H
