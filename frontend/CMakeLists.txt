@@ -34,11 +34,16 @@ qt_add_executable(fittrack_frontend
         src/Util/HttpUtil.cpp
         src/Util/HttpUtil.h
 
+        src/Util/JS.h
+
         src/Modules/ModuleController.cpp
         src/Modules/ModuleController.h
 
         src/Modules/AccountModule.cpp
         src/Modules/AccountModule.h
+
+        #src/UI/MainPage/MainPageWidget.h
+        #src/UI/MainPage/MainPageWidget.cpp
 
         src/frontedn_files/mainwindow.cpp
         src/frontedn_files/mainwindow.h
@@ -51,7 +56,6 @@ qt_add_executable(fittrack_frontend
         src/frontedn_files/user_registration.cpp
         src/frontedn_files/user_registration.h
         src/frontedn_files/user_registration.ui
-        src/Util/JS.h
 )
 
 target_link_libraries(fittrack_frontend

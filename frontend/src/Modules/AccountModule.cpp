@@ -4,9 +4,12 @@
 
 #include "AccountModule.h"
 
+#include <cstdio>
+
 #include <QUrl>
 #include <QVariant>
 #include <QNetworkReply>
+#include <QDebug>
 
 #include <emscripten.h>
 
@@ -24,19 +27,17 @@ void AccountModule::HttpTest() {
 
   QNetworkReply* reply = this->qnam->get(request);
 
-  Log("attempting to connect to server...");
+  qDebug() << "attempting to connect to server...";
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
     if(reply->error() == QNetworkReply::NoError){
       QString contents = QString::fromUtf8(reply->readAll());
 
-      std::string str = contents.toStdString();
-      Log(str.c_str());
+      qDebug() << contents;
     } else{
       QString err = reply->errorString();
 
-      std::string str = err.toStdString();
-      Log(str.c_str());
+      qDebug() << err;
     }
     reply->deleteLater();
   });

@@ -15,7 +15,7 @@ LoginWindow::LoginWindow(QWidget *parent)
 LoginWindow::~LoginWindow() { delete ui; }
 
 
-std::vector<QString> LoginWindow::loginButton_click(){
+void LoginWindow::loginButton_click(){
   //stores input as text for later use
   QString username = ui->login_username_input_textedit->toPlainText();
   QString password = ui->login_password_input_textedit->toPlainText();
@@ -29,7 +29,7 @@ std::vector<QString> LoginWindow::loginButton_click(){
   //see details about modal windows
 
   this->accept();
-  return inputs;
+  //return inputs;
 
 }
 

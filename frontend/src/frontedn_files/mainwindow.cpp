@@ -20,5 +20,5 @@ MainWindow::~MainWindow() {
 void MainWindow::profileTButton_click(){
   LoginWindow window;
   modules->accountModule->HttpTest();
-  window.open();
+  //window.open();
 }

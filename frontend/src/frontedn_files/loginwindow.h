@@ -16,7 +16,7 @@ class LoginWindow : public QDialog {
 public:
   explicit LoginWindow(QWidget *parent = nullptr);
   ~LoginWindow() override;
-  std::vector<QString> loginButton_click();
+  void loginButton_click();
   void cancelButton_click();
   void user_signupButton_click();
   void gym_signupButton_click();

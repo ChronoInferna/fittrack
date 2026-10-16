@@ -8,6 +8,7 @@
 #include <QApplication>
 #include <QWindow>
 
+//#include "UI/MainPage/MainPageWidget.h"
 #include "frontedn_files/mainwindow.h"
 
 QApplication *app = nullptr;

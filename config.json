@@ -1,0 +1,16 @@
+{
+  "app": {
+    "home_page": "fittrack_frontend.html",
+    "file_types": [
+      "gif",
+      "png",
+      "jpg",
+      "js",
+      "css",
+      "html",
+      "wasm",
+      "webp",
+      "svg"
+    ]
+  }
+}

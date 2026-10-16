@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 
+#include "loginwindow.h"
 #include "../Modules/ModuleController.h"
 
 namespace Ui {
@@ -15,11 +16,13 @@ class MainWindow : public QMainWindow {
 public:
   explicit MainWindow(QWidget *parent = nullptr);
   ~MainWindow();
-  void profileTButton_click();
 
+public slots:
+  void profileTButton_click();
 
 private:
   Ui::MainWindow *ui;
+  LoginWindow* loginWindow;
   ModuleController* modules;
 };
 

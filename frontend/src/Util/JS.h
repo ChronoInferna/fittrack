@@ -7,8 +7,10 @@
 
 #include <emscripten.h>
 
+/*
 EM_JS(void, Log, (const char* str), {
   console.log(UTF8ToString(str))
 });
+*/ //doesn't work for some reason...
 
 #endif // FITTRACK_JS_H
