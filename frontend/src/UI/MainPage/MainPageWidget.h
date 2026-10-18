@@ -7,7 +7,9 @@
 
 #include <QWidget>
 #include <QHBoxLayout>
-#include <QGraphicsView>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <qsvgwidget.h>
 
 class QPushButton;
 
@@ -18,14 +20,17 @@ public:
   explicit MainPageWidget(QWidget* parent = nullptr);
   ~MainPageWidget() override;
 
-private:
   QPushButton* loginButton;
   QPushButton* signUpButton;
   QPushButton* aboutButton;
 
   QHBoxLayout* topButtonsLayout;
+  QVBoxLayout* pageLayout;
+  QHBoxLayout* centerSpacingLayout;
+  QVBoxLayout* centerLayout;
 
-  QGraphicsView* view;
+  QSvgWidget* logo;
+  QLabel* mainText;
 };
 
 #endif // FITTRACK_FRONTEND_MAINPAGEWIDGET_H

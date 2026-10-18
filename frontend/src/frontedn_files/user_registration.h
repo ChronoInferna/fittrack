@@ -3,6 +3,8 @@
 
 #include <QDialog>
 
+#include "../Util/Enums.h"
+
 namespace Ui {
 class User_Registration;
 }
@@ -13,11 +15,18 @@ class User_Registration : public QDialog {
 public:
   explicit User_Registration(QWidget *parent = nullptr);
   ~User_Registration();
-  std::vector<QString> registrationbutton_click();
+  void registrationbutton_click();
   void cancelbutton_click();
+
+  void setCurrentAccountType(AccountType accountType);
+
+public slots:
+  void UserButton_clicked();
+  void GymButton_clicked();
 
 private:
   Ui::User_Registration *ui;
+  AccountType currentAccountType;
 };
 
 #endif // USER_REGISTRATION_H

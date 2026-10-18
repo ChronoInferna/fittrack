@@ -23,5 +23,6 @@ public:
 
 private:
   Ui::LoginWindow *ui;
+  QWidget* parent;
 };
 #endif // LOGINWINDOW_H

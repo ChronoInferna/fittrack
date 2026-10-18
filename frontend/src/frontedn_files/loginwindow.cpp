@@ -3,9 +3,15 @@
 #include <vector>
 #include "user_registration.h"
 
+#include "mainwindow.h"
+
 LoginWindow::LoginWindow(QWidget *parent)
     : QDialog(parent), ui(new Ui::LoginWindow) {
+  this->parent = parent;
   ui->setupUi(this);
+
+  setWindowTitle(QString("Log In"));
+
   connect(ui->login_login_pushbutton, &QPushButton::clicked, this, &LoginWindow::loginButton_click);
   connect(ui->login_cancel_pushbutton, &QPushButton::clicked, this, &LoginWindow::cancelButton_click);
   connect(ui->login_user_signup_pushButton, &QPushButton::clicked, this, &LoginWindow::user_signupButton_click);
@@ -29,7 +35,7 @@ void LoginWindow::loginButton_click(){
   //see details about modal windows
 
   this->accept();
-  //return inputs;
+  //todo send inputs to AccountModule
 
 }
 
@@ -41,12 +47,19 @@ void LoginWindow::cancelButton_click(){
 void LoginWindow::user_signupButton_click(){
   //opens Sign Up Modal window
   this->close();
-  User_Registration window;
-  window.open();
+
+  //To prevent cyclical dependencies, MainWindow is stored on this as a widget, then cast back here.
+  auto* mainwindow = dynamic_cast<MainWindow*>(parent);
+
+  mainwindow->ShowUserRegistrationWindow(std::optional(AccountType::user));
 }
 
 void LoginWindow::gym_signupButton_click(){
   //opens Sign Up Modal window
   this->close();
-  //....
+
+  //To prevent cyclical dependencies, MainWindow is stored on this as a widget, then cast back here.
+  auto* mainwindow = dynamic_cast<MainWindow*>(parent);
+
+  mainwindow->ShowUserRegistrationWindow(std::optional(AccountType::gym));
 }

@@ -2,6 +2,8 @@
 // Created by dougl on 10/6/2026.
 //
 
+#include <qsvgwidget.h>
+
 #include <QtWidgets>
 #include <QHBoxLayout>
 
@@ -21,12 +23,24 @@ MainPageWidget::MainPageWidget(QWidget *parent) :
   topButtonsLayout->addStretch(1);
   topButtonsLayout->addWidget(aboutButton);
 
-  view = new QGraphicsView();
+  centerLayout = new QVBoxLayout;
+  logo = new QSvgWidget();
+  mainText = new QLabel(tr("A fitness planning app."));
 
-  auto *mainLayout = new QGridLayout;
-  mainLayout->addLayout(topButtonsLayout, 0, 0);
-  mainLayout->addWidget(view, 1, 0);
-  setLayout(mainLayout);
+  centerLayout->addWidget(logo);
+  centerLayout->addWidget(mainText);
+
+  centerSpacingLayout = new QHBoxLayout;
+
+  centerSpacingLayout->addStretch(1);
+  centerSpacingLayout->addLayout(centerLayout);
+  centerSpacingLayout->addStretch(1);
+
+  pageLayout = new QVBoxLayout;
+  pageLayout->addLayout(topButtonsLayout);
+  pageLayout->addLayout(centerSpacingLayout);
+
+  setLayout(pageLayout);
 }
 
 // Destructor
@@ -36,5 +50,9 @@ MainPageWidget::~MainPageWidget()
   delete signUpButton;
   delete aboutButton;
   delete topButtonsLayout;
-  delete view;
+  delete centerLayout;
+  delete centerSpacingLayout;
+  delete pageLayout;
+  delete logo;
+  delete mainText;
 }
