@@ -1,8 +1,13 @@
 #include "loginwindow.h"
 #include "ui_loginwindow.h"
-#include <vector>
-#include "user_registration.h"
 
+#include <vector>
+
+#include <QWidget>
+#include <QDialog>
+
+
+#include "user_registration.h"
 #include "mainwindow.h"
 
 LoginWindow::LoginWindow(QWidget *parent)

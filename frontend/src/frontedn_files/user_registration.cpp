@@ -7,6 +7,8 @@ User_Registration::User_Registration(QWidget *parent)
 
   setWindowTitle(QString("Sign Up"));
 
+  setCurrentAccountType(AccountType::user);
+
   connect(ui->user_account_button, &QPushButton::clicked, this, &User_Registration::UserButton_clicked);
   connect(ui->gym_account_button, &QPushButton::clicked, this, &User_Registration::GymButton_clicked);
   connect(ui->uregister_cancel_pushButton, &QPushButton::clicked, this, &User_Registration::cancelbutton_click);
