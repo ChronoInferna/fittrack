@@ -1,7 +1,3 @@
-//
-// Created by dougl on 10/15/2026.
-//
-
 #include "AccountModule.h"
 
 #include <cstdio>
@@ -22,22 +18,23 @@ AccountModule::AccountModule(QNetworkAccessManager* qnam) {
 
 void AccountModule::HttpTest() {
   //https://stackoverflow.com/questions/60107604/how-to-send-a-post-request-in-qt-with-the-json-body
-  const auto url = GetHost();
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/testuser");
   const QNetworkRequest request(url);
 
   QNetworkReply* reply = this->qnam->get(request);
 
-  //qDebug() << "attempting to connect to server...";
+  qDebug() << "attempting to connect to server...";
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
     if(reply->error() == QNetworkReply::NoError){
       QString contents = QString::fromUtf8(reply->readAll());
 
-      //qDebug() << contents;
+      qDebug() << contents;
     } else{
       QString err = reply->errorString();
 
-      //qDebug() << err;
+      qDebug() << err;
     }
     reply->deleteLater();
   });

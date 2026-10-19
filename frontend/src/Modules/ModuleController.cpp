@@ -1,7 +1,3 @@
-//
-// Created by dougl on 10/15/2026.
-//
-
 #include "ModuleController.h"
 
 ModuleController::ModuleController() {

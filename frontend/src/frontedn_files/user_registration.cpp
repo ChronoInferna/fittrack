@@ -1,6 +1,8 @@
 #include "user_registration.h"
 #include "ui_user_registration.h"
 
+#include "../../../shared/src/Structs/User.h"
+
 User_Registration::User_Registration(QWidget *parent)
     : QDialog(parent), ui(new Ui::User_Registration) {
   ui->setupUi(this);
@@ -30,22 +32,13 @@ void User_Registration::registrationbutton_click(){
   if(password != cpassword){
     //Todo show error
   } else {
-    std::vector<QString> inputs;
 
-    // inputs structured as a 'package' of sorts. vector = [username, orgName,
-    // password] in order for ease in backend use and manipulation
-    inputs.push_back(username);
-
-    if (currentAccountType == AccountType::gym) {
-      inputs.emplace_back("gym");
-      inputs.push_back(orgName);
-    }
-    else {
-      inputs.emplace_back("user");
-      inputs.emplace_back("");
-    }
-
-    inputs.push_back(password);
+    User user = {
+      username.toStdString(),
+      password.toStdString(),
+      currentAccountType == AccountType::user ? "" : orgName.toStdString(), //turn to empty string if not needed to reduce packet size.
+      currentAccountType
+    };
 
 
     this->accept();

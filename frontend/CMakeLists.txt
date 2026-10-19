@@ -29,10 +29,13 @@ qt_standard_project_setup()
 qt_add_executable(fittrack_frontend
         src/frontend.cpp
 
+        ../shared/src/Enums.h
+
+        ../shared/src/Structs/User.cpp
+        ../shared/src/Structs/User.h
+
         src/Util/HttpUtil.cpp
         src/Util/HttpUtil.h
-
-        src/Util/Enums.h
 
         src/Util/JS.h
 
@@ -55,6 +58,8 @@ qt_add_executable(fittrack_frontend
         src/frontedn_files/user_registration.cpp
         src/frontedn_files/user_registration.h
         src/frontedn_files/user_registration.ui
+        src/Util/JsonUtil.cpp
+        src/Util/JsonUtil.h
 )
 
 target_link_libraries(fittrack_frontend

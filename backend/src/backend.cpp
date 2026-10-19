@@ -1,6 +1,7 @@
 #include <drogon/drogon.h>
 
-#include "Api/RequestLogger.h"
+#include "Util/RequestLogger.h"
+#include "Api/UserApi.hpp"
 
 int main() {
   drogon::app()
@@ -14,7 +15,6 @@ int main() {
       .setLogLevel(trantor::Logger::kWarn)
       .addListener("127.0.0.1", 8080)
       //.registerPreRoutingAdvice(RequestLogger)
-      .setThreadNum(16);
-
-  drogon::app().run();
+      .setThreadNum(16)
+      .run();
 }

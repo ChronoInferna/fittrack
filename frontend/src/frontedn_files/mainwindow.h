@@ -5,11 +5,11 @@
 
 #include <QMainWindow>
 
-#include "loginwindow.h"
-#include "user_registration.h"
+#include "../../../shared/src/Enums.h"
 #include "../Modules/ModuleController.h"
 #include "../UI/MainPage/MainPageWidget.h"
-#include "../Util/Enums.h"
+#include "loginwindow.h"
+#include "user_registration.h"
 
 class MainWindow : public QMainWindow {
   Q_OBJECT

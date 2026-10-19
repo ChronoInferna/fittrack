@@ -1,7 +1,3 @@
-//
-// Created by dougl on 10/15/2026.
-//
-
 #ifndef FITTRACK_HTTPUTIL_H
 #define FITTRACK_HTTPUTIL_H
 

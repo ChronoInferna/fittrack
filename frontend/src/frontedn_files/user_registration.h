@@ -3,7 +3,7 @@
 
 #include <QDialog>
 
-#include "../Util/Enums.h"
+#include "../../../shared/src/Enums.h"
 
 namespace Ui {
 class User_Registration;
