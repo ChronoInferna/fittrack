@@ -27,17 +27,17 @@ void AccountModule::HttpTest() {
 
   QNetworkReply* reply = this->qnam->get(request);
 
-  qDebug() << "attempting to connect to server...";
+  //qDebug() << "attempting to connect to server...";
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
     if(reply->error() == QNetworkReply::NoError){
       QString contents = QString::fromUtf8(reply->readAll());
 
-      qDebug() << contents;
+      //qDebug() << contents;
     } else{
       QString err = reply->errorString();
 
-      qDebug() << err;
+      //qDebug() << err;
     }
     reply->deleteLater();
   });
