@@ -22,14 +22,39 @@ project(
 
 #Emsdk doesn't need to be imported
 #Qt probably does that on its own
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network)
 
 qt_standard_project_setup()
 
 qt_add_executable(fittrack_frontend
         src/frontend.cpp
-        src/AppWidget.cpp
-        src/AppWidget.h
+
+        src/Util/HttpUtil.cpp
+        src/Util/HttpUtil.h
+
+        src/Util/Enums.h
+
+        src/Util/JS.h
+
+        src/Modules/ModuleController.cpp
+        src/Modules/ModuleController.h
+
+        src/Modules/AccountModule.cpp
+        src/Modules/AccountModule.h
+
+        src/UI/MainPage/MainPageWidget.h
+        src/UI/MainPage/MainPageWidget.cpp
+
+        src/frontedn_files/mainwindow.cpp
+        src/frontedn_files/mainwindow.h
+
+        src/frontedn_files/loginwindow.cpp
+        src/frontedn_files/loginwindow.h
+        src/frontedn_files/loginwindow.ui
+
+        src/frontedn_files/user_registration.cpp
+        src/frontedn_files/user_registration.h
+        src/frontedn_files/user_registration.ui
 )
 
 target_link_libraries(fittrack_frontend
@@ -37,6 +62,8 @@ target_link_libraries(fittrack_frontend
         Qt6::Core
         Qt6::Widgets
         Qt6::Gui
+        Qt6::SvgWidgets
+        Qt6::Network
 )
 
 set_target_properties(

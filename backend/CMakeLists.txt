@@ -25,11 +25,15 @@ include(CMakePackageConfigHelpers)
 
 add_executable(fittrack_backend
         src/backend.cpp
+        src/Api/RequestLogger.cpp
+        src/Api/RequestLogger.h
 )
 
 find_package(libpqxx)
+find_package(Drogon)
 target_link_libraries(fittrack_backend
         PRIVATE
+        Drogon::Drogon
         libpqxx::pqxx
 )
 

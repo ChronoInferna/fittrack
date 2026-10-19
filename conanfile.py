@@ -15,22 +15,9 @@ class fittrackRecipe(ConanFile):
     def layout(self):
         cmake_layout(self)
 
-    def package_info(self):
-        if self.settings.os == "Emscripten":
-            try:
-                config_file = load(self, "..\\conan_config.txt")
-            except:
-                save(self, "conan_config.txt", 'qt_dir:""')
-                raise Exception("Could not load config file. Saved a version.")
-
-            qt_dir_match = re.search(config_file, 'qt_dir:"(.*)"')
-            assert (
-                qt_dir_match is not None
-            ), "cannot find qt_dir in conan_config.txt, or file DNE"
-            assert size(qt_dir_match.groups()) < 2, "missing file path"
-            qt_dir = qt_dir_match.group(1)
-
-            self.conf_info.define("tools.cmake.cmaketoolchain:user_toolchain", qt_dir)
+    def configure(self):
+        if self.settings.os != "Emscripten":
+            self.options["drogon/1.9.13"].with_boost = False
 
     def requirements(self):
         if self.settings.os != "Emscripten":

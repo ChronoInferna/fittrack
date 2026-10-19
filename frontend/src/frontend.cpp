@@ -1,4 +1,5 @@
 
+
 #include <emscripten.h>
 
 #include <emscripten.h>
@@ -7,17 +8,19 @@
 #include <QApplication>
 #include <QWindow>
 
-#include "AppWidget.h"
+//#include "UI/MainPage/MainPageWidget.h"
+#include "frontedn_files/mainwindow.h"
 
-QApplication * app = nullptr;
-QWindow* window = nullptr;
-AppWidget* appWidget = nullptr;
+QApplication *app = nullptr;
+QWindow *window = nullptr;
+MainWindow *frontPage = nullptr;
 
-EM_JS(void, test_alert, (), {
-  alert('hi from js');
-});
+int main(int argc, char **argv) {
+  app = new QApplication(argc, argv);
+  window = new QWindow();
 
-int main(int argc, char** argv) {
-  qDebug() << "hello world 1\n";
-  test_alert();
+  frontPage = new MainWindow();
+  frontPage->show();
+
+  return 0;
 }
