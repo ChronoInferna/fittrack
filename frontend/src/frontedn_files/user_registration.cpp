@@ -1,13 +1,18 @@
 #include "user_registration.h"
 #include "ui_user_registration.h"
 
+#include "../../../shared/src/Structs/User.h"
+
+#include "../App.h"
+
 User_Registration::User_Registration(QWidget *parent)
     : QDialog(parent), ui(new Ui::User_Registration) {
   ui->setupUi(this);
 
   setWindowTitle(QString("Sign Up"));
+  HideErrors();
 
-  setCurrentAccountType(AccountType::user);
+  SetCurrentAccountType(AccountType::user);
 
   connect(ui->user_account_button, &QPushButton::clicked, this, &User_Registration::UserButton_clicked);
   connect(ui->gym_account_button, &QPushButton::clicked, this, &User_Registration::GymButton_clicked);
@@ -18,56 +23,67 @@ User_Registration::User_Registration(QWidget *parent)
 User_Registration::~User_Registration() { delete ui; }
 
 void User_Registration::registrationbutton_click(){
-  //stores input as text for later use
-  QString username = ui->uregister_username_plainTextEdit->toPlainText();
-  QString orgName = ui->organization_name_plainTextEdit->toPlainText();
-  QString password = ui->uregister_password_plainTextEdit->toPlainText();
-  QString cpassword = ui->uregister_confirmpword_plainTextEdit->toPlainText();
+  HideErrors();
+  // stores input as text for later use
+  const QString username = ui->username_lineEdit->text();
+  const QString orgName = ui->organization_lineEdit->text();
+  const QString password = ui->password_lineEdit->text();
+  const QString cpassword = ui->confirm_password_lineEdit->text();
   // if and else statement used in future based on validity test. for now just
   // closes the login page as "accepted"
 //see details about modal windows
   //check if passwords match
   if(password != cpassword){
-    //Todo show error
+    ShowPasswordsAreNotTheSame();
   } else {
-    std::vector<QString> inputs;
 
-    // inputs structured as a 'package' of sorts. vector = [username, orgName,
-    // password] in order for ease in backend use and manipulation
-    inputs.push_back(username);
-
-    if (currentAccountType == AccountType::gym) {
-      inputs.emplace_back("gym");
-      inputs.push_back(orgName);
-    }
-    else {
-      inputs.emplace_back("user");
-      inputs.emplace_back("");
-    }
-
-    inputs.push_back(password);
+    const User user = {
+      username.toStdString(),
+      password.toStdString(),
+      currentAccountType == AccountType::user ? "" : orgName.toStdString(), //turn to empty string if not needed to reduce packet size.
+      currentAccountType
+    };
 
 
-    this->accept();
-
-    //todo send inputs to AccountModule
+    App::Get()->moduleController()->accountModule()->AttemptSignUp(user);
   }
 }
 
 void User_Registration::cancelbutton_click(){
-  this ->close();
+  HideErrors();
+  this->close();
 }
 
 void User_Registration::UserButton_clicked() {
-  setCurrentAccountType(AccountType::user);
+  SetCurrentAccountType(AccountType::user);
+  HideErrors();
 }
 
 void User_Registration::GymButton_clicked() {
-  setCurrentAccountType(AccountType::gym);
+  SetCurrentAccountType(AccountType::gym);
+  HideErrors();
 }
 
-void User_Registration::setCurrentAccountType(AccountType accountType) {
+void User_Registration::SetCurrentAccountType(AccountType accountType) {
   currentAccountType = accountType;
   ui->organization_name_label->setVisible(accountType == AccountType::gym);
-  ui->organization_name_plainTextEdit->setVisible(accountType == AccountType::gym);
+  ui->organization_lineEdit->setVisible(accountType == AccountType::gym);
+}
+
+void User_Registration::HideErrors() {
+  ui->username_error->setVisible(false);
+  ui->password_error->setVisible(false);
+  ui->general_error->setVisible(false);
+}
+
+void User_Registration::ShowUsernameAlreadyExists() {
+  ui->username_error->setVisible(true);
+}
+
+void User_Registration::ShowPasswordsAreNotTheSame() {
+  ui->password_error->setVisible(true);
+}
+
+void User_Registration::ShowGeneralError() {
+  ui->general_error->setVisible(true);
 }

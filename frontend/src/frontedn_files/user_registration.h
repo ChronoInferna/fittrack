@@ -3,7 +3,7 @@
 
 #include <QDialog>
 
-#include "../Util/Enums.h"
+#include "../../../shared/src/Enums.h"
 
 namespace Ui {
 class User_Registration;
@@ -18,7 +18,12 @@ public:
   void registrationbutton_click();
   void cancelbutton_click();
 
-  void setCurrentAccountType(AccountType accountType);
+  void SetCurrentAccountType(AccountType accountType);
+
+  void HideErrors();
+  void ShowUsernameAlreadyExists();
+  void ShowPasswordsAreNotTheSame();
+  void ShowGeneralError();
 
 public slots:
   void UserButton_clicked();

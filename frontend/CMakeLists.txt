@@ -6,6 +6,12 @@ set(CMAKE_CXX_STANDARD 23)
 # -conanfile.py
 # -CMakePresets.json
 # -CMakeUserPresets.json
+set ( fittrack_BASE_TEST_FILES
+        src/Tests/UnitTests.cpp
+        src/Tests/UnitTests.h
+        src/Tests/UITests.cpp
+        src/Tests/UITests.h
+)
 
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PARENT_DIR)
 set(CMAKE_PROJECT_TOP_LEVEL_INCLUDES "${PARENT_DIR}/conan_provider.cmake")
@@ -22,19 +28,28 @@ project(
 
 #Emsdk doesn't need to be imported
 #Qt probably does that on its own
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network Test)
 
 qt_standard_project_setup()
 
 qt_add_executable(fittrack_frontend
         src/frontend.cpp
 
+        src/App.cpp
+        src/App.h
+
+        ../shared/src/Enums.h
+
+        ../shared/src/Structs/User.cpp
+        ../shared/src/Structs/User.h
+
         src/Util/HttpUtil.cpp
         src/Util/HttpUtil.h
 
-        src/Util/Enums.h
-
         src/Util/JS.h
+
+        src/Util/JsonUtil.cpp
+        src/Util/JsonUtil.h
 
         src/Modules/ModuleController.cpp
         src/Modules/ModuleController.h
@@ -64,6 +79,7 @@ target_link_libraries(fittrack_frontend
         Qt6::Gui
         Qt6::SvgWidgets
         Qt6::Network
+        Qt6::Test
 )
 
 set_target_properties(

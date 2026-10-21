@@ -5,11 +5,11 @@
 
 #include <QMainWindow>
 
-#include "loginwindow.h"
-#include "user_registration.h"
+#include "../../../shared/src/Enums.h"
 #include "../Modules/ModuleController.h"
 #include "../UI/MainPage/MainPageWidget.h"
-#include "../Util/Enums.h"
+#include "loginwindow.h"
+#include "user_registration.h"
 
 class MainWindow : public QMainWindow {
   Q_OBJECT
@@ -20,17 +20,19 @@ public:
 
   void ShowUserRegistrationWindow(std::optional<AccountType> type = std::nullopt) const;
 
+  [[nodiscard]] MainPageWidget* mainPage() const { return _mainPage; }
+  [[nodiscard]] LoginWindow* loginWindow() const { return _loginWindow; }
+  [[nodiscard]] User_Registration* userRegistrationWindow() const { return _userRegistrationWindow; }
+
 public slots:
   void profileTButton_click();
   void SignUpButton_clicked();
 
 private:
-  MainPageWidget* mainPage;
+  MainPageWidget* _mainPage;
 
-  LoginWindow* loginWindow;
-  User_Registration* userRegistrationWindow;
-
-  ModuleController* modules;
+  LoginWindow* _loginWindow;
+  User_Registration* _userRegistrationWindow;
 };
 
 #endif // MAINWINDOW_H

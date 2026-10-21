@@ -1,22 +1,23 @@
-//
-// Created by dougl on 10/15/2026.
-//
-
 #ifndef FITTRACK_ACCOUNTMODULE_H
 #define FITTRACK_ACCOUNTMODULE_H
 
-#include <map>
+#include <optional>
 
 #include <QString>
 #include <QNetworkAccessManager>
 
+#include "../../../shared/src/Structs/User.h"
+
 class AccountModule {
-  QNetworkAccessManager* qnam;
+  std::optional<User> currentUser;
+  //TODO User key. This may just be a browser cookie
 
 public:
-  explicit AccountModule(QNetworkAccessManager* qnam);
+  void AttemptLogIn(const User& user);
+  void LogIn(User user); //TODO User key
+  //void LogOut();
 
-  void HttpTest();
+  void AttemptSignUp(const User& user);
 };
 
 #endif // FITTRACK_ACCOUNTMODULE_H

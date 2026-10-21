@@ -7,34 +7,41 @@
 #include "loginwindow.h"
 #include "../Modules/ModuleController.h"
 
+#include "../App.h"
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent) {
 
-  mainPage = new MainPageWidget(this);
-  loginWindow = new LoginWindow(this);
-  userRegistrationWindow = new User_Registration(this);
-  mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _mainPage = new MainPageWidget(this);
+  _loginWindow = new LoginWindow(this);
+  _userRegistrationWindow = new User_Registration(this);
+  _mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
-  setCentralWidget(mainPage);
+  setCentralWidget(_mainPage);
 
-  mainPage->updateGeometry();
+  _mainPage->updateGeometry();
 
-  connect(mainPage->signUpButton, &QPushButton::clicked, this, &MainWindow::SignUpButton_clicked);
-  connect(mainPage->loginButton, &QPushButton::clicked, this, &MainWindow::profileTButton_click);
+  setFocusPolicy(Qt::FocusPolicy::NoFocus);
+  setWindowFlags(Qt::WindowStaysOnBottomHint);
 
-  modules = new ModuleController();
+  connect(_mainPage->signUpButton, &QPushButton::clicked, this, &MainWindow::SignUpButton_clicked);
+  connect(_mainPage->loginButton, &QPushButton::clicked, this, &MainWindow::profileTButton_click);
 }
 
 MainWindow::~MainWindow() {
-  delete modules;
-  delete loginWindow;
-  delete mainPage;
+  delete _loginWindow;
+  delete _userRegistrationWindow;
+  delete _mainPage;
 }
 
 void MainWindow::profileTButton_click(){
-  modules->accountModule->HttpTest();
-  if (!loginWindow->isVisible()) {
-    loginWindow->show();
+  if (!_loginWindow->isVisible()) {
+    _loginWindow->show();
+
+    //Hide the user registration window if it is up.
+    if (_userRegistrationWindow->isVisible()) {
+      _loginWindow->hide();
+    }
   }
 }
 
@@ -44,10 +51,16 @@ void MainWindow::SignUpButton_clicked() {
 
 void MainWindow::ShowUserRegistrationWindow(
     const std::optional<AccountType> type) const {
-  if (!userRegistrationWindow->isVisible()) {
-    userRegistrationWindow->show();
+  if (!_userRegistrationWindow->isVisible()) {
+    _userRegistrationWindow->show();
+
+    //Hide the login window if it is up.
+    if (_loginWindow->isVisible()) {
+      _loginWindow->hide();
+    }
+
     if (type.has_value()) {
-      userRegistrationWindow->setCurrentAccountType(type.value());
+      _userRegistrationWindow->SetCurrentAccountType(type.value());
     }
   }
 }

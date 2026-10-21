@@ -17,7 +17,7 @@ option(fittrack_BUILD_FRONTEND
     OFF
 )
 option(
-    fittrack_BUILD_TESTS
+    fittrack_BUILD_BACKEND_TESTS
     "Enable building tests and test infrastructure.
     Default: ${PROJECT_IS_TOP_LEVEL}.
     Values: { ON, OFF }."

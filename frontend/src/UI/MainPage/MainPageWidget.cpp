@@ -1,7 +1,3 @@
-//
-// Created by dougl on 10/6/2026.
-//
-
 #include <qsvgwidget.h>
 
 #include <QtWidgets>

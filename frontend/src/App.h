@@ -1,0 +1,37 @@
+#ifndef FITTRACK_APP_H
+#define FITTRACK_APP_H
+
+#include <Qt>
+#include <QApplication>
+#include <QWindow>
+
+#include "frontedn_files/mainwindow.h"
+#include "Modules/ModuleController.h"
+
+
+class App {
+  QApplication* _app = nullptr;
+  QWindow* _window = nullptr;
+  MainWindow* _frontPage = nullptr;
+  ModuleController* _moduleController = nullptr;
+protected:
+  App(int argc, char **argv);
+
+  static App* _instance;
+  static std::mutex _mutex;
+public:
+  App(App& other) = delete;
+  void operator=(const App&) = delete;
+
+  static void Setup(int argc, char **argv);
+  static App* Get();
+
+  ~App();
+
+  [[nodiscard]] QApplication* app() const { return _app; }
+  [[nodiscard]] QWindow* window() const { return _window; }
+  [[nodiscard]] MainWindow* frontPage() const { return _frontPage; }
+  [[nodiscard]] ModuleController* moduleController() const { return _moduleController; }
+};
+
+#endif // FITTRACK_APP_H

@@ -1,7 +1,3 @@
-//
-// Created by dougl on 10/6/2026.
-//
-
 #ifndef FITTRACK_FRONTEND_MAINPAGEWIDGET_H
 #define FITTRACK_FRONTEND_MAINPAGEWIDGET_H
 

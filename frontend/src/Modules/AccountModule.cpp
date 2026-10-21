@@ -1,44 +1,76 @@
-//
-// Created by dougl on 10/15/2026.
-//
-
 #include "AccountModule.h"
 
-#include <cstdio>
-
 #include <QUrl>
-#include <QVariant>
 #include <QNetworkReply>
 #include <QDebug>
 
-#include <emscripten.h>
 
+#include "ModuleController.h"
 #include "../Util/HttpUtil.h"
-#include "../Util/JS.h"
+#include "../Util/JsonUtil.h"
 
-AccountModule::AccountModule(QNetworkAccessManager* qnam) {
-  this->qnam = qnam;
-}
+#include "../App.h"
 
-void AccountModule::HttpTest() {
-  //https://stackoverflow.com/questions/60107604/how-to-send-a-post-request-in-qt-with-the-json-body
-  const auto url = GetHost();
+
+void AccountModule::AttemptLogIn(const User& user) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/login");
   const QNetworkRequest request(url);
 
-  QNetworkReply* reply = this->qnam->get(request);
+  const auto jsonDoc = QJsonDocument(ToJson(user));
 
-  //qDebug() << "attempting to connect to server...";
+  QNetworkReply* reply = App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
-    if(reply->error() == QNetworkReply::NoError){
-      QString contents = QString::fromUtf8(reply->readAll());
+  if(reply->error() == QNetworkReply::NoError){
+    auto code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
-      //qDebug() << contents;
-    } else{
-      QString err = reply->errorString();
-
-      //qDebug() << err;
+    if (code == 200) { //Successful
+      //ToDo read in real user data
+      //ToDo read in user authentication cookie or whatever
+      App::Get()->moduleController()->accountModule()->LogIn(user);
+      App::Get()->frontPage()->loginWindow()->accept();
     }
-    reply->deleteLater();
+    if (code == 404) { //Incorrect
+      App::Get()->frontPage()->loginWindow()->ShowLogInError();
+    }
+  } else{
+    App::Get()->frontPage()->loginWindow()->ShowGeneralError();
+  }
+  reply->deleteLater();
   });
+}
+
+void AccountModule::AttemptSignUp(const User& user) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/register");
+  const QNetworkRequest request(url);
+
+  const auto jsonDoc = QJsonDocument(ToJson(user));
+
+  QNetworkReply* reply = App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
+
+  QObject::connect(reply, &QNetworkReply::finished, [=]() {
+  if(reply->error() == QNetworkReply::NoError){
+    auto code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+
+    if (code == 201) { //Successful
+      //ToDo read in user authentication cookie or whatever
+      App::Get()->moduleController()->accountModule()->LogIn(user);
+      App::Get()->frontPage()->userRegistrationWindow()->accept();
+    }
+    else if (code == 409) { //Account already exists error
+      App::Get()->frontPage()->userRegistrationWindow()->ShowUsernameAlreadyExists();
+    }
+  } else{
+    App::Get()->frontPage()->userRegistrationWindow()->ShowGeneralError();
+    //Do something
+  }
+  reply->deleteLater();
+  });
+}
+
+void AccountModule::LogIn(User user) {
+  user.SetPassword(""); //Don't want to store the password.
+  currentUser = user;
 }
