@@ -26,21 +26,22 @@ include(CMakePackageConfigHelpers)
 add_executable(fittrack_backend
         src/backend.cpp
 
+        ../shared/src/Structs/User.cpp
+        ../shared/src/Structs/User.h
+
+        ../shared/src/Enums.h
+
         src/Util/RequestLogger.cpp
         src/Util/RequestLogger.h
 
         src/Util/JsonUtil.cpp
         src/Util/JsonUtil.h
 
-        src/Api/UserApi.cpp
-        src/Api/UserApi.hpp
-
-        ../shared/src/Structs/User.cpp
-        ../shared/src/Structs/User.h
-
-        ../shared/src/Enums.h
         src/Util/JsonUtil.cpp
         src/Util/JsonUtil.h
+
+        src/Api/UserApi.cpp
+        src/Api/UserApi.hpp
 )
 
 find_package(libpqxx)

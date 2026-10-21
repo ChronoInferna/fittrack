@@ -21,6 +21,10 @@ public:
   void user_signupButton_click();
   void gym_signupButton_click();
 
+  void HideErrors();
+  void ShowLogInError();
+  void ShowGeneralError();
+
 private:
   Ui::LoginWindow *ui;
   QWidget* parent;

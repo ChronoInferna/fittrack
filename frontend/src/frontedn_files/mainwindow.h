@@ -20,17 +20,19 @@ public:
 
   void ShowUserRegistrationWindow(std::optional<AccountType> type = std::nullopt) const;
 
+  [[nodiscard]] MainPageWidget* mainPage() const { return _mainPage; }
+  [[nodiscard]] LoginWindow* loginWindow() const { return _loginWindow; }
+  [[nodiscard]] User_Registration* userRegistrationWindow() const { return _userRegistrationWindow; }
+
 public slots:
   void profileTButton_click();
   void SignUpButton_clicked();
 
 private:
-  MainPageWidget* mainPage;
+  MainPageWidget* _mainPage;
 
-  LoginWindow* loginWindow;
-  User_Registration* userRegistrationWindow;
-
-  ModuleController* modules;
+  LoginWindow* _loginWindow;
+  User_Registration* _userRegistrationWindow;
 };
 
 #endif // MAINWINDOW_H

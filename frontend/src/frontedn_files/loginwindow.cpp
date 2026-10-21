@@ -6,9 +6,11 @@
 #include <QWidget>
 #include <QDialog>
 
-
+#include "../../../shared/src/Structs/User.h"
 #include "user_registration.h"
 #include "mainwindow.h"
+
+#include "../App.h"
 
 LoginWindow::LoginWindow(QWidget *parent)
     : QDialog(parent), ui(new Ui::LoginWindow) {
@@ -16,6 +18,8 @@ LoginWindow::LoginWindow(QWidget *parent)
   ui->setupUi(this);
 
   setWindowTitle(QString("Log In"));
+
+  HideErrors();
 
   connect(ui->login_login_pushbutton, &QPushButton::clicked, this, &LoginWindow::loginButton_click);
   connect(ui->login_cancel_pushbutton, &QPushButton::clicked, this, &LoginWindow::cancelButton_click);
@@ -27,21 +31,20 @@ LoginWindow::~LoginWindow() { delete ui; }
 
 
 void LoginWindow::loginButton_click(){
-  //stores input as text for later use
-  QString username = ui->login_username_input_textedit->toPlainText();
-  QString password = ui->login_password_input_textedit->toPlainText();
+  HideErrors();
 
-  std::vector<QString> inputs;
-  //inputs structured as a 'package' of sorts. vector = [username, password] in order for ease in backend use and manipulation
-  inputs.push_back(username);
-  inputs.push_back(password);
+  // stores input as text for later use
+  const QString username = ui->username_lineEdit->text();
+  const QString password = ui->password_lineEdit->text();
 
-  //if and else statement used in future based on validity test. for now just closes the login page as "accepted"
-  //see details about modal windows
+  const User user = {
+    username.toStdString(),
+    password.toStdString(),
+    "",
+    AccountType::user
+  };
 
-  this->accept();
-  //todo send inputs to AccountModule
-
+ App::Get()->moduleController()->accountModule()->AttemptLogIn(user);
 }
 
 void LoginWindow::cancelButton_click(){
@@ -53,18 +56,25 @@ void LoginWindow::user_signupButton_click(){
   //opens Sign Up Modal window
   this->close();
 
-  //To prevent cyclical dependencies, MainWindow is stored on this as a widget, then cast back here.
-  auto* mainwindow = dynamic_cast<MainWindow*>(parent);
-
-  mainwindow->ShowUserRegistrationWindow(std::optional(AccountType::user));
+  App::Get()->frontPage()->ShowUserRegistrationWindow(std::optional(AccountType::user));
 }
 
 void LoginWindow::gym_signupButton_click(){
   //opens Sign Up Modal window
   this->close();
 
-  //To prevent cyclical dependencies, MainWindow is stored on this as a widget, then cast back here.
-  auto* mainwindow = dynamic_cast<MainWindow*>(parent);
+  App::Get()->frontPage()->ShowUserRegistrationWindow(std::optional(AccountType::gym));
+}
 
-  mainwindow->ShowUserRegistrationWindow(std::optional(AccountType::gym));
+void LoginWindow::HideErrors() {
+  ui->signin_error->hide();
+  ui->general_error->hide();
+}
+
+void LoginWindow::ShowLogInError() {
+  ui->signin_error->show();
+}
+
+void LoginWindow::ShowGeneralError() {
+  ui->general_error->show();
 }

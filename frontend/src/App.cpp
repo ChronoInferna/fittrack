@@ -1,0 +1,33 @@
+#include <cassert>
+
+#include "App.h"
+
+App* App::_instance {nullptr};
+std::mutex App::_mutex;
+
+App::App(int argc, char **argv) {
+  _app = new QApplication(argc, argv);
+  _window = new QWindow();
+  _moduleController = new ModuleController();
+
+  _frontPage = new MainWindow();
+  _frontPage->show();
+}
+
+void App::Setup(int argc, char **argv) {
+  _instance = new App(argc, argv);
+}
+
+App* App::Get() {
+  assert(_instance != nullptr);
+
+  std::lock_guard lock(_mutex); //This ensures thread safety with callbacks
+  return _instance;
+}
+
+App::~App() {
+  delete _frontPage;
+  delete _window;
+  delete _app;
+  delete _moduleController;
+}

@@ -1,6 +1,11 @@
 #include "ModuleController.h"
 
 ModuleController::ModuleController() {
-  qnam = new QNetworkAccessManager();
-  accountModule = new AccountModule(qnam);
+  _qnam = new QNetworkAccessManager();
+  _accountModule = new AccountModule();
+}
+
+ModuleController::~ModuleController() {
+  delete _qnam;
+  delete _accountModule;
 }
