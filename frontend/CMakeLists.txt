@@ -60,16 +60,16 @@ qt_add_executable(fittrack_frontend
         src/UI/MainPage/MainPageWidget.h
         src/UI/MainPage/MainPageWidget.cpp
 
-        src/frontedn_files/mainwindow.cpp
-        src/frontedn_files/mainwindow.h
+        src/frontend_files/mainwindow.cpp
+        src/frontend_files/mainwindow.h
 
-        src/frontedn_files/loginwindow.cpp
-        src/frontedn_files/loginwindow.h
-        src/frontedn_files/loginwindow.ui
+        src/frontend_files/loginwindow.cpp
+        src/frontend_files/loginwindow.h
+        src/frontend_files/loginwindow.ui
 
-        src/frontedn_files/user_registration.cpp
-        src/frontedn_files/user_registration.h
-        src/frontedn_files/user_registration.ui
+        src/frontend_files/user_registration.cpp
+        src/frontend_files/user_registration.h
+        src/frontend_files/user_registration.ui
 )
 
 target_link_libraries(fittrack_frontend

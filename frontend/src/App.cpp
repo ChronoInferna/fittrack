@@ -2,7 +2,7 @@
 
 #include "App.h"
 
-App* App::_instance {nullptr};
+App *App::_instance{nullptr};
 std::mutex App::_mutex;
 
 App::App(int argc, char **argv) {
@@ -14,14 +14,12 @@ App::App(int argc, char **argv) {
   _frontPage->show();
 }
 
-void App::Setup(int argc, char **argv) {
-  _instance = new App(argc, argv);
-}
+void App::Setup(int argc, char **argv) { _instance = new App(argc, argv); }
 
-App* App::Get() {
+App *App::Get() {
   assert(_instance != nullptr);
 
-  std::lock_guard lock(_mutex); //This ensures thread safety with callbacks
+  std::lock_guard lock(_mutex); // This ensures thread safety with callbacks
   return _instance;
 }
 
