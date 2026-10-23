@@ -1,6 +1,8 @@
 #ifndef FITTRACK_APP_H
 #define FITTRACK_APP_H
 
+#include <mutex>
+
 #include <Qt>
 #include <QApplication>
 #include <QWindow>
