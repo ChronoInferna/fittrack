@@ -1,25 +1,24 @@
 #include "AccountModule.h"
 
-#include <QUrl>
-#include <QNetworkReply>
 #include <QDebug>
+#include <QNetworkReply>
+#include <QUrl>
 
-
-#include "ModuleController.h"
 #include "../Util/HttpUtil.h"
 #include "../Util/JsonUtil.h"
+#include "ModuleController.h"
 
 #include "../App.h"
 
-
-void AccountModule::AttemptLogIn(const User& user) {
+void AccountModule::AttemptLogIn(const User &user) {
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/login");
   const QNetworkRequest request(url);
 
   const auto jsonDoc = QJsonDocument(ToJson(user));
 
-  QNetworkReply* reply = App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->get(
+      request, jsonDoc.toJson()); // TODO should be get or post?
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
     const auto code =
@@ -41,14 +40,15 @@ void AccountModule::AttemptLogIn(const User& user) {
   });
 }
 
-void AccountModule::AttemptSignUp(const User& user) {
+void AccountModule::AttemptSignUp(const User &user) {
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/register");
   const QNetworkRequest request(url);
 
   const auto jsonDoc = QJsonDocument(ToJson(user));
 
-  QNetworkReply* reply = App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
+  QNetworkReply *reply =
+      App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
       auto code =
@@ -72,6 +72,6 @@ void AccountModule::AttemptSignUp(const User& user) {
 }
 
 void AccountModule::LogIn(User user) {
-  user.SetPassword(""); //Don't want to store the password.
+  user.SetPassword(""); // Don't want to store the password.
   currentUser = user;
 }

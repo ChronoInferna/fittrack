@@ -3,24 +3,25 @@
 
 #include <mutex>
 
-#include <Qt>
 #include <QApplication>
 #include <QWindow>
+#include <Qt>
 
-#include "frontedn_files/mainwindow.h"
 #include "Modules/ModuleController.h"
-
+#include "frontend_files/mainwindow.h"
 
 class App {
-  QApplication* _app = nullptr;
-  QWindow* _window = nullptr;
-  MainWindow* _frontPage = nullptr;
-  ModuleController* _moduleController = nullptr;
+  QApplication *_app = nullptr;
+  QWindow *_window = nullptr;
+  MainWindow *_frontPage = nullptr;
+  ModuleController *_moduleController = nullptr;
+
 protected:
   App(int argc, char **argv);
 
   static App* _instance; //Current instance
   static std::mutex _mutex; //used for thread safety
+  
 public:
   //Singleton - should not be constructible or assignable
   App(App& other) = delete;
@@ -30,14 +31,16 @@ public:
   static void Setup(int argc, char **argv);
 
   ///Gets the application instance
-  static App* Get();
+  static App *Get();
 
   ~App();
 
-  [[nodiscard]] QApplication* app() const { return _app; }
-  [[nodiscard]] QWindow* window() const { return _window; }
-  [[nodiscard]] MainWindow* frontPage() const { return _frontPage; }
-  [[nodiscard]] ModuleController* moduleController() const { return _moduleController; }
+  [[nodiscard]] QApplication *app() const { return _app; }
+  [[nodiscard]] QWindow *window() const { return _window; }
+  [[nodiscard]] MainWindow *frontPage() const { return _frontPage; }
+  [[nodiscard]] ModuleController *moduleController() const {
+    return _moduleController;
+  }
 };
 
 #endif // FITTRACK_APP_H
