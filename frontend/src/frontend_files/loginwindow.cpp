@@ -23,6 +23,9 @@ LoginWindow::LoginWindow(QWidget *parent)
   connect(ui->login_cancel_pushbutton, &QPushButton::clicked, this, &LoginWindow::cancelButton_click);
   connect(ui->login_user_signup_pushButton, &QPushButton::clicked, this, &LoginWindow::user_signupButton_click);
   connect(ui->login_gym_signup_pushButton, &QPushButton::clicked, this, &LoginWindow::gym_signupButton_click);
+
+  connect(ui->username_lineEdit, &QLineEdit::textEdited, this, &LoginWindow::EditFields);
+  connect(ui->password_lineEdit, &QLineEdit::textEdited, this, &LoginWindow::EditFields);
 }
 
 LoginWindow::~LoginWindow() { delete ui; }
@@ -63,6 +66,20 @@ void LoginWindow::gym_signupButton_click(){
   this->close();
 
   App::Get()->frontPage()->ShowUserRegistrationWindow(std::optional(AccountType::gym));
+}
+
+void LoginWindow::EditFields() {
+  HideErrors();
+
+  // stores input as text for later use
+  const QString username = ui->username_lineEdit->text();
+  const QString password = ui->password_lineEdit->text();
+
+  if (!username.isEmpty() && !password.isEmpty()) {
+    ui->login_login_pushbutton->setEnabled(true);
+  } else {
+    ui->login_login_pushbutton->setEnabled(false);
+  }
 }
 
 void LoginWindow::HideErrors() {
