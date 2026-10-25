@@ -15,6 +15,7 @@ App::App(int argc, char **argv) {
 }
 
 void App::Setup(int argc, char **argv) {
+  assert(_instance == nullptr);
   _instance = new App(argc, argv);
 }
 

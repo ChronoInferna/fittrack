@@ -19,13 +19,17 @@ class App {
 protected:
   App(int argc, char **argv);
 
-  static App* _instance;
-  static std::mutex _mutex;
+  static App* _instance; //Current instance
+  static std::mutex _mutex; //used for thread safety
 public:
+  //Singleton - should not be constructible or assignable
   App(App& other) = delete;
   void operator=(const App&) = delete;
 
+  ///Sets up the application. Should only be called in main.
   static void Setup(int argc, char **argv);
+
+  ///Gets the application instance
   static App* Get();
 
   ~App();
