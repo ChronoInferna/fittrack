@@ -29,9 +29,6 @@ void User_Registration::registrationbutton_click(){
   const QString orgName = ui->organization_lineEdit->text();
   const QString password = ui->password_lineEdit->text();
   const QString cpassword = ui->confirm_password_lineEdit->text();
-  // if and else statement used in future based on validity test. for now just
-  // closes the login page as "accepted"
-//see details about modal windows
   //check if passwords match
   if(password != cpassword){
     ShowPasswordsAreNotTheSame();
@@ -45,6 +42,7 @@ void User_Registration::registrationbutton_click(){
     };
 
 
+    //The window will be closed if login is successful
     App::Get()->moduleController()->accountModule()->AttemptSignUp(user);
   }
 }

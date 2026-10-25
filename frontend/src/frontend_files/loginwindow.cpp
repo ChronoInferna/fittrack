@@ -1,8 +1,6 @@
 #include "loginwindow.h"
 #include "ui_loginwindow.h"
 
-#include <vector>
-
 #include <QWidget>
 #include <QDialog>
 
@@ -44,7 +42,8 @@ void LoginWindow::loginButton_click(){
     AccountType::user
   };
 
- App::Get()->moduleController()->accountModule()->AttemptLogIn(user);
+  //The window will be closed if login is successful
+  App::Get()->moduleController()->accountModule()->AttemptLogIn(user);
 }
 
 void LoginWindow::cancelButton_click(){
