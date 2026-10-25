@@ -11,6 +11,7 @@ public:
   METHOD_LIST_BEGIN
   METHOD_ADD(UserApi::getInfo, "/{1}", Get);
   METHOD_ADD(UserApi::login, "/login", Get); // Test endpoint - need {1} later
+  METHOD_ADD(UserApi::registerUser, "/register", Post); // NEW
   METHOD_LIST_END
 
   void getInfo(const HttpRequestPtr &req,
@@ -18,6 +19,8 @@ public:
                std::string username) const;
   void login(const HttpRequestPtr &req,
              std::function<void(const HttpResponsePtr &)> &&callback) const;
+  void registerUser(const HttpRequestPtr &req,
+              std::function<void(const HttpResponsePtr &)> &&callback) const;
 
 public:
   UserApi() { LOG_DEBUG << "User constructor!"; }
