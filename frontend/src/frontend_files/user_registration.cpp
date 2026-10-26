@@ -76,12 +76,12 @@ void User_Registration::cancelbutton_click(){
 
 void User_Registration::UserButton_clicked() {
   SetCurrentAccountType(AccountType::user);
-  HideErrors();
+  EditFields();
 }
 
 void User_Registration::GymButton_clicked() {
   SetCurrentAccountType(AccountType::gym);
-  HideErrors();
+  EditFields();
 }
 
 void User_Registration::SetCurrentAccountType(AccountType accountType) {
