@@ -75,6 +75,9 @@ backend/conanfile.py
 frontend/CMakePresets.json
 frontend/conanfile.py
 
+# python
+.venv
+
 # debug information files
 *.dwo
 

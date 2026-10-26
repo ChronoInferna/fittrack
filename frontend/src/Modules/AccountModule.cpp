@@ -21,23 +21,22 @@ void AccountModule::AttemptLogIn(const User &user) {
       request, jsonDoc.toJson()); // TODO should be get or post?
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
-    if (reply->error() == QNetworkReply::NoError) {
-      auto code =
-          reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const auto code =
+      reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
-      if (code == 200) { // Successful
+    if (code == 200) { // Successful
         // ToDo read in real user data
-        // ToDo read in user authentication cookie or whatever
+        // ToDo how are we authenticating the user?
         App::Get()->moduleController()->accountModule()->LogIn(user);
         App::Get()->frontPage()->loginWindow()->accept();
-      }
-      if (code == 404) { // Incorrect
-        App::Get()->frontPage()->loginWindow()->ShowLogInError();
-      }
-    } else {
-      App::Get()->frontPage()->loginWindow()->ShowGeneralError();
     }
-    reply->deleteLater();
+    else if (code == 404) { // Incorrect
+      App::Get()->frontPage()->loginWindow()->ShowLogInError();
+    }
+    else {
+      App::Get()->frontPage()->loginWindow()->ShowGeneralError();
+	}
+  reply->deleteLater();
   });
 }
 
@@ -52,25 +51,23 @@ void AccountModule::AttemptSignUp(const User &user) {
       App::Get()->moduleController()->qnam()->post(request, jsonDoc.toJson());
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {
-    if (reply->error() == QNetworkReply::NoError) {
       auto code =
           reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
-      if (code == 201) { // Successful
-        // ToDo read in user authentication cookie or whatever
-        App::Get()->moduleController()->accountModule()->LogIn(user);
-        App::Get()->frontPage()->userRegistrationWindow()->accept();
-      } else if (code == 409) { // Account already exists error
-        App::Get()
-            ->frontPage()
-            ->userRegistrationWindow()
-            ->ShowUsernameAlreadyExists();
-      }
-    } else {
-      App::Get()->frontPage()->userRegistrationWindow()->ShowGeneralError();
-      // Do something
+    if (code == 201) { // Successful
+      // ToDo how are we authenticating the user?
+      App::Get()->moduleController()->accountModule()->LogIn(user);
+      App::Get()->frontPage()->userRegistrationWindow()->accept();
+    } else if (code == 409) { // Account already exists error
+      App::Get()
+      ->frontPage()
+      ->userRegistrationWindow()
+      ->ShowUsernameAlreadyExists();
     }
-    reply->deleteLater();
+    else {
+      App::Get()->frontPage()->userRegistrationWindow()->ShowGeneralError();
+  }
+  reply->deleteLater();
   });
 }
 

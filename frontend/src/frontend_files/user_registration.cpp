@@ -18,6 +18,11 @@ User_Registration::User_Registration(QWidget *parent)
   connect(ui->gym_account_button, &QPushButton::clicked, this, &User_Registration::GymButton_clicked);
   connect(ui->uregister_cancel_pushButton, &QPushButton::clicked, this, &User_Registration::cancelbutton_click);
   connect(ui->register_pushButton, &QPushButton::clicked, this, &User_Registration::registrationbutton_click);
+
+  connect(ui->username_lineEdit, &QLineEdit::textEdited, this, &User_Registration::EditFields);
+  connect(ui->organization_lineEdit, &QLineEdit::textEdited, this, &User_Registration::EditFields);
+  connect(ui->password_lineEdit, &QLineEdit::textEdited, this, &User_Registration::EditFields);
+  connect(ui->confirm_password_lineEdit, &QLineEdit::textEdited, this, &User_Registration::EditFields);
 }
 
 User_Registration::~User_Registration() { delete ui; }
@@ -28,24 +33,39 @@ void User_Registration::registrationbutton_click(){
   const QString username = ui->username_lineEdit->text();
   const QString orgName = ui->organization_lineEdit->text();
   const QString password = ui->password_lineEdit->text();
+
+  //All validation is already done
+  const User user = {
+    username.toStdString(),
+    password.toStdString(),
+    currentAccountType == AccountType::user ? "" : orgName.toStdString(), //turn to empty string if not needed to reduce packet size.
+    currentAccountType
+  };
+
+
+  //The window will be closed if login is successful
+  App::Get()->moduleController()->accountModule()->AttemptSignUp(user);
+}
+
+void User_Registration::EditFields() {
+  HideErrors();
+  // get current inputs
+  const QString username = ui->username_lineEdit->text();
+  const QString orgName = ui->organization_lineEdit->text();
+  const QString password = ui->password_lineEdit->text();
   const QString cpassword = ui->confirm_password_lineEdit->text();
-  // if and else statement used in future based on validity test. for now just
-  // closes the login page as "accepted"
-//see details about modal windows
+
   //check if passwords match
-  if(password != cpassword){
+  if(password != cpassword) {
     ShowPasswordsAreNotTheSame();
+    ui->register_pushButton->setEnabled(false);
+    return;
+  }
+
+  if (!username.isEmpty() && (!orgName.isEmpty() || currentAccountType == AccountType::user) && !password.isEmpty()) {
+    ui->register_pushButton->setEnabled(true);
   } else {
-
-    const User user = {
-      username.toStdString(),
-      password.toStdString(),
-      currentAccountType == AccountType::user ? "" : orgName.toStdString(), //turn to empty string if not needed to reduce packet size.
-      currentAccountType
-    };
-
-
-    App::Get()->moduleController()->accountModule()->AttemptSignUp(user);
+    ui->register_pushButton->setEnabled(false);
   }
 }
 

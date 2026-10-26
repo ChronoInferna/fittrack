@@ -16,10 +16,12 @@ class LoginWindow : public QDialog {
 public:
   explicit LoginWindow(QWidget *parent = nullptr);
   ~LoginWindow() override;
+
   void loginButton_click();
   void cancelButton_click();
   void user_signupButton_click();
   void gym_signupButton_click();
+  void EditFields();
 
   void HideErrors();
   void ShowLogInError();

@@ -28,6 +28,7 @@ public:
 public slots:
   void UserButton_clicked();
   void GymButton_clicked();
+  void EditFields();
 
 private:
   Ui::User_Registration *ui;
