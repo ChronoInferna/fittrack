@@ -17,7 +17,7 @@ void AccountModule::AttemptLogIn(const User &user) {
 
   const auto jsonDoc = QJsonDocument(ToJson(user));
 
-  QNetworkReply *reply = App::Get()->moduleController()->qnam()->get(
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
       request, jsonDoc.toJson()); // TODO should be get or post?
 
   QObject::connect(reply, &QNetworkReply::finished, [=]() {

@@ -21,6 +21,7 @@ class User {
   AccountType _type = AccountType::user;
 
 public:
+  User() = default;
 
   User(std::string username, std::string password, std::string organization,
        const AccountType type) {
