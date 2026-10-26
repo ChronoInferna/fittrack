@@ -42,6 +42,8 @@ add_executable(fittrack_backend
 
         src/Api/UserApi.cpp
         src/Api/UserApi.hpp
+        src/Util/HttpUtils.cpp
+        src/Util/HttpUtils.h
 )
 
 find_package(libpqxx)
