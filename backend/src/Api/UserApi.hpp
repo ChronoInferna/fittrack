@@ -1,7 +1,7 @@
 #pragma once
 
-#include <drogon/HttpController.h>
 #include "../../../shared/src/Structs/User.h"
+#include <drogon/HttpController.h>
 
 using namespace drogon;
 
@@ -12,8 +12,8 @@ class UserApi : public HttpController<UserApi> {
 public:
   METHOD_LIST_BEGIN
   METHOD_ADD(UserApi::getInfo, "/{1}", Get);
-  METHOD_ADD(UserApi::login, "/login", Post); // Test endpoint - need {1} later
-  METHOD_ADD(UserApi::registerUser, "/register", Post); // NEW
+  METHOD_ADD(UserApi::login, "/auth/login", Post);
+  METHOD_ADD(UserApi::registerUser, "/register", Post);
   METHOD_LIST_END
 
   void getInfo(const HttpRequestPtr &req,
@@ -22,7 +22,7 @@ public:
   void login(const HttpRequestPtr &req,
              std::function<void(const HttpResponsePtr &)> &&callback);
   void registerUser(const HttpRequestPtr &req,
-              std::function<void(const HttpResponsePtr &)> &&callback);
+                    std::function<void(const HttpResponsePtr &)> &&callback);
 
 public:
   UserApi() { LOG_DEBUG << "User constructor!"; }

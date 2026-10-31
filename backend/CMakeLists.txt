@@ -54,24 +54,12 @@ target_link_libraries(fittrack_backend
         libpqxx::pqxx
 )
 
-#[[
-target_sources(
-    fittrack_backend
-    PUBLIC
-    FILE_SET HEADERS
-    BASE_DIRS
-    "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    "${CMAKE_CURRENT_BINARY_DIR}/include"
-)
-#]]
-
 set_target_properties(
         fittrack_backend
         PROPERTIES VERIFY_INTERFACE_HEADER_SETS ${PROJECT_IS_TOP_LEVEL}
 )
 
-#add_subdirectory(include/fittrack)
-#if(fittrack_BUILD_TESTS)
-#    enable_testing()
-#    # add_subdirectory(tests/fittrack)
-#endif()
+if(fittrack_BUILD_BACKEND_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

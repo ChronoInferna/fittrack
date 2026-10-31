@@ -1,14 +1,43 @@
 #include "UserApi.hpp"
 
-#include <utility>
 #include <map>
 #include <mutex>
-#include <sstream>
+#include <spanstream>
 #include <string>
+#include <utility>
 
 #include "../../../shared/src/Structs/User.h"
-#include "../Util/JsonUtil.h"
 #include "../Util/HttpUtils.h"
+#include "../Util/JsonUtil.h"
+
+namespace {
+
+static std::optional<Json::Value> ParseJson(const HttpRequestPtr &req) {
+
+  Json::CharReaderBuilder builder;
+  Json::Value json;
+  std::string errors;
+
+  std::ispanstream stream(req->body());
+
+  if (!Json::parseFromStream(builder, stream, &json, &errors)) {
+    return std::nullopt;
+  }
+
+  if (!json.isObject()) {
+    return std::nullopt;
+  }
+
+  return json;
+}
+
+static Json::Value PublicUserJson(const User &user) {
+  User publicUser = {user.GetUsername(), "", "", AccountType::user};
+
+  return ToJson(publicUser);
+}
+
+} // namespace
 
 namespace api::v1 {
 
@@ -27,91 +56,86 @@ void UserApi::getInfo(const HttpRequestPtr &req,
   callback(response);
 }
 
-void UserApi::login(
-    const HttpRequestPtr &req,
-    std::function<void(const HttpResponsePtr &)> &&callback) {
+void UserApi::login(const HttpRequestPtr &req,
+                    std::function<void(const HttpResponsePtr &)> &&callback) {
 
-  //Turn the plain text into JSON.
-  std::string bodyText(req->body());
-  std::istringstream bodyStream(bodyText);
-  Json::Value json;
-  try {
-    bodyStream >> json;
-  } catch (...) {
-    SendStatus(req, callback, k400BadRequest);
-    return;
-  }
-  if (!json.isObject()) {
+  // Turn the plain text into JSON.
+  auto json = ParseJson(req);
+  if (!json) {
     SendStatus(req, callback, k400BadRequest);
     return;
   }
 
-  //check the required fields.
-  User user = ReadJsonAsUser(json);
-  if (user.GetUsername().empty() || user.GetPassword().empty()) {
+  // check the required fields.
+  User credentials = ReadJsonAsUser(*json);
+  if (credentials.GetUsername().empty() || credentials.GetPassword().empty()) {
     SendStatus(req, callback, k400BadRequest);
     return;
   }
 
-  //Return the user if it is valid
-  usersMutex.lock();
-  bool success = users.contains(user.GetUsername()) && users[user.GetUsername()].GetPassword() == user.GetPassword();
-  Json::Value retJson;
+  // Return the user if it is valid
+  std::optional<User> authenticatedUser;
 
-  if (success) {
-    retJson = ToJson(users[user.GetUsername()]);
-  }
-  usersMutex.unlock();
+  {
+    std::lock_guard lock(usersMutex);
 
-  //Tell the frontend what happened.
-  if (!success) {
-    SendStatus(req, callback, k404NotFound);
-  } else {
-    const auto response = HttpResponse::newHttpJsonResponse(retJson);
-    SetCodeAndHeaders(response, req, callback, k200OK);
+    // TODO database
+    auto it = users.find(credentials.GetUsername());
+
+    if (it != users.end() &&
+        it->second.GetPassword() == credentials.GetPassword()) {
+      authenticatedUser = it->second;
+    }
   }
+
+  if (!authenticatedUser) {
+    SendStatus(req, callback, k401Unauthorized);
+    return;
+  }
+
+  auto response =
+      HttpResponse::newHttpJsonResponse(PublicUserJson(*authenticatedUser));
+  SetCodeAndHeaders(response, req, callback, k200OK);
 }
 
 void UserApi::registerUser(
     const HttpRequestPtr &req,
     std::function<void(const HttpResponsePtr &)> &&callback) {
 
-  //Turn the plain text into JSON.
-  std::string bodyText(req->body());
-  std::istringstream bodyStream(bodyText);
-  Json::Value json;
-  try {
-    bodyStream >> json;
-  } catch (...) {
-    SendStatus(req, callback, k400BadRequest);
-    return;
-  }
-  if (!json.isObject()) {
+  // Turn the plain text into JSON.
+  auto json = ParseJson(req);
+  if (!json) {
     SendStatus(req, callback, k400BadRequest);
     return;
   }
 
-  //check the required fields.
-  User user = ReadJsonAsUser(json);
+  // check the required fields.
+  User user = ReadJsonAsUser(*json);
   if (user.GetUsername().empty() || user.GetPassword().empty()) {
     SendStatus(req, callback, k400BadRequest);
     return;
   }
 
-  //Save the user if that username isnt already taken.
-  usersMutex.lock();
-  bool alreadyExists = users.count(user.GetUsername()) > 0;
-  if (!alreadyExists) {
-    users.emplace(user.GetUsername(), user);
-  }
-  usersMutex.unlock();
+  // Save the user if that username isnt already taken.
+  bool alreadyExists = false;
+  {
+    std::lock_guard<std::mutex> lock(usersMutex);
 
-  //Tell the frontend what happened.
+    alreadyExists = users.count(user.GetUsername()) > 0;
+
+    if (!alreadyExists) {
+      users.emplace(user.GetUsername(), user);
+    }
+  }
+
+  // Tell the frontend what happened.
   if (alreadyExists) {
     SendStatus(req, callback, k409Conflict);
-  } else {
-    SendStatus(req, callback, k201Created);
+    return;
   }
+
+  auto response = HttpResponse::newHttpJsonResponse(PublicUserJson(user));
+  SetCodeAndHeaders(response, req, callback, k201Created);
 }
 
 } // namespace api::v1
