@@ -1,0 +1,6 @@
+
+<RCC>
+    <qresource prefix="/images">
+        <file alias="barbell-biceps.gif">resources/running.gif</file>
+    </qresource>
+</RCC>

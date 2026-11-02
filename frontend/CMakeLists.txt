@@ -55,6 +55,11 @@ qt_add_executable(fittrack_frontend
         src/frontedn_files/user_registration.cpp
         src/frontedn_files/user_registration.h
         src/frontedn_files/user_registration.ui
+        src/frontedn_files/user_home.cpp
+        src/frontedn_files/user_home.h
+        src/frontedn_files/user_home.cpp
+        src/frontedn_files/user_home.h
+        src/frontedn_files/user_home.ui
 )
 
 target_link_libraries(fittrack_frontend

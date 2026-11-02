@@ -10,7 +10,7 @@ qt_add_executable(frontedn_files
         main.cpp
         loginwindow.cpp
         loginwindow.h
-
+        resources.qrc
         mainwindow.h mainwindow.cpp mainwindow.ui
         loginwindow.ui
         user_registration.h user_registration.cpp user_registration.ui
