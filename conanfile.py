@@ -21,7 +21,6 @@ class fittrackRecipe(ConanFile):
 
     def requirements(self):
         if self.settings.os != "Emscripten":
-            self.requires("libpqxx/8.0.2")
             self.requires("drogon/1.9.13")
 
     def generate(self):
