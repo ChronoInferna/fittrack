@@ -5,7 +5,7 @@
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,
   username      VARCHAR(255) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
+  password      VARCHAR(255) NOT NULL,
   organization  VARCHAR(100), -- Only used by gym accounts
   account_type  VARCHAR(20)  NOT NULL
                 CHECK (account_type IN ('user', 'gym'))
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS workouts (
 );
 
 CREATE TABLE IF NOT EXISTS workout_muscle_groups (
-    workout_id     INTEGER REFERENCES workouts(id) ON DELETE CASCADE,
+    workout_id      INTEGER REFERENCES workouts(id) ON DELETE CASCADE,
     muscle_group_id INTEGER REFERENCES muscle_groups(id) ON DELETE CASCADE,
 
     PRIMARY KEY (workout_id, muscle_group_id)

@@ -44,6 +44,9 @@ add_executable(fittrack_backend
         src/Api/UserApi.hpp
         src/Util/HttpUtils.cpp
         src/Util/HttpUtils.h
+
+        src/models/Users.cc
+        src/models/Users.h
 )
 
 find_package(libpqxx)
@@ -51,7 +54,6 @@ find_package(Drogon)
 target_link_libraries(fittrack_backend
         PRIVATE
         Drogon::Drogon
-        libpqxx::pqxx
 )
 
 set_target_properties(

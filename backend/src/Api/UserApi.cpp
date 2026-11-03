@@ -9,6 +9,9 @@
 #include "../../../shared/src/Structs/User.h"
 #include "../Util/HttpUtils.h"
 #include "../Util/JsonUtil.h"
+#include "../models/Users.h"
+
+using namespace drogon::orm;
 
 namespace {
 
@@ -79,12 +82,18 @@ void UserApi::login(const HttpRequestPtr &req,
   {
     std::lock_guard lock(usersMutex);
 
-    // TODO database
-    auto it = users.find(credentials.GetUsername());
-
-    if (it != users.end() &&
-        it->second.GetPassword() == credentials.GetPassword()) {
-      authenticatedUser = it->second;
+    auto dbClient = drogon::app().getDbClient();
+    Mapper<drogon_model::fittrack::Users> mapper(dbClient);
+    try {
+      auto user = mapper.findOne(
+          Criteria(drogon_model::fittrack::Users::Cols::_username,
+                   CompareOperator::EQ, credentials.GetUsername()));
+      if (user.getValueOfPassword() == credentials.GetPassword()) {
+        authenticatedUser = {user.getValueOfUsername(), "", "",
+                             AccountType::user};
+      }
+    } catch (const UnexpectedRows &e) {
+      LOG_ERROR << "User not found!";
     }
   }
 
@@ -121,10 +130,24 @@ void UserApi::registerUser(
   {
     std::lock_guard<std::mutex> lock(usersMutex);
 
-    alreadyExists = users.count(user.GetUsername()) > 0;
-
-    if (!alreadyExists) {
-      users.emplace(user.GetUsername(), user);
+    auto dbClient = drogon::app().getDbClient();
+    Mapper<drogon_model::fittrack::Users> mapper(dbClient);
+    try {
+      auto existingUser = mapper.findOne(
+          Criteria(drogon_model::fittrack::Users::Cols::_username,
+                   CompareOperator::EQ, user.GetUsername()));
+      if (existingUser.getId()) {
+        alreadyExists = true;
+      } else {
+        drogon_model::fittrack::Users newUser;
+        newUser.setUsername(user.GetUsername());
+        newUser.setPassword(user.GetPassword());
+        newUser.setOrganization(user.GetOrganization());
+        newUser.setAccountType("user");
+        mapper.insert(newUser);
+      }
+    } catch (const UnexpectedRows &e) {
+      LOG_ERROR << "Error checking for existing user";
     }
   }
 
