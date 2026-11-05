@@ -12,12 +12,9 @@
 
 #include <string>
 
-
 using namespace drogon;
 using namespace drogon::orm;
 using namespace drogon_model::fittrack;
-
-
 
 const std::string Users::Cols::_id = "\"id\"";
 
@@ -29,1167 +26,936 @@ const std::string Users::Cols::_organization = "\"organization\"";
 
 const std::string Users::Cols::_account_type = "\"account_type\"";
 
-
 const std::string Users::primaryKeyName = "id";
-
 
 const bool Users::hasPrimaryKey = true;
 
 const std::string Users::tableName = "\"users\"";
 
-const std::vector<typename Users::MetaData> Users::metaData_={
-{"id","int32_t","integer",4,1,1,1},
-{"username","std::string","character varying",255,0,0,1},
-{"password","std::string","character varying",255,0,0,1},
-{"organization","std::string","character varying",100,0,0,0},
-{"account_type","std::string","character varying",20,0,0,1}
+const std::vector<typename Users::MetaData> Users::metaData_ = {
+    {"id", "int32_t", "integer", 4, 1, 1, 1},
+    {"username", "std::string", "character varying", 255, 0, 0, 1},
+    {"password", "std::string", "character varying", 255, 0, 0, 1},
+    {"organization", "std::string", "character varying", 100, 0, 0, 0},
+    {"account_type", "std::string", "character varying", 20, 0, 0, 1}
 
 };
-const std::string &Users::getColumnName(size_t index) noexcept(false)
-{
-    assert(index < metaData_.size());
-    return metaData_[index].colName_;
+const std::string &Users::getColumnName(size_t index) noexcept(false) {
+  assert(index < metaData_.size());
+  return metaData_[index].colName_;
 }
-Users::Users(const Row &r, const ssize_t indexOffset) noexcept
-{
-    if(indexOffset < 0)
-    {
+Users::Users(const Row &r, const ssize_t indexOffset) noexcept {
+  if (indexOffset < 0) {
 
-        if(!r["id"].isNull())
-        {
+    if (!r["id"].isNull()) {
 
-            id_=std::make_shared<int32_t>(r["id"].as<int32_t>());
-
-        }
-
-        if(!r["username"].isNull())
-        {
-
-            username_=std::make_shared<std::string>(r["username"].as<std::string>());
-
-        }
-
-        if(!r["password"].isNull())
-        {
-
-            password_=std::make_shared<std::string>(r["password"].as<std::string>());
-
-        }
-
-        if(!r["organization"].isNull())
-        {
-
-            organization_=std::make_shared<std::string>(r["organization"].as<std::string>());
-
-        }
-
-        if(!r["account_type"].isNull())
-        {
-
-            accountType_=std::make_shared<std::string>(r["account_type"].as<std::string>());
-
-        }
-
-    }
-    else
-    {
-        size_t offset = (size_t)indexOffset;
-        if(offset + 5 > r.size())
-        {
-            LOG_FATAL << "Invalid SQL result for this model";
-            return;
-        }
-        size_t index;
-
-        index = offset + 0;
-        if(!r[index].isNull())
-        {
-
-            id_=std::make_shared<int32_t>(r[index].as<int32_t>());
-
-        }
-
-        index = offset + 1;
-        if(!r[index].isNull())
-        {
-
-            username_=std::make_shared<std::string>(r[index].as<std::string>());
-
-        }
-
-        index = offset + 2;
-        if(!r[index].isNull())
-        {
-
-            password_=std::make_shared<std::string>(r[index].as<std::string>());
-
-        }
-
-        index = offset + 3;
-        if(!r[index].isNull())
-        {
-
-            organization_=std::make_shared<std::string>(r[index].as<std::string>());
-
-        }
-
-        index = offset + 4;
-        if(!r[index].isNull())
-        {
-
-            accountType_=std::make_shared<std::string>(r[index].as<std::string>());
-
-        }
-
+      id_ = std::make_shared<int32_t>(r["id"].as<int32_t>());
     }
 
+    if (!r["username"].isNull()) {
+
+      username_ =
+          std::make_shared<std::string>(r["username"].as<std::string>());
+    }
+
+    if (!r["password"].isNull()) {
+
+      password_ =
+          std::make_shared<std::string>(r["password"].as<std::string>());
+    }
+
+    if (!r["organization"].isNull()) {
+
+      organization_ =
+          std::make_shared<std::string>(r["organization"].as<std::string>());
+    }
+
+    if (!r["account_type"].isNull()) {
+
+      accountType_ =
+          std::make_shared<std::string>(r["account_type"].as<std::string>());
+    }
+
+  } else {
+    size_t offset = (size_t)indexOffset;
+    if (offset + 5 > r.size()) {
+      LOG_FATAL << "Invalid SQL result for this model";
+      return;
+    }
+    size_t index;
+
+    index = offset + 0;
+    if (!r[index].isNull()) {
+
+      id_ = std::make_shared<int32_t>(r[index].as<int32_t>());
+    }
+
+    index = offset + 1;
+    if (!r[index].isNull()) {
+
+      username_ = std::make_shared<std::string>(r[index].as<std::string>());
+    }
+
+    index = offset + 2;
+    if (!r[index].isNull()) {
+
+      password_ = std::make_shared<std::string>(r[index].as<std::string>());
+    }
+
+    index = offset + 3;
+    if (!r[index].isNull()) {
+
+      organization_ = std::make_shared<std::string>(r[index].as<std::string>());
+    }
+
+    index = offset + 4;
+    if (!r[index].isNull()) {
+
+      accountType_ = std::make_shared<std::string>(r[index].as<std::string>());
+    }
+  }
 }
 
-Users::Users(const Json::Value &pJson, const std::vector<std::string> &pMasqueradingVector) noexcept(false)
-{
-    if(pMasqueradingVector.size() != 5)
-    {
-        LOG_ERROR << "Bad masquerading vector";
-        return;
-    }
+Users::Users(
+    const Json::Value &pJson,
+    const std::vector<std::string> &pMasqueradingVector) noexcept(false) {
+  if (pMasqueradingVector.size() != 5) {
+    LOG_ERROR << "Bad masquerading vector";
+    return;
+  }
 
-    if(!pMasqueradingVector[0].empty() && pJson.isMember(pMasqueradingVector[0]))
-    {
-        dirtyFlag_[0] = true;
-        if(!pJson[pMasqueradingVector[0]].isNull())
-        {
-            id_=std::make_shared<int32_t>((int32_t)pJson[pMasqueradingVector[0]].asInt64());
-        }
-    }
-
-    if(!pMasqueradingVector[1].empty() && pJson.isMember(pMasqueradingVector[1]))
-    {
-        dirtyFlag_[1] = true;
-        if(!pJson[pMasqueradingVector[1]].isNull())
-        {
-            username_=std::make_shared<std::string>(pJson[pMasqueradingVector[1]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[2].empty() && pJson.isMember(pMasqueradingVector[2]))
-    {
-        dirtyFlag_[2] = true;
-        if(!pJson[pMasqueradingVector[2]].isNull())
-        {
-            password_=std::make_shared<std::string>(pJson[pMasqueradingVector[2]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[3].empty() && pJson.isMember(pMasqueradingVector[3]))
-    {
-        dirtyFlag_[3] = true;
-        if(!pJson[pMasqueradingVector[3]].isNull())
-        {
-            organization_=std::make_shared<std::string>(pJson[pMasqueradingVector[3]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[4].empty() && pJson.isMember(pMasqueradingVector[4]))
-    {
-        dirtyFlag_[4] = true;
-        if(!pJson[pMasqueradingVector[4]].isNull())
-        {
-            accountType_=std::make_shared<std::string>(pJson[pMasqueradingVector[4]].asString());
-        }
-    }
-
-}
-
-Users::Users(const Json::Value &pJson) noexcept(false)
-{
-
-    if(pJson.isMember("id"))
-    {
-        dirtyFlag_[0]=true;
-        if(!pJson["id"].isNull())
-        {
-            id_=std::make_shared<int32_t>((int32_t)pJson["id"].asInt64());
-        }
-    }
-
-    if(pJson.isMember("username"))
-    {
-        dirtyFlag_[1]=true;
-        if(!pJson["username"].isNull())
-        {
-            username_=std::make_shared<std::string>(pJson["username"].asString());
-        }
-    }
-
-    if(pJson.isMember("password"))
-    {
-        dirtyFlag_[2]=true;
-        if(!pJson["password"].isNull())
-        {
-            password_=std::make_shared<std::string>(pJson["password"].asString());
-        }
-    }
-
-    if(pJson.isMember("organization"))
-    {
-        dirtyFlag_[3]=true;
-        if(!pJson["organization"].isNull())
-        {
-            organization_=std::make_shared<std::string>(pJson["organization"].asString());
-        }
-    }
-
-    if(pJson.isMember("account_type"))
-    {
-        dirtyFlag_[4]=true;
-        if(!pJson["account_type"].isNull())
-        {
-            accountType_=std::make_shared<std::string>(pJson["account_type"].asString());
-        }
-    }
-
-}
-
-void Users::updateByMasqueradedJson(const Json::Value &pJson,
-                                            const std::vector<std::string> &pMasqueradingVector) noexcept(false)
-{
-    if(pMasqueradingVector.size() != 5)
-    {
-        LOG_ERROR << "Bad masquerading vector";
-        return;
-    }
-
-    if(!pMasqueradingVector[0].empty() && pJson.isMember(pMasqueradingVector[0]))
-    {
-        if(!pJson[pMasqueradingVector[0]].isNull())
-        {
-            id_=std::make_shared<int32_t>((int32_t)pJson[pMasqueradingVector[0]].asInt64());
-        }
-    }
-
-    if(!pMasqueradingVector[1].empty() && pJson.isMember(pMasqueradingVector[1]))
-    {
-        dirtyFlag_[1] = true;
-        if(!pJson[pMasqueradingVector[1]].isNull())
-        {
-            username_=std::make_shared<std::string>(pJson[pMasqueradingVector[1]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[2].empty() && pJson.isMember(pMasqueradingVector[2]))
-    {
-        dirtyFlag_[2] = true;
-        if(!pJson[pMasqueradingVector[2]].isNull())
-        {
-            password_=std::make_shared<std::string>(pJson[pMasqueradingVector[2]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[3].empty() && pJson.isMember(pMasqueradingVector[3]))
-    {
-        dirtyFlag_[3] = true;
-        if(!pJson[pMasqueradingVector[3]].isNull())
-        {
-            organization_=std::make_shared<std::string>(pJson[pMasqueradingVector[3]].asString());
-        }
-    }
-
-    if(!pMasqueradingVector[4].empty() && pJson.isMember(pMasqueradingVector[4]))
-    {
-        dirtyFlag_[4] = true;
-        if(!pJson[pMasqueradingVector[4]].isNull())
-        {
-            accountType_=std::make_shared<std::string>(pJson[pMasqueradingVector[4]].asString());
-        }
-    }
-
-}
-
-void Users::updateByJson(const Json::Value &pJson) noexcept(false)
-{
-
-    if(pJson.isMember("id"))
-    {
-        if(!pJson["id"].isNull())
-        {
-            id_=std::make_shared<int32_t>((int32_t)pJson["id"].asInt64());
-        }
-    }
-
-    if(pJson.isMember("username"))
-    {
-        dirtyFlag_[1] = true;
-        if(!pJson["username"].isNull())
-        {
-            username_=std::make_shared<std::string>(pJson["username"].asString());
-        }
-    }
-
-    if(pJson.isMember("password"))
-    {
-        dirtyFlag_[2] = true;
-        if(!pJson["password"].isNull())
-        {
-            password_=std::make_shared<std::string>(pJson["password"].asString());
-        }
-    }
-
-    if(pJson.isMember("organization"))
-    {
-        dirtyFlag_[3] = true;
-        if(!pJson["organization"].isNull())
-        {
-            organization_=std::make_shared<std::string>(pJson["organization"].asString());
-        }
-    }
-
-    if(pJson.isMember("account_type"))
-    {
-        dirtyFlag_[4] = true;
-        if(!pJson["account_type"].isNull())
-        {
-            accountType_=std::make_shared<std::string>(pJson["account_type"].asString());
-        }
-    }
-
-}
-
-const int32_t &Users::getValueOfId() const noexcept
-{
-    static const int32_t defaultValue = int32_t();
-    if(id_)
-        return *id_;
-    return defaultValue;
-}
-const std::shared_ptr<int32_t> &Users::getId() const noexcept
-{
-    return id_;
-}
-void Users::setId(const int32_t &pId) noexcept
-{
-    id_ = std::make_shared<int32_t>(pId);
+  if (!pMasqueradingVector[0].empty() &&
+      pJson.isMember(pMasqueradingVector[0])) {
     dirtyFlag_[0] = true;
+    if (!pJson[pMasqueradingVector[0]].isNull()) {
+      id_ = std::make_shared<int32_t>(
+          (int32_t)pJson[pMasqueradingVector[0]].asInt64());
+    }
+  }
+
+  if (!pMasqueradingVector[1].empty() &&
+      pJson.isMember(pMasqueradingVector[1])) {
+    dirtyFlag_[1] = true;
+    if (!pJson[pMasqueradingVector[1]].isNull()) {
+      username_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[1]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[2].empty() &&
+      pJson.isMember(pMasqueradingVector[2])) {
+    dirtyFlag_[2] = true;
+    if (!pJson[pMasqueradingVector[2]].isNull()) {
+      password_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[2]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[3].empty() &&
+      pJson.isMember(pMasqueradingVector[3])) {
+    dirtyFlag_[3] = true;
+    if (!pJson[pMasqueradingVector[3]].isNull()) {
+      organization_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[3]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[4].empty() &&
+      pJson.isMember(pMasqueradingVector[4])) {
+    dirtyFlag_[4] = true;
+    if (!pJson[pMasqueradingVector[4]].isNull()) {
+      accountType_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[4]].asString());
+    }
+  }
 }
-const typename Users::PrimaryKeyType & Users::getPrimaryKey() const
-{
-    assert(id_);
+
+Users::Users(const Json::Value &pJson) noexcept(false) {
+
+  if (pJson.isMember("id")) {
+    dirtyFlag_[0] = true;
+    if (!pJson["id"].isNull()) {
+      id_ = std::make_shared<int32_t>((int32_t)pJson["id"].asInt64());
+    }
+  }
+
+  if (pJson.isMember("username")) {
+    dirtyFlag_[1] = true;
+    if (!pJson["username"].isNull()) {
+      username_ = std::make_shared<std::string>(pJson["username"].asString());
+    }
+  }
+
+  if (pJson.isMember("password")) {
+    dirtyFlag_[2] = true;
+    if (!pJson["password"].isNull()) {
+      password_ = std::make_shared<std::string>(pJson["password"].asString());
+    }
+  }
+
+  if (pJson.isMember("organization")) {
+    dirtyFlag_[3] = true;
+    if (!pJson["organization"].isNull()) {
+      organization_ =
+          std::make_shared<std::string>(pJson["organization"].asString());
+    }
+  }
+
+  if (pJson.isMember("account_type")) {
+    dirtyFlag_[4] = true;
+    if (!pJson["account_type"].isNull()) {
+      accountType_ =
+          std::make_shared<std::string>(pJson["account_type"].asString());
+    }
+  }
+}
+
+void Users::updateByMasqueradedJson(
+    const Json::Value &pJson,
+    const std::vector<std::string> &pMasqueradingVector) noexcept(false) {
+  if (pMasqueradingVector.size() != 5) {
+    LOG_ERROR << "Bad masquerading vector";
+    return;
+  }
+
+  if (!pMasqueradingVector[0].empty() &&
+      pJson.isMember(pMasqueradingVector[0])) {
+    if (!pJson[pMasqueradingVector[0]].isNull()) {
+      id_ = std::make_shared<int32_t>(
+          (int32_t)pJson[pMasqueradingVector[0]].asInt64());
+    }
+  }
+
+  if (!pMasqueradingVector[1].empty() &&
+      pJson.isMember(pMasqueradingVector[1])) {
+    dirtyFlag_[1] = true;
+    if (!pJson[pMasqueradingVector[1]].isNull()) {
+      username_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[1]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[2].empty() &&
+      pJson.isMember(pMasqueradingVector[2])) {
+    dirtyFlag_[2] = true;
+    if (!pJson[pMasqueradingVector[2]].isNull()) {
+      password_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[2]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[3].empty() &&
+      pJson.isMember(pMasqueradingVector[3])) {
+    dirtyFlag_[3] = true;
+    if (!pJson[pMasqueradingVector[3]].isNull()) {
+      organization_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[3]].asString());
+    }
+  }
+
+  if (!pMasqueradingVector[4].empty() &&
+      pJson.isMember(pMasqueradingVector[4])) {
+    dirtyFlag_[4] = true;
+    if (!pJson[pMasqueradingVector[4]].isNull()) {
+      accountType_ = std::make_shared<std::string>(
+          pJson[pMasqueradingVector[4]].asString());
+    }
+  }
+}
+
+void Users::updateByJson(const Json::Value &pJson) noexcept(false) {
+
+  if (pJson.isMember("id")) {
+    if (!pJson["id"].isNull()) {
+      id_ = std::make_shared<int32_t>((int32_t)pJson["id"].asInt64());
+    }
+  }
+
+  if (pJson.isMember("username")) {
+    dirtyFlag_[1] = true;
+    if (!pJson["username"].isNull()) {
+      username_ = std::make_shared<std::string>(pJson["username"].asString());
+    }
+  }
+
+  if (pJson.isMember("password")) {
+    dirtyFlag_[2] = true;
+    if (!pJson["password"].isNull()) {
+      password_ = std::make_shared<std::string>(pJson["password"].asString());
+    }
+  }
+
+  if (pJson.isMember("organization")) {
+    dirtyFlag_[3] = true;
+    if (!pJson["organization"].isNull()) {
+      organization_ =
+          std::make_shared<std::string>(pJson["organization"].asString());
+    }
+  }
+
+  if (pJson.isMember("account_type")) {
+    dirtyFlag_[4] = true;
+    if (!pJson["account_type"].isNull()) {
+      accountType_ =
+          std::make_shared<std::string>(pJson["account_type"].asString());
+    }
+  }
+}
+
+const int32_t &Users::getValueOfId() const noexcept {
+  static const int32_t defaultValue = int32_t();
+  if (id_)
     return *id_;
+  return defaultValue;
+}
+const std::shared_ptr<int32_t> &Users::getId() const noexcept { return id_; }
+void Users::setId(const int32_t &pId) noexcept {
+  id_ = std::make_shared<int32_t>(pId);
+  dirtyFlag_[0] = true;
+}
+const typename Users::PrimaryKeyType &Users::getPrimaryKey() const {
+  assert(id_);
+  return *id_;
 }
 
-const std::string &Users::getValueOfUsername() const noexcept
-{
-    static const std::string defaultValue = std::string();
-    if(username_)
-        return *username_;
-    return defaultValue;
+const std::string &Users::getValueOfUsername() const noexcept {
+  static const std::string defaultValue = std::string();
+  if (username_)
+    return *username_;
+  return defaultValue;
 }
-const std::shared_ptr<std::string> &Users::getUsername() const noexcept
-{
-    return username_;
+const std::shared_ptr<std::string> &Users::getUsername() const noexcept {
+  return username_;
 }
-void Users::setUsername(const std::string &pUsername) noexcept
-{
-    username_ = std::make_shared<std::string>(pUsername);
-    dirtyFlag_[1] = true;
+void Users::setUsername(const std::string &pUsername) noexcept {
+  username_ = std::make_shared<std::string>(pUsername);
+  dirtyFlag_[1] = true;
 }
-void Users::setUsername(std::string &&pUsername) noexcept
-{
-    username_ = std::make_shared<std::string>(std::move(pUsername));
-    dirtyFlag_[1] = true;
+void Users::setUsername(std::string &&pUsername) noexcept {
+  username_ = std::make_shared<std::string>(std::move(pUsername));
+  dirtyFlag_[1] = true;
 }
 
-const std::string &Users::getValueOfPassword() const noexcept
-{
-    static const std::string defaultValue = std::string();
-    if(password_)
-        return *password_;
-    return defaultValue;
+const std::string &Users::getValueOfPassword() const noexcept {
+  static const std::string defaultValue = std::string();
+  if (password_)
+    return *password_;
+  return defaultValue;
 }
-const std::shared_ptr<std::string> &Users::getPassword() const noexcept
-{
-    return password_;
+const std::shared_ptr<std::string> &Users::getPassword() const noexcept {
+  return password_;
 }
-void Users::setPassword(const std::string &pPassword) noexcept
-{
-    password_ = std::make_shared<std::string>(pPassword);
-    dirtyFlag_[2] = true;
+void Users::setPassword(const std::string &pPassword) noexcept {
+  password_ = std::make_shared<std::string>(pPassword);
+  dirtyFlag_[2] = true;
 }
-void Users::setPassword(std::string &&pPassword) noexcept
-{
-    password_ = std::make_shared<std::string>(std::move(pPassword));
-    dirtyFlag_[2] = true;
+void Users::setPassword(std::string &&pPassword) noexcept {
+  password_ = std::make_shared<std::string>(std::move(pPassword));
+  dirtyFlag_[2] = true;
 }
 
-const std::string &Users::getValueOfOrganization() const noexcept
-{
-    static const std::string defaultValue = std::string();
-    if(organization_)
-        return *organization_;
-    return defaultValue;
+const std::string &Users::getValueOfOrganization() const noexcept {
+  static const std::string defaultValue = std::string();
+  if (organization_)
+    return *organization_;
+  return defaultValue;
 }
-const std::shared_ptr<std::string> &Users::getOrganization() const noexcept
-{
-    return organization_;
+const std::shared_ptr<std::string> &Users::getOrganization() const noexcept {
+  return organization_;
 }
-void Users::setOrganization(const std::string &pOrganization) noexcept
-{
-    organization_ = std::make_shared<std::string>(pOrganization);
-    dirtyFlag_[3] = true;
+void Users::setOrganization(const std::string &pOrganization) noexcept {
+  organization_ = std::make_shared<std::string>(pOrganization);
+  dirtyFlag_[3] = true;
 }
-void Users::setOrganization(std::string &&pOrganization) noexcept
-{
-    organization_ = std::make_shared<std::string>(std::move(pOrganization));
-    dirtyFlag_[3] = true;
+void Users::setOrganization(std::string &&pOrganization) noexcept {
+  organization_ = std::make_shared<std::string>(std::move(pOrganization));
+  dirtyFlag_[3] = true;
 }
-void Users::setOrganizationToNull() noexcept
-{
-    organization_.reset();
-    dirtyFlag_[3] = true;
+void Users::setOrganizationToNull() noexcept {
+  organization_.reset();
+  dirtyFlag_[3] = true;
 }
 
-const std::string &Users::getValueOfAccountType() const noexcept
-{
-    static const std::string defaultValue = std::string();
-    if(accountType_)
-        return *accountType_;
-    return defaultValue;
+const std::string &Users::getValueOfAccountType() const noexcept {
+  static const std::string defaultValue = std::string();
+  if (accountType_)
+    return *accountType_;
+  return defaultValue;
 }
-const std::shared_ptr<std::string> &Users::getAccountType() const noexcept
-{
-    return accountType_;
+const std::shared_ptr<std::string> &Users::getAccountType() const noexcept {
+  return accountType_;
 }
-void Users::setAccountType(const std::string &pAccountType) noexcept
-{
-    accountType_ = std::make_shared<std::string>(pAccountType);
-    dirtyFlag_[4] = true;
+void Users::setAccountType(const std::string &pAccountType) noexcept {
+  accountType_ = std::make_shared<std::string>(pAccountType);
+  dirtyFlag_[4] = true;
 }
-void Users::setAccountType(std::string &&pAccountType) noexcept
-{
-    accountType_ = std::make_shared<std::string>(std::move(pAccountType));
-    dirtyFlag_[4] = true;
+void Users::setAccountType(std::string &&pAccountType) noexcept {
+  accountType_ = std::make_shared<std::string>(std::move(pAccountType));
+  dirtyFlag_[4] = true;
 }
 
-void Users::updateId(const uint64_t id)
-{
+void Users::updateId(const uint64_t id) {}
+
+const std::vector<std::string> &Users::insertColumns() noexcept {
+  static const std::vector<std::string> inCols = {"username", "password",
+                                                  "organization", "account_type"
+
+  };
+  return inCols;
 }
 
+void Users::outputArgs(drogon::orm::internal::SqlBinder &binder) const {
 
-const std::vector<std::string> &Users::insertColumns() noexcept
-{
-    static const std::vector<std::string> inCols={
-        "username",
-        "password",
-        "organization",
-        "account_type"
-
-    };
-    return inCols;
-}
-
-void Users::outputArgs(drogon::orm::internal::SqlBinder &binder) const
-{
-
-    if(dirtyFlag_[1])
-    {
-        if(getUsername())
-        {
-            binder << getValueOfUsername();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[1]) {
+    if (getUsername()) {
+      binder << getValueOfUsername();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[2])
-    {
-        if(getPassword())
-        {
-            binder << getValueOfPassword();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[2]) {
+    if (getPassword()) {
+      binder << getValueOfPassword();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[3])
-    {
-        if(getOrganization())
-        {
-            binder << getValueOfOrganization();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[3]) {
+    if (getOrganization()) {
+      binder << getValueOfOrganization();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[4])
-    {
-        if(getAccountType())
-        {
-            binder << getValueOfAccountType();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[4]) {
+    if (getAccountType()) {
+      binder << getValueOfAccountType();
+    } else {
+      binder << nullptr;
     }
-
+  }
 }
 
-const std::vector<std::string> Users::updateColumns() const
-{
-    std::vector<std::string> ret;
+const std::vector<std::string> Users::updateColumns() const {
+  std::vector<std::string> ret;
 
-    if(dirtyFlag_[1])
-    {
-        ret.push_back(getColumnName(1));
-    }
+  if (dirtyFlag_[1]) {
+    ret.push_back(getColumnName(1));
+  }
 
-    if(dirtyFlag_[2])
-    {
-        ret.push_back(getColumnName(2));
-    }
+  if (dirtyFlag_[2]) {
+    ret.push_back(getColumnName(2));
+  }
 
-    if(dirtyFlag_[3])
-    {
-        ret.push_back(getColumnName(3));
-    }
+  if (dirtyFlag_[3]) {
+    ret.push_back(getColumnName(3));
+  }
 
-    if(dirtyFlag_[4])
-    {
-        ret.push_back(getColumnName(4));
-    }
+  if (dirtyFlag_[4]) {
+    ret.push_back(getColumnName(4));
+  }
 
-    return ret;
+  return ret;
 }
 
-void Users::updateArgs(drogon::orm::internal::SqlBinder &binder) const
-{
+void Users::updateArgs(drogon::orm::internal::SqlBinder &binder) const {
 
-    if(dirtyFlag_[1])
-    {
-        if(getUsername())
-        {
-            binder << getValueOfUsername();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[1]) {
+    if (getUsername()) {
+      binder << getValueOfUsername();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[2])
-    {
-        if(getPassword())
-        {
-            binder << getValueOfPassword();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[2]) {
+    if (getPassword()) {
+      binder << getValueOfPassword();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[3])
-    {
-        if(getOrganization())
-        {
-            binder << getValueOfOrganization();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[3]) {
+    if (getOrganization()) {
+      binder << getValueOfOrganization();
+    } else {
+      binder << nullptr;
     }
+  }
 
-    if(dirtyFlag_[4])
-    {
-        if(getAccountType())
-        {
-            binder << getValueOfAccountType();
-        }
-        else
-        {
-            binder << nullptr;
-        }
+  if (dirtyFlag_[4]) {
+    if (getAccountType()) {
+      binder << getValueOfAccountType();
+    } else {
+      binder << nullptr;
     }
-
+  }
 }
-Json::Value Users::toJson() const
-{
-    Json::Value ret;
+Json::Value Users::toJson() const {
+  Json::Value ret;
 
-    if(getId())
-    {
+  if (getId()) {
 
-        ret["id"]=getValueOfId();
+    ret["id"] = getValueOfId();
 
-    }
-    else
-    {
-        ret["id"]=Json::Value();
-    }
+  } else {
+    ret["id"] = Json::Value();
+  }
 
-    if(getUsername())
-    {
+  if (getUsername()) {
 
-        ret["username"]=getValueOfUsername();
+    ret["username"] = getValueOfUsername();
 
-    }
-    else
-    {
-        ret["username"]=Json::Value();
-    }
+  } else {
+    ret["username"] = Json::Value();
+  }
 
-    if(getPassword())
-    {
+  if (getPassword()) {
 
-        ret["password"]=getValueOfPassword();
+    ret["password"] = getValueOfPassword();
 
-    }
-    else
-    {
-        ret["password"]=Json::Value();
-    }
+  } else {
+    ret["password"] = Json::Value();
+  }
 
-    if(getOrganization())
-    {
+  if (getOrganization()) {
 
-        ret["organization"]=getValueOfOrganization();
+    ret["organization"] = getValueOfOrganization();
 
-    }
-    else
-    {
-        ret["organization"]=Json::Value();
-    }
+  } else {
+    ret["organization"] = Json::Value();
+  }
 
-    if(getAccountType())
-    {
+  if (getAccountType()) {
 
-        ret["account_type"]=getValueOfAccountType();
+    ret["account_type"] = getValueOfAccountType();
 
-    }
-    else
-    {
-        ret["account_type"]=Json::Value();
-    }
+  } else {
+    ret["account_type"] = Json::Value();
+  }
 
-    return ret;
+  return ret;
 }
 
-std::string Users::toString() const
-{
-    return toJson().toStyledString();
-}
+std::string Users::toString() const { return toJson().toStyledString(); }
 
 Json::Value Users::toMasqueradedJson(
-    const std::vector<std::string> &pMasqueradingVector) const
-{
-    Json::Value ret;
-    if(pMasqueradingVector.size() == 5)
-    {
+    const std::vector<std::string> &pMasqueradingVector) const {
+  Json::Value ret;
+  if (pMasqueradingVector.size() == 5) {
 
-        if(!pMasqueradingVector[0].empty())
-        {
-            if(getId())
-            {
+    if (!pMasqueradingVector[0].empty()) {
+      if (getId()) {
 
-                ret[pMasqueradingVector[0]]=getValueOfId();
+        ret[pMasqueradingVector[0]] = getValueOfId();
 
-            }
-            else
-            {
-                ret[pMasqueradingVector[0]]=Json::Value();
-            }
-        }
-
-        if(!pMasqueradingVector[1].empty())
-        {
-            if(getUsername())
-            {
-
-                ret[pMasqueradingVector[1]]=getValueOfUsername();
-
-            }
-            else
-            {
-                ret[pMasqueradingVector[1]]=Json::Value();
-            }
-        }
-
-        if(!pMasqueradingVector[2].empty())
-        {
-            if(getPassword())
-            {
-
-                ret[pMasqueradingVector[2]]=getValueOfPassword();
-
-            }
-            else
-            {
-                ret[pMasqueradingVector[2]]=Json::Value();
-            }
-        }
-
-        if(!pMasqueradingVector[3].empty())
-        {
-            if(getOrganization())
-            {
-
-                ret[pMasqueradingVector[3]]=getValueOfOrganization();
-
-            }
-            else
-            {
-                ret[pMasqueradingVector[3]]=Json::Value();
-            }
-        }
-
-        if(!pMasqueradingVector[4].empty())
-        {
-            if(getAccountType())
-            {
-
-                ret[pMasqueradingVector[4]]=getValueOfAccountType();
-
-            }
-            else
-            {
-                ret[pMasqueradingVector[4]]=Json::Value();
-            }
-        }
-
-        return ret;
-    }
-    LOG_ERROR << "Masquerade failed";
-
-    if(getId())
-    {
-
-        ret["id"]=getValueOfId();
-
-    }
-    else
-    {
-        ret["id"]=Json::Value();
+      } else {
+        ret[pMasqueradingVector[0]] = Json::Value();
+      }
     }
 
-    if(getUsername())
-    {
+    if (!pMasqueradingVector[1].empty()) {
+      if (getUsername()) {
 
-        ret["username"]=getValueOfUsername();
+        ret[pMasqueradingVector[1]] = getValueOfUsername();
 
-    }
-    else
-    {
-        ret["username"]=Json::Value();
-    }
-
-    if(getPassword())
-    {
-
-        ret["password"]=getValueOfPassword();
-
-    }
-    else
-    {
-        ret["password"]=Json::Value();
+      } else {
+        ret[pMasqueradingVector[1]] = Json::Value();
+      }
     }
 
-    if(getOrganization())
-    {
+    if (!pMasqueradingVector[2].empty()) {
+      if (getPassword()) {
 
-        ret["organization"]=getValueOfOrganization();
+        ret[pMasqueradingVector[2]] = getValueOfPassword();
 
+      } else {
+        ret[pMasqueradingVector[2]] = Json::Value();
+      }
     }
-    else
-    {
-        ret["organization"]=Json::Value();
+
+    if (!pMasqueradingVector[3].empty()) {
+      if (getOrganization()) {
+
+        ret[pMasqueradingVector[3]] = getValueOfOrganization();
+
+      } else {
+        ret[pMasqueradingVector[3]] = Json::Value();
+      }
     }
 
-    if(getAccountType())
-    {
+    if (!pMasqueradingVector[4].empty()) {
+      if (getAccountType()) {
 
-        ret["account_type"]=getValueOfAccountType();
+        ret[pMasqueradingVector[4]] = getValueOfAccountType();
 
-    }
-    else
-    {
-        ret["account_type"]=Json::Value();
+      } else {
+        ret[pMasqueradingVector[4]] = Json::Value();
+      }
     }
 
     return ret;
+  }
+  LOG_ERROR << "Masquerade failed";
+
+  if (getId()) {
+
+    ret["id"] = getValueOfId();
+
+  } else {
+    ret["id"] = Json::Value();
+  }
+
+  if (getUsername()) {
+
+    ret["username"] = getValueOfUsername();
+
+  } else {
+    ret["username"] = Json::Value();
+  }
+
+  if (getPassword()) {
+
+    ret["password"] = getValueOfPassword();
+
+  } else {
+    ret["password"] = Json::Value();
+  }
+
+  if (getOrganization()) {
+
+    ret["organization"] = getValueOfOrganization();
+
+  } else {
+    ret["organization"] = Json::Value();
+  }
+
+  if (getAccountType()) {
+
+    ret["account_type"] = getValueOfAccountType();
+
+  } else {
+    ret["account_type"] = Json::Value();
+  }
+
+  return ret;
 }
 
-bool Users::validateJsonForCreation(const Json::Value &pJson, std::string &err)
-{
+bool Users::validateJsonForCreation(const Json::Value &pJson,
+                                    std::string &err) {
 
-    if(pJson.isMember("id"))
-    {
-        if(!validJsonOfField(0, "id", pJson["id"], err, true))
-            return false;
-    }
+  if (pJson.isMember("id")) {
+    if (!validJsonOfField(0, "id", pJson["id"], err, true))
+      return false;
+  }
 
-    if(pJson.isMember("username"))
-    {
-        if(!validJsonOfField(1, "username", pJson["username"], err, true))
-            return false;
-    }
+  if (pJson.isMember("username")) {
+    if (!validJsonOfField(1, "username", pJson["username"], err, true))
+      return false;
+  }
 
-    else
-    {
-        err="The username column cannot be null";
-        return false;
-    }
+  else {
+    err = "The username column cannot be null";
+    return false;
+  }
 
-    if(pJson.isMember("password"))
-    {
-        if(!validJsonOfField(2, "password", pJson["password"], err, true))
-            return false;
-    }
+  if (pJson.isMember("password")) {
+    if (!validJsonOfField(2, "password", pJson["password"], err, true))
+      return false;
+  }
 
-    else
-    {
-        err="The password column cannot be null";
-        return false;
-    }
+  else {
+    err = "The password column cannot be null";
+    return false;
+  }
 
-    if(pJson.isMember("organization"))
-    {
-        if(!validJsonOfField(3, "organization", pJson["organization"], err, true))
-            return false;
-    }
+  if (pJson.isMember("organization")) {
+    if (!validJsonOfField(3, "organization", pJson["organization"], err, true))
+      return false;
+  }
 
-    if(pJson.isMember("account_type"))
-    {
-        if(!validJsonOfField(4, "account_type", pJson["account_type"], err, true))
-            return false;
-    }
+  if (pJson.isMember("account_type")) {
+    if (!validJsonOfField(4, "account_type", pJson["account_type"], err, true))
+      return false;
+  }
 
-    else
-    {
-        err="The account_type column cannot be null";
-        return false;
-    }
+  else {
+    err = "The account_type column cannot be null";
+    return false;
+  }
 
-    return true;
+  return true;
 }
-bool Users::validateMasqueradedJsonForCreation(const Json::Value &pJson,
-                                               const std::vector<std::string> &pMasqueradingVector,
-                                               std::string &err)
-{
-    if(pMasqueradingVector.size() != 5)
-    {
-        err = "Bad masquerading vector";
+bool Users::validateMasqueradedJsonForCreation(
+    const Json::Value &pJson,
+    const std::vector<std::string> &pMasqueradingVector, std::string &err) {
+  if (pMasqueradingVector.size() != 5) {
+    err = "Bad masquerading vector";
+    return false;
+  }
+  try {
+
+    if (!pMasqueradingVector[0].empty()) {
+      if (pJson.isMember(pMasqueradingVector[0])) {
+        if (!validJsonOfField(0, pMasqueradingVector[0],
+                              pJson[pMasqueradingVector[0]], err, true))
+          return false;
+      }
+    }
+
+    if (!pMasqueradingVector[1].empty()) {
+      if (pJson.isMember(pMasqueradingVector[1])) {
+        if (!validJsonOfField(1, pMasqueradingVector[1],
+                              pJson[pMasqueradingVector[1]], err, true))
+          return false;
+      }
+
+      else {
+        err = "The " + pMasqueradingVector[1] + " column cannot be null";
+        return false;
+      }
+    }
+
+    if (!pMasqueradingVector[2].empty()) {
+      if (pJson.isMember(pMasqueradingVector[2])) {
+        if (!validJsonOfField(2, pMasqueradingVector[2],
+                              pJson[pMasqueradingVector[2]], err, true))
+          return false;
+      }
+
+      else {
+        err = "The " + pMasqueradingVector[2] + " column cannot be null";
+        return false;
+      }
+    }
+
+    if (!pMasqueradingVector[3].empty()) {
+      if (pJson.isMember(pMasqueradingVector[3])) {
+        if (!validJsonOfField(3, pMasqueradingVector[3],
+                              pJson[pMasqueradingVector[3]], err, true))
+          return false;
+      }
+    }
+
+    if (!pMasqueradingVector[4].empty()) {
+      if (pJson.isMember(pMasqueradingVector[4])) {
+        if (!validJsonOfField(4, pMasqueradingVector[4],
+                              pJson[pMasqueradingVector[4]], err, true))
+          return false;
+      }
+
+      else {
+        err = "The " + pMasqueradingVector[4] + " column cannot be null";
+        return false;
+      }
+    }
+
+  } catch (const Json::LogicError &e) {
+    err = e.what();
+    return false;
+  }
+  return true;
+}
+bool Users::validateJsonForUpdate(const Json::Value &pJson, std::string &err) {
+
+  if (pJson.isMember("id")) {
+    if (!validJsonOfField(0, "id", pJson["id"], err, false))
+      return false;
+  }
+
+  else {
+    err = "The value of primary key must be set in the json object for update";
+    return false;
+  }
+
+  if (pJson.isMember("username")) {
+    if (!validJsonOfField(1, "username", pJson["username"], err, false))
+      return false;
+  }
+
+  if (pJson.isMember("password")) {
+    if (!validJsonOfField(2, "password", pJson["password"], err, false))
+      return false;
+  }
+
+  if (pJson.isMember("organization")) {
+    if (!validJsonOfField(3, "organization", pJson["organization"], err, false))
+      return false;
+  }
+
+  if (pJson.isMember("account_type")) {
+    if (!validJsonOfField(4, "account_type", pJson["account_type"], err, false))
+      return false;
+  }
+
+  return true;
+}
+bool Users::validateMasqueradedJsonForUpdate(
+    const Json::Value &pJson,
+    const std::vector<std::string> &pMasqueradingVector, std::string &err) {
+  if (pMasqueradingVector.size() != 5) {
+    err = "Bad masquerading vector";
+    return false;
+  }
+  try {
+
+    if (!pMasqueradingVector[0].empty() &&
+        pJson.isMember(pMasqueradingVector[0])) {
+      if (!validJsonOfField(0, pMasqueradingVector[0],
+                            pJson[pMasqueradingVector[0]], err, false))
         return false;
     }
-    try {
 
-      if(!pMasqueradingVector[0].empty())
-      {
-          if(pJson.isMember(pMasqueradingVector[0]))
-          {
-              if(!validJsonOfField(0, pMasqueradingVector[0], pJson[pMasqueradingVector[0]], err, true))
-                  return false;
-          }
-
-      }
-
-      if(!pMasqueradingVector[1].empty())
-      {
-          if(pJson.isMember(pMasqueradingVector[1]))
-          {
-              if(!validJsonOfField(1, pMasqueradingVector[1], pJson[pMasqueradingVector[1]], err, true))
-                  return false;
-          }
-
-        else
-        {
-            err="The " + pMasqueradingVector[1] + " column cannot be null";
-            return false;
-        }
-
-      }
-
-      if(!pMasqueradingVector[2].empty())
-      {
-          if(pJson.isMember(pMasqueradingVector[2]))
-          {
-              if(!validJsonOfField(2, pMasqueradingVector[2], pJson[pMasqueradingVector[2]], err, true))
-                  return false;
-          }
-
-        else
-        {
-            err="The " + pMasqueradingVector[2] + " column cannot be null";
-            return false;
-        }
-
-      }
-
-      if(!pMasqueradingVector[3].empty())
-      {
-          if(pJson.isMember(pMasqueradingVector[3]))
-          {
-              if(!validJsonOfField(3, pMasqueradingVector[3], pJson[pMasqueradingVector[3]], err, true))
-                  return false;
-          }
-
-      }
-
-      if(!pMasqueradingVector[4].empty())
-      {
-          if(pJson.isMember(pMasqueradingVector[4]))
-          {
-              if(!validJsonOfField(4, pMasqueradingVector[4], pJson[pMasqueradingVector[4]], err, true))
-                  return false;
-          }
-
-        else
-        {
-            err="The " + pMasqueradingVector[4] + " column cannot be null";
-            return false;
-        }
-
-      }
-
-    }
-    catch(const Json::LogicError &e)
-    {
-      err = e.what();
+    else {
+      err =
+          "The value of primary key must be set in the json object for update";
       return false;
     }
-    return true;
+
+    if (!pMasqueradingVector[1].empty() &&
+        pJson.isMember(pMasqueradingVector[1])) {
+      if (!validJsonOfField(1, pMasqueradingVector[1],
+                            pJson[pMasqueradingVector[1]], err, false))
+        return false;
+    }
+
+    if (!pMasqueradingVector[2].empty() &&
+        pJson.isMember(pMasqueradingVector[2])) {
+      if (!validJsonOfField(2, pMasqueradingVector[2],
+                            pJson[pMasqueradingVector[2]], err, false))
+        return false;
+    }
+
+    if (!pMasqueradingVector[3].empty() &&
+        pJson.isMember(pMasqueradingVector[3])) {
+      if (!validJsonOfField(3, pMasqueradingVector[3],
+                            pJson[pMasqueradingVector[3]], err, false))
+        return false;
+    }
+
+    if (!pMasqueradingVector[4].empty() &&
+        pJson.isMember(pMasqueradingVector[4])) {
+      if (!validJsonOfField(4, pMasqueradingVector[4],
+                            pJson[pMasqueradingVector[4]], err, false))
+        return false;
+    }
+
+  } catch (const Json::LogicError &e) {
+    err = e.what();
+    return false;
+  }
+  return true;
 }
-bool Users::validateJsonForUpdate(const Json::Value &pJson, std::string &err)
-{
+bool Users::validJsonOfField(size_t index, const std::string &fieldName,
+                             const Json::Value &pJson, std::string &err,
+                             bool isForCreation) {
+  switch (index) {
 
-    if(pJson.isMember("id"))
-    {
-        if(!validJsonOfField(0, "id", pJson["id"], err, false))
-            return false;
-    }
+  case 0:
 
-    else
-    {
-        err = "The value of primary key must be set in the json object for update";
-        return false;
-    }
-
-    if(pJson.isMember("username"))
-    {
-        if(!validJsonOfField(1, "username", pJson["username"], err, false))
-            return false;
-    }
-
-    if(pJson.isMember("password"))
-    {
-        if(!validJsonOfField(2, "password", pJson["password"], err, false))
-            return false;
-    }
-
-    if(pJson.isMember("organization"))
-    {
-        if(!validJsonOfField(3, "organization", pJson["organization"], err, false))
-            return false;
-    }
-
-    if(pJson.isMember("account_type"))
-    {
-        if(!validJsonOfField(4, "account_type", pJson["account_type"], err, false))
-            return false;
-    }
-
-    return true;
-}
-bool Users::validateMasqueradedJsonForUpdate(const Json::Value &pJson,
-                                             const std::vector<std::string> &pMasqueradingVector,
-                                             std::string &err)
-{
-    if(pMasqueradingVector.size() != 5)
-    {
-        err = "Bad masquerading vector";
-        return false;
-    }
-    try {
-
-      if(!pMasqueradingVector[0].empty() && pJson.isMember(pMasqueradingVector[0]))
-      {
-          if(!validJsonOfField(0, pMasqueradingVector[0], pJson[pMasqueradingVector[0]], err, false))
-              return false;
-      }
-
-    else
-    {
-        err = "The value of primary key must be set in the json object for update";
-        return false;
-    }
-
-      if(!pMasqueradingVector[1].empty() && pJson.isMember(pMasqueradingVector[1]))
-      {
-          if(!validJsonOfField(1, pMasqueradingVector[1], pJson[pMasqueradingVector[1]], err, false))
-              return false;
-      }
-
-      if(!pMasqueradingVector[2].empty() && pJson.isMember(pMasqueradingVector[2]))
-      {
-          if(!validJsonOfField(2, pMasqueradingVector[2], pJson[pMasqueradingVector[2]], err, false))
-              return false;
-      }
-
-      if(!pMasqueradingVector[3].empty() && pJson.isMember(pMasqueradingVector[3]))
-      {
-          if(!validJsonOfField(3, pMasqueradingVector[3], pJson[pMasqueradingVector[3]], err, false))
-              return false;
-      }
-
-      if(!pMasqueradingVector[4].empty() && pJson.isMember(pMasqueradingVector[4]))
-      {
-          if(!validJsonOfField(4, pMasqueradingVector[4], pJson[pMasqueradingVector[4]], err, false))
-              return false;
-      }
-
-    }
-    catch(const Json::LogicError &e)
-    {
-      err = e.what();
+    if (pJson.isNull()) {
+      err = "The " + fieldName + " column cannot be null";
       return false;
     }
-    return true;
-}
-bool Users::validJsonOfField(size_t index,
-                             const std::string &fieldName,
-                             const Json::Value &pJson,
-                             std::string &err,
-                             bool isForCreation)
-{
-    switch(index)
-    {
 
-        case 0:
-
-            if(pJson.isNull())
-            {
-                err="The " + fieldName + " column cannot be null";
-                return false;
-            }
-
-            if(isForCreation)
-            {
-                err="The automatic primary key cannot be set";
-                return false;
-            }
-
-            if(!pJson.isInt())
-            {
-                err="Type error in the "+fieldName+" field";
-                return false;
-            }
-
-            break;
-
-        case 1:
-
-            if(pJson.isNull())
-            {
-                err="The " + fieldName + " column cannot be null";
-                return false;
-            }
-
-            if(!pJson.isString())
-            {
-                err="Type error in the "+fieldName+" field";
-                return false;
-            }
-
-            if(pJson.isString() && drogon::utils::utf8Length(pJson.asCString()) > 255)
-            {
-                err="String length exceeds limit for the " +
-                    fieldName +
-                    " field (the maximum value is 255)";
-                return false;
-            }
-
-            break;
-
-        case 2:
-
-            if(pJson.isNull())
-            {
-                err="The " + fieldName + " column cannot be null";
-                return false;
-            }
-
-            if(!pJson.isString())
-            {
-                err="Type error in the "+fieldName+" field";
-                return false;
-            }
-
-            if(pJson.isString() && drogon::utils::utf8Length(pJson.asCString()) > 255)
-            {
-                err="String length exceeds limit for the " +
-                    fieldName +
-                    " field (the maximum value is 255)";
-                return false;
-            }
-
-            break;
-
-        case 3:
-
-            if(pJson.isNull())
-            {
-                return true;
-            }
-
-            if(!pJson.isString())
-            {
-                err="Type error in the "+fieldName+" field";
-                return false;
-            }
-
-            if(pJson.isString() && drogon::utils::utf8Length(pJson.asCString()) > 100)
-            {
-                err="String length exceeds limit for the " +
-                    fieldName +
-                    " field (the maximum value is 100)";
-                return false;
-            }
-
-            break;
-
-        case 4:
-
-            if(pJson.isNull())
-            {
-                err="The " + fieldName + " column cannot be null";
-                return false;
-            }
-
-            if(!pJson.isString())
-            {
-                err="Type error in the "+fieldName+" field";
-                return false;
-            }
-
-            if(pJson.isString() && drogon::utils::utf8Length(pJson.asCString()) > 20)
-            {
-                err="String length exceeds limit for the " +
-                    fieldName +
-                    " field (the maximum value is 20)";
-                return false;
-            }
-
-            break;
-
-        default:
-            err="Internal error in the server";
-            return false;
+    if (isForCreation) {
+      err = "The automatic primary key cannot be set";
+      return false;
     }
-    return true;
-}
 
+    if (!pJson.isInt()) {
+      err = "Type error in the " + fieldName + " field";
+      return false;
+    }
+
+    break;
+
+  case 1:
+
+    if (pJson.isNull()) {
+      err = "The " + fieldName + " column cannot be null";
+      return false;
+    }
+
+    if (!pJson.isString()) {
+      err = "Type error in the " + fieldName + " field";
+      return false;
+    }
+
+    if (pJson.isString() && std::strlen(pJson.asCString()) > 255) {
+      err = "String length exceeds limit for the " + fieldName +
+            " field (the maximum value is 255)";
+      return false;
+    }
+
+    break;
+
+  case 2:
+
+    if (pJson.isNull()) {
+      err = "The " + fieldName + " column cannot be null";
+      return false;
+    }
+
+    if (!pJson.isString()) {
+      err = "Type error in the " + fieldName + " field";
+      return false;
+    }
+
+    if (pJson.isString() && std::strlen(pJson.asCString()) > 255) {
+      err = "String length exceeds limit for the " + fieldName +
+            " field (the maximum value is 255)";
+      return false;
+    }
+
+    break;
+
+  case 3:
+
+    if (pJson.isNull()) {
+      return true;
+    }
+
+    if (!pJson.isString()) {
+      err = "Type error in the " + fieldName + " field";
+      return false;
+    }
+
+    if (pJson.isString() && std::strlen(pJson.asCString()) > 100) {
+      err = "String length exceeds limit for the " + fieldName +
+            " field (the maximum value is 100)";
+      return false;
+    }
+
+    break;
+
+  case 4:
+
+    if (pJson.isNull()) {
+      err = "The " + fieldName + " column cannot be null";
+      return false;
+    }
+
+    if (!pJson.isString()) {
+      err = "Type error in the " + fieldName + " field";
+      return false;
+    }
+
+    if (pJson.isString() && std::strlen(pJson.asCString()) > 20) {
+      err = "String length exceeds limit for the " + fieldName +
+            " field (the maximum value is 20)";
+      return false;
+    }
+
+    break;
+
+  default:
+    err = "Internal error in the server";
+    return false;
+  }
+  return true;
+}
