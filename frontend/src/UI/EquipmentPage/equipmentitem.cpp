@@ -1,5 +1,5 @@
 #include "equipmentitem.h"
-#include "ui_EquipmentItem.h"
+#include "ui_equipmentitem.h"
 
 EquipmentItem::EquipmentItem(QWidget *parent)
     : QWidget(parent), ui(new Ui::EquipmentItem) {
