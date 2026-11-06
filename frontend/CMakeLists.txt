@@ -70,6 +70,24 @@ qt_add_executable(fittrack_frontend
         src/frontend_files/user_registration.cpp
         src/frontend_files/user_registration.h
         src/frontend_files/user_registration.ui
+        src/UI/HomePage/homepage.cpp
+        src/UI/HomePage/homepage.h
+        src/UI/HomePage/homepage.ui
+        src/UI/EquipmentPage/equipmentpage.cpp
+        src/UI/EquipmentPage/equipmentpage.h
+        src/UI/EquipmentPage/equipmentpage.ui
+        src/UI/EquipmentPage/equipmentitem.cpp
+        src/UI/EquipmentPage/equipmentitem.h
+        src/UI/EquipmentPage/equipmentitem.ui
+        src/UI/MenuBar/menubar.cpp
+        src/UI/MenuBar/menubar.h
+        src/UI/MenuBar/menubar.ui
+        ../shared/src/Structs/Equipment.cpp
+        ../shared/src/Structs/Equipment.h
+        ../shared/src/Util.cpp
+        ../shared/src/Util.h
+        src/Util/DataTypeUtil.cpp
+        src/Util/DataTypeUtil.h
 )
 
 target_link_libraries(fittrack_frontend

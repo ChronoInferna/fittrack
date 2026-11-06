@@ -47,6 +47,12 @@ add_executable(fittrack_backend
 
         src/models/Users.cc
         src/models/Users.h
+        ../shared/src/Structs/Equipment.cpp
+        ../shared/src/Structs/Equipment.h
+        ../shared/src/Util.cpp
+        ../shared/src/Util.h
+        src/Util/DataTypeUtil.cpp
+        src/Util/DataTypeUtil.h
 )
 
 find_package(libpqxx)
