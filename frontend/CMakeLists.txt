@@ -82,6 +82,12 @@ qt_add_executable(fittrack_frontend
         src/UI/MenuBar/menubar.cpp
         src/UI/MenuBar/menubar.h
         src/UI/MenuBar/menubar.ui
+        ../shared/src/Structs/Equipment.cpp
+        ../shared/src/Structs/Equipment.h
+        ../shared/src/Util.cpp
+        ../shared/src/Util.h
+        src/Util/DataTypeUtil.cpp
+        src/Util/DataTypeUtil.h
 )
 
 target_link_libraries(fittrack_frontend

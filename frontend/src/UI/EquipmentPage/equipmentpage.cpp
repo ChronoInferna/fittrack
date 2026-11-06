@@ -1,10 +1,3 @@
-//
-// Created by dougl on 11/5/2026.
-//
-
-// You may need to build the project (run Qt uic code generator) to get
-// "ui_EquipmentPage.h" resolved
-
 #include "equipmentpage.h"
 #include "ui_EquipmentPage.h"
 

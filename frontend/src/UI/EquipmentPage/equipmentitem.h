@@ -1,7 +1,3 @@
-//
-// Created by dougl on 11/5/2026.
-//
-
 #ifndef FITTRACK_EQUIPMENTITEM_H
 #define FITTRACK_EQUIPMENTITEM_H
 

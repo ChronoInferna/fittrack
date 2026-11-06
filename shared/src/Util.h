@@ -1,0 +1,4 @@
+#ifndef FITTRACK_UTIL_H
+#define FITTRACK_UTIL_H
+
+#endif // FITTRACK_UTIL_H

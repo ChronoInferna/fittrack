@@ -1,7 +1,3 @@
-//
-// Created by dougl on 11/5/2026.
-//
-
 #ifndef FITTRACK_HOMEPAGE_H
 #define FITTRACK_HOMEPAGE_H
 
