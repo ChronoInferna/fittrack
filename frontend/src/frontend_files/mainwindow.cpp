@@ -21,6 +21,8 @@ MainWindow::MainWindow(QWidget *parent)
   _homePage = new HomePage(_menuBar);
 
   _menuBar->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _equipmentPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _homePage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
   setCentralWidget(_menuBar);
@@ -29,7 +31,7 @@ MainWindow::MainWindow(QWidget *parent)
 
   _menuBar->updateGeometry();
 
-  //_homePage->hide();
+  _homePage->hide();
   _equipmentPage->hide();
 
   _menuBar->AddMenu(_mainPage);

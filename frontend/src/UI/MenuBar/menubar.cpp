@@ -6,6 +6,9 @@
 MenuBar::MenuBar(QWidget *parent) : QWidget(parent), ui(new Ui::MenuBar) {
   ui->setupUi(this);
 
+  setLayout(ui->menuHoldingLayout);
+  ui->menuBarWidget->setLayout(ui->menuBarLayout);
+
   connect(ui->homeButton, &QPushButton::clicked, this, &MenuBar::HomeButtonClicked);
   connect(ui->signOutButton, &QPushButton::clicked, this, &MenuBar::SignOutButtonClicked);
 }

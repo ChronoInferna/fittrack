@@ -11,12 +11,17 @@ EquipmentPage::EquipmentPage(QWidget *parent)
     : QWidget(parent), ui(new Ui::EquipmentPage) {
   ui->setupUi(this);
 
+  setLayout(ui->mainLayout);
+
+  ui->scrollAreaWidgetContents->setLayout(ui->equipmentWidgetLayout);
+
   equipmentEntries = std::map<EquipmentType, EquipmentItem*>();
   //Add all the equipment types to the dropdown
   for (int i = 1; i <= 26; i++) {
     AddEquipmentTypeToBox(static_cast<EquipmentType>(i));
   }
 
+  CheckValidInputs();
   connect(ui->addEquipmentButton, &QPushButton::clicked, this, &EquipmentPage::AddEquipmentEntryButtonClicked);
   connect(ui->equipmentTypeComboBox, &QComboBox::currentIndexChanged, this, &EquipmentPage::CheckValidInputs);
   connect(ui->amountLineEdit, &QLineEdit::textEdited, this, &EquipmentPage::CheckValidInputs);
@@ -59,6 +64,7 @@ void EquipmentPage::AddEquipmentEntry(const Equipment data) {
     const auto d = new EquipmentItem(data);
     ui->equipmentWidgetLayout->addWidget(d);
     equipmentEntries[data.GetType()] = d;
+    SetListSize();
   }
 }
 
@@ -83,11 +89,17 @@ void EquipmentPage::RefreshEquipmentEntries() {
 
   auto equipmentData = App::Get()->moduleController()->equipmentModule()->GetEquipmentData();
 
-  for (auto item : equipmentData) {
-    AddEquipmentEntry(item.second);
+  for (auto val : equipmentData | std::views::values) {
+    AddEquipmentEntry(val);
   }
+  SetListSize();
 }
 
-void EquipmentPage::AddEquipmentTypeToBox(EquipmentType type) {
+void EquipmentPage::AddEquipmentTypeToBox(const EquipmentType type) const {
   ui->equipmentTypeComboBox->addItem(QString(EquipmentTypeToFriendlyName(type).c_str()), QVariant((uint)type));
+}
+
+void EquipmentPage::SetListSize() const {
+  auto w = ui->scrollAreaWidgetContents->width();
+  ui->scrollAreaWidgetContents->resize(w, static_cast<int>(equipmentEntries.size()) * 50);
 }

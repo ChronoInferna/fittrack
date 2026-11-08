@@ -8,6 +8,9 @@
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent), ui(new Ui::HomePage) {
   ui->setupUi(this);
+
+  setLayout(ui->mainLayout);
+
   connect(ui->account_pushButton, &QPushButton::clicked, this, &HomePage::account_button);
   connect(ui->create_pushButton, &QPushButton::clicked, this, &HomePage::create_workout_button);
   connect(ui->resume_pushButton, &QPushButton::clicked, this, &HomePage::resume_workout_button);

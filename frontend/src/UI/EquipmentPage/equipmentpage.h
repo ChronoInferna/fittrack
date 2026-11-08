@@ -33,8 +33,10 @@ public:
 
   void RefreshEquipmentEntries();
 
+  void SetListSize() const;
+
 private:
-  void AddEquipmentTypeToBox(EquipmentType type);
+  void AddEquipmentTypeToBox(EquipmentType type) const;
 
   Ui::EquipmentPage *ui;
 
