@@ -6,6 +6,12 @@
   "user": "inferna",
   "passwd": "1234",
   "tables": [],
+  "restful_api_controllers": {
+    "enabled": true,
+    "resource_path": "/api/v1/*",
+    "class_name": "*",
+    "directory": "backend/src/controllers"
+  },
   "relationships": {
     "enabled": false,
     "items": []

@@ -23,6 +23,9 @@ project(
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
+aux_source_directory(src/models MODEL_SRC)
+aux_source_directory(src/controllers CONTROLLER_SRC)
+
 add_executable(fittrack_backend
         src/backend.cpp
 
@@ -45,14 +48,15 @@ add_executable(fittrack_backend
         src/Util/HttpUtils.cpp
         src/Util/HttpUtils.h
 
-        src/models/Users.cc
-        src/models/Users.h
         ../shared/src/Structs/Equipment.cpp
         ../shared/src/Structs/Equipment.h
         ../shared/src/Util.cpp
         ../shared/src/Util.h
         src/Util/DataTypeUtil.cpp
         src/Util/DataTypeUtil.h
+
+        ${MODEL_SRC}
+        ${CONTROLLER_SRC}
 )
 
 find_package(libpqxx)
