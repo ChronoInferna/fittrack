@@ -87,13 +87,13 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     _menuBar->SetMenuBarVisible(true);
     _mainPage->hide();
     break;
-  case equipmentPage:
+  case MenuType::equipmentPage:
     _equipmentPage->hide();
     break;
-  case homePage:
+  case MenuType::homePage:
     _homePage->hide();
     break;
-  case accountPage:
+  case MenuType::accountPage:
     break;
   }
   _activeMenu = type;
@@ -104,17 +104,17 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     _mainPage->show();
     _menuBar->updateGeometry();
     break;
-  case equipmentPage:
+  case MenuType::equipmentPage:
     _menuBar->SetHomeButtonActive(true);
     _equipmentPage->show();
     _menuBar->updateGeometry();
     break;
-  case homePage:
+  case MenuType::homePage:
     _menuBar->SetHomeButtonActive(false);
     _homePage->show();
     _menuBar->updateGeometry();
     break;
-  case accountPage:
+  case MenuType::accountPage:
     _menuBar->SetHomeButtonActive(true);
     break;
   }

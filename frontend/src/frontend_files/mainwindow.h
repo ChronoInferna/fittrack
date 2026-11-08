@@ -27,6 +27,8 @@ public:
   [[nodiscard]] MainPageWidget* mainPage() const { return _mainPage; }
   [[nodiscard]] LoginWindow* loginWindow() const { return _loginWindow; }
   [[nodiscard]] User_Registration* userRegistrationWindow() const { return _userRegistrationWindow; }
+  [[nodiscard]] EquipmentPage* equipmentPage() const { return _equipmentPage; }
+  [[nodiscard]] HomePage* homePage() const { return _homePage; }
 
   MenuType GetCurrentMenu() {return _activeMenu; }
   void SetCurrentMenu(MenuType type);

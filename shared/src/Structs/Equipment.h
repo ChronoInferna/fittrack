@@ -15,6 +15,7 @@ class Equipment {
 public:
 
   Equipment(const EquipmentType type, const int count) : _type(type), _count(count) {}
+  Equipment(const Equipment& equ) = default;
 
   [[nodiscard]] EquipmentType GetType() const { return _type; }
   [[nodiscard]] int GetCount() const { return _count; }
