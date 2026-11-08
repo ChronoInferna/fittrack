@@ -20,6 +20,8 @@ public:
   void DummyLogin();
 
   void AttemptSignUp(const User& user);
+
+  std::optional<User> GetCurrentUser() {return currentUser;}
 };
 
 #endif // FITTRACK_ACCOUNTMODULE_H

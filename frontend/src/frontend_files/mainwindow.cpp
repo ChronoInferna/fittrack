@@ -100,6 +100,11 @@ void MainWindow::SetCurrentMenu(MenuType type) {
   }
   _activeMenu = type;
 
+  if (const auto user =
+          App::Get()->moduleController()->accountModule()->GetCurrentUser()) {
+    _homePage->SetVisibleButtons(user.value().GetType());
+  }
+
   switch (type) {
   case MenuType::mainPage:
     _menuBar->SetMenuBarVisible(false);

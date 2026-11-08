@@ -3,6 +3,8 @@
 
 #include <QWidget>
 
+#include "../../../../shared/src/Enums.h"
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class HomePage;
@@ -20,6 +22,7 @@ public:
   void resume_workout_button();
   void equipment_button();
 
+  void SetVisibleButtons(AccountType type) const;
 private:
   Ui::HomePage *ui;
 

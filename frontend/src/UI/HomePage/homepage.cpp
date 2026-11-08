@@ -34,3 +34,15 @@ void HomePage::resume_workout_button() {
 void HomePage::equipment_button() {
   App::Get()->mainWindow()->SetCurrentMenu(MenuType::equipmentPage);
 }
+
+void HomePage::SetVisibleButtons(const AccountType type) const {
+  switch (type) {
+  case user: {
+    ui->equip_pushButton->hide();
+  } break;
+  case gym: {
+    ui->create_pushButton->hide();
+    ui->resume_pushButton->hide();
+  } break;
+  }
+}
