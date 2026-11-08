@@ -15,7 +15,9 @@ class AccountModule {
 public:
   void AttemptLogIn(const User& user);
   void LogIn(User user); //TODO User key
-  //void LogOut();
+  void LogOut();
+
+  void DummyLogin();
 
   void AttemptSignUp(const User& user);
 };

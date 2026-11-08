@@ -8,6 +8,10 @@
 #include "../../../shared/src/Enums.h"
 #include "../Modules/ModuleController.h"
 #include "../UI/MainPage/MainPageWidget.h"
+#include "../UI/MenuBar/menubar.h"
+#include "../UI/EquipmentPage/equipmentpage.h"
+#include "../UI/HomePage/homepage.h"
+#include "../UI/MenuEnum.h"
 #include "loginwindow.h"
 #include "user_registration.h"
 
@@ -24,15 +28,29 @@ public:
   [[nodiscard]] LoginWindow* loginWindow() const { return _loginWindow; }
   [[nodiscard]] User_Registration* userRegistrationWindow() const { return _userRegistrationWindow; }
 
+  MenuType GetCurrentMenu() {return _activeMenu; }
+  void SetCurrentMenu(MenuType type);
+
 public slots:
   void profileTButton_click();
   void SignUpButton_clicked();
 
+  void HomeButtonClicked();
+  void SignOutClicked();
+
 private:
+  MenuType _activeMenu;
+  QWidget* _activeWindowWidget;
+
   MainPageWidget* _mainPage;
 
   LoginWindow* _loginWindow;
   User_Registration* _userRegistrationWindow;
+
+  MenuBar* _menuBar;
+
+  EquipmentPage* _equipmentPage;
+  HomePage* _homePage;
 };
 
 #endif // MAINWINDOW_H

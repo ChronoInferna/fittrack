@@ -9,7 +9,6 @@ class HomePage;
 }
 QT_END_NAMESPACE
 
-class EquipmentPage;
 class HomePage : public QWidget {
   Q_OBJECT
 
@@ -23,7 +22,6 @@ public:
 
 private:
   Ui::HomePage *ui;
-  EquipmentPage *equipement_page;
 
 };
 

@@ -2,6 +2,9 @@
 #define FITTRACK_MENUBAR_H
 
 #include <QWidget>
+#include <QDockWidget>
+
+#include "../MenuEnum.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -16,6 +19,13 @@ public:
   explicit MenuBar(QWidget *parent = nullptr);
   ~MenuBar() override;
 
+  void AddMenu(QWidget* menu);
+
+  void SetHomeButtonActive(bool active);
+  void SetMenuBarVisible(bool visible);
+
+  void HomeButtonClicked();
+  void SignOutButtonClicked();
 private:
   Ui::MenuBar *ui;
 };

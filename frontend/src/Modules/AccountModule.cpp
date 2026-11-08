@@ -11,6 +11,12 @@
 #include "../App.h"
 
 void AccountModule::AttemptLogIn(const User &user) {
+
+  //TODO test code that should be removed when it isn't needed
+  if (user.GetUsername() == "Dummy" && user.GetPassword() == "Dummy") {
+    DummyLogin();
+    return;
+  }
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/login");
   const QNetworkRequest request(url);
@@ -28,13 +34,14 @@ void AccountModule::AttemptLogIn(const User &user) {
         // ToDo read in real user data
         // ToDo how are we authenticating the user?
         App::Get()->moduleController()->accountModule()->LogIn(user);
-        App::Get()->frontPage()->loginWindow()->accept();
+        App::Get()->mainWindow()->loginWindow()->accept();
+        App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
     }
     else if (code == 404) { // Incorrect
-      App::Get()->frontPage()->loginWindow()->ShowLogInError();
+      App::Get()->mainWindow()->loginWindow()->ShowLogInError();
     }
     else {
-      App::Get()->frontPage()->loginWindow()->ShowGeneralError();
+      App::Get()->mainWindow()->loginWindow()->ShowGeneralError();
 	}
   reply->deleteLater();
   });
@@ -57,15 +64,16 @@ void AccountModule::AttemptSignUp(const User &user) {
     if (code == 201) { // Successful
       // ToDo how are we authenticating the user?
       App::Get()->moduleController()->accountModule()->LogIn(user);
-      App::Get()->frontPage()->userRegistrationWindow()->accept();
+      App::Get()->mainWindow()->userRegistrationWindow()->accept();
+      App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
     } else if (code == 409) { // Account already exists error
       App::Get()
-      ->frontPage()
+      ->mainWindow()
       ->userRegistrationWindow()
       ->ShowUsernameAlreadyExists();
     }
     else {
-      App::Get()->frontPage()->userRegistrationWindow()->ShowGeneralError();
+      App::Get()->mainWindow()->userRegistrationWindow()->ShowGeneralError();
   }
   reply->deleteLater();
   });
@@ -74,4 +82,14 @@ void AccountModule::AttemptSignUp(const User &user) {
 void AccountModule::LogIn(User user) {
   user.SetPassword(""); // Don't want to store the password.
   currentUser = user;
+}
+
+void AccountModule::LogOut() {
+  currentUser = std::nullopt;
+}
+
+void AccountModule::DummyLogin() {
+  currentUser = User("Dummy", "Dummy", "Dummy", AccountType::gym);
+  App::Get()->mainWindow()->loginWindow()->accept();
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 }

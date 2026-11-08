@@ -3,7 +3,8 @@
 #include <QPushButton>
 
 #include "ui_homepage.h"
-#include "../EquipmentPage/equipmentpage.h"
+#include "../../App.h"
+
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent), ui(new Ui::HomePage) {
   ui->setupUi(this);
@@ -18,18 +19,15 @@ HomePage::~HomePage() { delete ui; }
 
 
 void HomePage::account_button() {
-  this->close();
-
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::accountPage);
 }
 
 void HomePage::create_workout_button() {
-  this->close();
 }
 
 void HomePage::resume_workout_button() {
-  this->close();
 }
 
 void HomePage::equipment_button() {
-  this->close(); 
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::equipmentPage);
 }

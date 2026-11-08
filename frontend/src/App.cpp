@@ -10,8 +10,8 @@ App::App(int argc, char **argv) {
   _window = new QWindow();
   _moduleController = new ModuleController();
 
-  _frontPage = new MainWindow();
-  _frontPage->show();
+  _mainWindow = new MainWindow();
+  _mainWindow->show();
 }
 
 void App::Setup(int argc, char **argv) {
@@ -27,7 +27,7 @@ App *App::Get() {
 }
 
 App::~App() {
-  delete _frontPage;
+  delete _mainWindow;
   delete _window;
   delete _app;
   delete _moduleController;

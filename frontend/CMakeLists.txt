@@ -88,6 +88,7 @@ qt_add_executable(fittrack_frontend
         ../shared/src/Util.h
         src/Util/DataTypeUtil.cpp
         src/Util/DataTypeUtil.h
+        src/UI/MenuEnum.h
 )
 
 target_link_libraries(fittrack_frontend
