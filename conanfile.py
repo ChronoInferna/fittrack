@@ -18,6 +18,7 @@ class fittrackRecipe(ConanFile):
     def configure(self):
         if self.settings.os != "Emscripten":
             self.options["drogon/1.9.14"].with_boost = False
+            self.options["drogon/1.9.14"].with_postgres = True
 
     def requirements(self):
         if self.settings.os != "Emscripten":

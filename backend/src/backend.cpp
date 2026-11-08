@@ -6,6 +6,7 @@
 int main() {
   drogon::app()
       .loadConfigFile("config.json")
+      .enableSession(1200, drogon::Cookie::SameSite::kLax)
       .setStaticFileHeaders({// Sets headers required to load wasm code.
                              {"Cross-Origin-Opener-Policy", "same-origin"},
                              {"Cross-Origin-Embedder-Policy", "require-corp"},

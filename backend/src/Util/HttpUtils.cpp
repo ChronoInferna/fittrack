@@ -8,7 +8,7 @@ void SetCodeAndHeaders(const HttpResponsePtr &res, const HttpRequestPtr &req,
                 std::function<void(const HttpResponsePtr &)> &callback,
                 HttpStatusCode code) {
   res->setStatusCode(code);
-  res->addCorsHeaders(req);
+  res->addCorsHeaders(req, {}, true);
   callback(res);
 }
 
@@ -18,6 +18,6 @@ void SendStatus(const HttpRequestPtr &req,
                 HttpStatusCode code) {
   HttpResponsePtr response = HttpResponse::newHttpResponse();
   response->setStatusCode(code);
-  response->addCorsHeaders(req);
+  response->addCorsHeaders(req, {}, true);
   callback(response);
 }

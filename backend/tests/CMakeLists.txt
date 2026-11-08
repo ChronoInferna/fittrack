@@ -12,3 +12,24 @@ endfunction()
 
 add_fittrack_test(smoke)
 add_fittrack_test(rest_api)
+
+aux_source_directory(../src/models TEST_MODEL_SRC)
+target_sources(fittrack_test_rest_api PRIVATE
+    ../src/Api/UserApi.cpp
+    ../src/Api/UserApi.hpp
+    ../src/Util/HttpUtils.cpp
+    ../src/Util/HttpUtils.h
+    ../src/Util/JsonUtil.cpp
+    ../src/Util/JsonUtil.h
+    ../src/Util/DataTypeUtil.cpp
+    ../src/Util/DataTypeUtil.h
+    ../src/Util/RequestLogger.cpp
+    ../src/Util/RequestLogger.h
+    ../../shared/src/Structs/User.cpp
+    ../../shared/src/Structs/User.h
+    ../../shared/src/Structs/Equipment.cpp
+    ../../shared/src/Structs/Equipment.h
+    ../../shared/src/Util.cpp
+    ../../shared/src/Util.h
+    ${TEST_MODEL_SRC}
+)

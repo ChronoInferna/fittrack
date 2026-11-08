@@ -31,6 +31,9 @@ project(
 )
 
 if (fittrack_BUILD_BACKEND)
+    if (fittrack_BUILD_BACKEND_TESTS)
+        enable_testing()
+    endif()
     add_subdirectory(backend)
 endif()
 
