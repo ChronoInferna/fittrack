@@ -17,11 +17,11 @@ class fittrackRecipe(ConanFile):
 
     def configure(self):
         if self.settings.os != "Emscripten":
-            self.options["drogon/1.9.13"].with_boost = False
+            self.options["drogon/1.9.14"].with_boost = False
 
     def requirements(self):
         if self.settings.os != "Emscripten":
-            self.requires("drogon/1.9.13")
+            self.requires("drogon/1.9.14")
 
     def generate(self):
         deps = CMakeDeps(self)
