@@ -22,7 +22,7 @@
      <height>126</height>
     </rect>
    </property>
-   <layout class="QHBoxLayout" name="horizontalLayout">
+   <layout class="QHBoxLayout" name="mainLayout">
     <item>
      <spacer name="horizontalSpacer">
       <property name="orientation">
@@ -39,28 +39,28 @@
     <item>
      <layout class="QVBoxLayout" name="verticalLayout">
       <item>
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="account_pushButton">
         <property name="text">
          <string>Account</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_2">
+       <widget class="QPushButton" name="create_pushButton">
         <property name="text">
          <string>Create Workout Plan</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_3">
+       <widget class="QPushButton" name="resume_pushButton">
         <property name="text">
          <string>Resume Workout</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_4">
+       <widget class="QPushButton" name="equip_pushButton">
         <property name="text">
          <string>Equipment</string>
         </property>

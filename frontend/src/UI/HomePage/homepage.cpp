@@ -1,8 +1,48 @@
 #include "homepage.h"
+
+#include <QPushButton>
+
 #include "ui_homepage.h"
+#include "../../App.h"
+
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent), ui(new Ui::HomePage) {
   ui->setupUi(this);
+
+  setLayout(ui->mainLayout);
+
+  connect(ui->account_pushButton, &QPushButton::clicked, this, &HomePage::account_button);
+  connect(ui->create_pushButton, &QPushButton::clicked, this, &HomePage::create_workout_button);
+  connect(ui->resume_pushButton, &QPushButton::clicked, this, &HomePage::resume_workout_button);
+  connect(ui->equip_pushButton, &QPushButton::clicked, this, &HomePage::equipment_button);
+
 }
 
 HomePage::~HomePage() { delete ui; }
+
+
+void HomePage::account_button() {
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::accountPage);
+}
+
+void HomePage::create_workout_button() {
+}
+
+void HomePage::resume_workout_button() {
+}
+
+void HomePage::equipment_button() {
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::equipmentPage);
+}
+
+void HomePage::SetVisibleButtons(const AccountType type) const {
+  switch (type) {
+  case user: {
+    ui->equip_pushButton->hide();
+  } break;
+  case gym: {
+    ui->create_pushButton->hide();
+    ui->resume_pushButton->hide();
+  } break;
+  }
+}

@@ -13,7 +13,7 @@
 class App {
   QApplication *_app = nullptr;
   QWindow *_window = nullptr;
-  MainWindow *_frontPage = nullptr;
+  MainWindow *_mainWindow = nullptr;
   ModuleController *_moduleController = nullptr;
 
 protected:
@@ -37,7 +37,7 @@ public:
 
   [[nodiscard]] QApplication *app() const { return _app; }
   [[nodiscard]] QWindow *window() const { return _window; }
-  [[nodiscard]] MainWindow *frontPage() const { return _frontPage; }
+  [[nodiscard]] MainWindow *mainWindow() const { return _mainWindow; }
   [[nodiscard]] ModuleController *moduleController() const {
     return _moduleController;
   }

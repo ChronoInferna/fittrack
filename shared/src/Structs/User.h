@@ -42,7 +42,7 @@ public:
       return "";
     }
   }
-  [[nodiscard]] AccountType const GetType() const { return _type; }
+  [[nodiscard]] AccountType GetType() const { return _type; }
 
   void SetUsername(std::string username) { _username = std::move(username); }
   void SetPassword(std::string password) { _password = std::move(password); }

@@ -3,6 +3,7 @@
 #include <optional>
 
 #include <QPushButton>
+#include <QDockWidget>
 
 #include "loginwindow.h"
 #include "../Modules/ModuleController.h"
@@ -15,11 +16,27 @@ MainWindow::MainWindow(QWidget *parent)
   _mainPage = new MainPageWidget(this);
   _loginWindow = new LoginWindow(this);
   _userRegistrationWindow = new User_Registration(this);
+  _menuBar = new MenuBar(this);
+  _equipmentPage = new EquipmentPage(_menuBar);
+  _homePage = new HomePage(_menuBar);
+
+  _menuBar->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _equipmentPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _homePage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
-  setCentralWidget(_mainPage);
+  setCentralWidget(_menuBar);
 
-  _mainPage->updateGeometry();
+  _menuBar->SetMenuBarVisible(false);
+
+  _menuBar->updateGeometry();
+
+  _homePage->hide();
+  _equipmentPage->hide();
+
+  _menuBar->AddMenu(_mainPage);
+  _menuBar->AddMenu(_homePage);
+  _menuBar->AddMenu(_equipmentPage);
 
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
   setWindowFlags(Qt::WindowStaysOnBottomHint);
@@ -32,6 +49,7 @@ MainWindow::~MainWindow() {
   delete _loginWindow;
   delete _userRegistrationWindow;
   delete _mainPage;
+  delete _menuBar;
 }
 
 void MainWindow::profileTButton_click(){
@@ -63,4 +81,56 @@ void MainWindow::ShowUserRegistrationWindow(
       _userRegistrationWindow->SetCurrentAccountType(type.value());
     }
   }
+}
+
+void MainWindow::SetCurrentMenu(MenuType type) {
+  switch (_activeMenu) {
+  case MenuType::mainPage:
+    _menuBar->SetMenuBarVisible(true);
+    _mainPage->hide();
+    break;
+  case MenuType::equipmentPage:
+    _equipmentPage->hide();
+    break;
+  case MenuType::homePage:
+    _homePage->hide();
+    break;
+  case MenuType::accountPage:
+    break;
+  }
+  _activeMenu = type;
+
+  if (const auto user =
+          App::Get()->moduleController()->accountModule()->GetCurrentUser()) {
+    _homePage->SetVisibleButtons(user.value().GetType());
+  }
+
+  switch (type) {
+  case MenuType::mainPage:
+    _menuBar->SetMenuBarVisible(false);
+    _mainPage->show();
+    _menuBar->updateGeometry();
+    break;
+  case MenuType::equipmentPage:
+    _menuBar->SetHomeButtonActive(true);
+    _equipmentPage->show();
+    _menuBar->updateGeometry();
+    break;
+  case MenuType::homePage:
+    _menuBar->SetHomeButtonActive(false);
+    _homePage->show();
+    _menuBar->updateGeometry();
+    break;
+  case MenuType::accountPage:
+    _menuBar->SetHomeButtonActive(true);
+    break;
+  }
+}
+
+void MainWindow::HomeButtonClicked() {
+  SetCurrentMenu(MenuType::homePage);
+}
+
+void MainWindow::SignOutClicked() {
+  SetCurrentMenu(MenuType::mainPage);
 }
