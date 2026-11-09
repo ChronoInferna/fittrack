@@ -161,9 +161,12 @@ void UserApi::registerUser(
         mapper.insert(newUser);
         createdUser = newUser;
       } catch (const DrogonDbException &dbEx) {
+        std::cout << "Failed to insert user: " << dbEx.base().what();
         LOG_ERROR << "Failed to insert user: " << dbEx.base().what();
       }
     } catch (const DrogonDbException &e) {
+      std::cout << "Database error checking for existing user: "
+                << e.base().what();
       LOG_ERROR << "Database error checking for existing user: "
                 << e.base().what();
     }

@@ -16,10 +16,12 @@ class EquipmentModule {
 public:
   EquipmentModule();
 
-  void LoadEquipmentData(User user); //This should require authorization
+  void LoadEquipmentData(const User& user); //This should require authorization
+  void SendEquipmentData() const;
 
   std::map<EquipmentType, Equipment> GetEquipmentData() { return _equipmentData; }
 
+  void SetEquipmentDataMap(std::map<EquipmentType, Equipment> map);
   void SetEquipmentData(Equipment data);
   void EraseEquipmentData(EquipmentType type);
 };

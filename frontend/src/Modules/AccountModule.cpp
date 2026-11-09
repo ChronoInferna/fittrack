@@ -31,11 +31,18 @@ void AccountModule::AttemptLogIn(const User &user) {
       reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (code == 200) { // Successful
+        const auto returnedData = reply->readAll();
+        const auto returnedJson = QJsonDocument::fromJson(returnedData);
+
+        const auto jsonObject = returnedJson.object();
+
+        const User readUser = ReadJsonAsUser(jsonObject);
         // ToDo read in real user data
         // ToDo how are we authenticating the user?
-        App::Get()->moduleController()->accountModule()->LogIn(user);
+        App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
+        App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(readUser);
     }
     else if (code == 404) { // Incorrect
       App::Get()->mainWindow()->loginWindow()->ShowLogInError();
@@ -66,6 +73,7 @@ void AccountModule::AttemptSignUp(const User &user) {
       App::Get()->moduleController()->accountModule()->LogIn(user);
       App::Get()->mainWindow()->userRegistrationWindow()->accept();
       App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
+      App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(user);
     } else if (code == 409) { // Account already exists error
       App::Get()
       ->mainWindow()
@@ -86,6 +94,13 @@ void AccountModule::LogIn(User user) {
 
 void AccountModule::LogOut() {
   currentUser = std::nullopt;
+
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/logout");
+  const QNetworkRequest request(url);
+
+  App::Get()->moduleController()->qnam()->get(request);
+  //We aren't going to do anything with this.
 }
 
 void AccountModule::DummyLogin() {
