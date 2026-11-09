@@ -39,10 +39,13 @@ void HomePage::SetVisibleButtons(const AccountType type) const {
   switch (type) {
   case user: {
     ui->equip_pushButton->hide();
+    ui->create_pushButton->show();
+    ui->resume_pushButton->show();
   } break;
   case gym: {
     ui->create_pushButton->hide();
     ui->resume_pushButton->hide();
+    ui->equip_pushButton->show();
   } break;
   }
 }
