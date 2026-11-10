@@ -88,9 +88,16 @@ qt_add_executable(fittrack_frontend
         ../shared/src/Util.h
         src/Util/DataTypeUtil.cpp
         src/Util/DataTypeUtil.h
+<<<<<<< Updated upstream
         src/UI/MenuEnum.h
         src/Modules/EquipmentModule.cpp
         src/Modules/EquipmentModule.h
+=======
+        src/frontend_files/resume_workout.cpp
+        src/frontend_files/resume_workout.h
+        src/frontend_files/resume_workout.h
+        src/frontend_files/resume_workout.ui
+>>>>>>> Stashed changes
 )
 
 target_link_libraries(fittrack_frontend
