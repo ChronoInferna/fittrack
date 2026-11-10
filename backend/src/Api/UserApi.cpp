@@ -71,11 +71,11 @@ struct AuthContext {
   std::string sessionUsername;
 };
 
-static std::optional<AuthContext> AuthenticateUser(
-    const HttpRequestPtr &req,
-    const std::optional<Json::Value> &json,
-    std::function<void(const HttpResponsePtr &)> &callback,
-    bool requirePasswordVerification = false) {
+static std::optional<AuthContext>
+AuthenticateUser(const HttpRequestPtr &req,
+                 const std::optional<Json::Value> &json,
+                 std::function<void(const HttpResponsePtr &)> &callback,
+                 bool requirePasswordVerification = false) {
   auto session = req->session();
   bool sessionAuth = false;
   std::string sessionUsername;
@@ -104,7 +104,8 @@ static std::optional<AuthContext> AuthenticateUser(
           return std::nullopt;
         }
       } else if (json->isMember("username") &&
-                 (json->isMember("new_username") || json->isMember("newUsername"))) {
+                 (json->isMember("new_username") ||
+                  json->isMember("newUsername"))) {
         const std::string cur = (*json)["username"].asString();
         if (!cur.empty() && cur != sessionUsername) {
           Json::Value err;
@@ -137,7 +138,8 @@ static std::optional<AuthContext> AuthenticateUser(
       } else if (json->isMember("old_password")) {
         providedPassword = (*json)["old_password"].asString();
       } else if (json->isMember("password") &&
-                 (json->isMember("new_password") || json->isMember("newPassword"))) {
+                 (json->isMember("new_password") ||
+                  json->isMember("newPassword"))) {
         providedPassword = (*json)["password"].asString();
       }
     }
@@ -150,7 +152,8 @@ static std::optional<AuthContext> AuthenticateUser(
       return std::nullopt;
     }
 
-    if (!providedPassword.empty() && providedPassword != dbUser.getValueOfPassword()) {
+    if (!providedPassword.empty() &&
+        providedPassword != dbUser.getValueOfPassword()) {
       Json::Value err;
       err["error"] = "Current password is incorrect";
       auto res = HttpResponse::newHttpJsonResponse(err);
@@ -193,9 +196,9 @@ static std::optional<AuthContext> AuthenticateUser(
 
   drogon_model::fittrack::Users dbUser;
   try {
-    dbUser = mapper.findOne(
-        Criteria(drogon_model::fittrack::Users::Cols::_username,
-                 CompareOperator::EQ, username));
+    dbUser =
+        mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
+                                CompareOperator::EQ, username));
   } catch (const UnexpectedRows &) {
     SendStatus(req, callback, k404NotFound);
     return std::nullopt;
@@ -264,11 +267,11 @@ void UserApi::login(const HttpRequestPtr &req,
   // Initialize Drogon session for security
   InitUserSession(req, *authenticatedUser);
 
-  User publicUser = {
-      authenticatedUser->getValueOfUsername(), "",
-      authenticatedUser->getValueOfOrganization(),
-      authenticatedUser->getValueOfAccountType() == "gym" ? AccountType::gym
-                                                          : AccountType::user};
+  User publicUser = {authenticatedUser->getValueOfUsername(), "",
+                     authenticatedUser->getValueOfOrganization(),
+                     authenticatedUser->getValueOfAccountType() == "gym"
+                         ? AccountType::gym
+                         : AccountType::user};
 
   auto response = HttpResponse::newHttpJsonResponse(PublicUserJson(publicUser));
   SetCodeAndHeaders(response, req, callback, k200OK);
@@ -314,7 +317,7 @@ void UserApi::registerUser(
       newUser.setPassword(user.GetPassword());
       newUser.setOrganization(user.GetOrganization());
       newUser.setAccountType(user.GetType() == AccountType::gym ? "gym"
-                                                               : "user");
+                                                                : "user");
       try {
         mapper.insert(newUser);
         createdUser = newUser;
@@ -348,9 +351,8 @@ void UserApi::registerUser(
   SetCodeAndHeaders(response, req, callback, k201Created);
 }
 
-void UserApi::logout(
-    const HttpRequestPtr &req,
-    std::function<void(const HttpResponsePtr &)> &&callback) {
+void UserApi::logout(const HttpRequestPtr &req,
+                     std::function<void(const HttpResponsePtr &)> &&callback) {
   auto session = req->session();
   if (session) {
     session->clear();
@@ -386,15 +388,23 @@ void UserApi::getCurrentUser(
   auto dbClient = drogon::app().getDbClient();
   Mapper<drogon_model::fittrack::Users> mapper(dbClient);
   try {
-    auto dbUser = mapper.findOne(
-        Criteria(drogon_model::fittrack::Users::Cols::_username,
-                 CompareOperator::EQ, *usernameOpt));
+    std::println("getCurrentUser: session username = {}", *usernameOpt);
+    std::println("Looking up username: {}", *usernameOpt);
+
+    auto count =
+        mapper.count(Criteria(drogon_model::fittrack::Users::Cols::_username,
+                              CompareOperator::EQ, *usernameOpt));
+
+    std::println("Matching database rows: {}", count);
+    auto dbUser =
+        mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
+                                CompareOperator::EQ, *usernameOpt));
     User publicUser = {
-        dbUser.getValueOfUsername(), "",
-        dbUser.getValueOfOrganization(),
+        dbUser.getValueOfUsername(), "", dbUser.getValueOfOrganization(),
         dbUser.getValueOfAccountType() == "gym" ? AccountType::gym
                                                 : AccountType::user};
-    auto response = HttpResponse::newHttpJsonResponse(PublicUserJson(publicUser));
+    auto response =
+        HttpResponse::newHttpJsonResponse(PublicUserJson(publicUser));
     SetCodeAndHeaders(response, req, callback, k200OK);
   } catch (const UnexpectedRows &) {
     SendStatus(req, callback, k404NotFound);
@@ -425,7 +435,8 @@ void UserApi::deleteAccount(
 
   // Case 1: Authenticated via Drogon session
   if (sessionAuth) {
-    // If request body provides a username, it must match the session's username.
+    // If request body provides a username, it must match the session's
+    // username.
     if (json) {
       if (json->isMember("username")) {
         const std::string requestedUser = (*json)["username"].asString();
@@ -477,7 +488,8 @@ void UserApi::deleteAccount(
         return;
       }
     } catch (const DrogonDbException &e) {
-      LOG_ERROR << "Database error during account deletion: " << e.base().what();
+      LOG_ERROR << "Database error during account deletion: "
+                << e.base().what();
       SendStatus(req, callback, k500InternalServerError);
       return;
     }
@@ -523,7 +535,8 @@ void UserApi::deleteAccount(
       SendStatus(req, callback, k404NotFound);
       return;
     } catch (const DrogonDbException &e) {
-      LOG_ERROR << "Database error during account deletion: " << e.base().what();
+      LOG_ERROR << "Database error during account deletion: "
+                << e.base().what();
       SendStatus(req, callback, k500InternalServerError);
       return;
     }
@@ -588,9 +601,9 @@ void UserApi::changeUsername(
   Mapper<drogon_model::fittrack::Users> mapper(dbClient);
 
   try {
-    auto existing = mapper.findOne(
-        Criteria(drogon_model::fittrack::Users::Cols::_username,
-                 CompareOperator::EQ, newUsername));
+    auto existing =
+        mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
+                                CompareOperator::EQ, newUsername));
     if (existing.getId()) {
       Json::Value err;
       err["error"] = "Username already taken";
@@ -601,7 +614,8 @@ void UserApi::changeUsername(
   } catch (const UnexpectedRows &) {
     // Available
   } catch (const DrogonDbException &e) {
-    LOG_ERROR << "Database error checking username availability: " << e.base().what();
+    LOG_ERROR << "Database error checking username availability: "
+              << e.base().what();
     SendStatus(req, callback, k500InternalServerError);
     return;
   }
@@ -609,13 +623,19 @@ void UserApi::changeUsername(
   dbUser.setUsername(newUsername);
   try {
     size_t count = mapper.update(dbUser);
+    auto updatedUser =
+        mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
+                                CompareOperator::EQ, newUsername));
+
+    std::println("Updated DB username: {}", updatedUser.getValueOfUsername());
     std::println("mapper.update affected rows: {}", count);
     users.erase(oldUsername);
   } catch (const DrogonDbException &e) {
     std::println("mapper.update threw DrogonDbException: {}", e.base().what());
     LOG_ERROR << "Database error updating username: " << e.base().what();
     std::string errStr = e.base().what();
-    if (errStr.find("unique") != std::string::npos || errStr.find("duplicate") != std::string::npos) {
+    if (errStr.find("unique") != std::string::npos ||
+        errStr.find("duplicate") != std::string::npos) {
       Json::Value err;
       err["error"] = "Username already taken";
       auto res = HttpResponse::newHttpJsonResponse(err);
@@ -628,8 +648,9 @@ void UserApi::changeUsername(
 
   auto session = req->session();
   if (session && auth->isSessionAuth) {
-    session->insert("username", newUsername);
-    std::println("changeUsername: session id: {}, inserted username: {}", session->sessionId(), session->getOptional<std::string>("username").value_or("none"));
+    session->modify<std::string>("username", [&](std::string &currentUsername) {
+      currentUsername = newUsername;
+    });
   }
 
   Json::Value resp;
@@ -909,7 +930,8 @@ void UserApi::updateAccount(
     } catch (const UnexpectedRows &) {
       // Available
     } catch (const DrogonDbException &e) {
-      LOG_ERROR << "Database error checking username availability: " << e.base().what();
+      LOG_ERROR << "Database error checking username availability: "
+                << e.base().what();
       SendStatus(req, callback, k500InternalServerError);
       return;
     }
@@ -936,7 +958,8 @@ void UserApi::updateAccount(
   } catch (const DrogonDbException &e) {
     LOG_ERROR << "Database error updating account details: " << e.base().what();
     std::string errStr = e.base().what();
-    if (errStr.find("unique") != std::string::npos || errStr.find("duplicate") != std::string::npos) {
+    if (errStr.find("unique") != std::string::npos ||
+        errStr.find("duplicate") != std::string::npos) {
       Json::Value err;
       err["error"] = "Username already taken";
       auto res = HttpResponse::newHttpJsonResponse(err);
@@ -950,16 +973,19 @@ void UserApi::updateAccount(
   auto session = req->session();
   if (session && auth->isSessionAuth) {
     if (!newUsername.empty() && newUsername != oldUsername) {
-      session->insert("username", newUsername);
+      session->modify<std::string>(
+          "username",
+          [&](std::string &currentUsername) { currentUsername = newUsername; });
     }
     if (newType.has_value()) {
-      session->insert("accountType", *newType);
+      session->modify<std::string>(
+          "accountType",
+          [&](std::string &currentType) { currentType = *newType; });
     }
   }
 
   User publicUser = {
-      dbUser.getValueOfUsername(), "",
-      dbUser.getValueOfOrganization(),
+      dbUser.getValueOfUsername(), "", dbUser.getValueOfOrganization(),
       dbUser.getValueOfAccountType() == "gym" ? AccountType::gym
                                               : AccountType::user};
 
