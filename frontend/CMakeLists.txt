@@ -98,6 +98,7 @@ qt_add_executable(fittrack_frontend
         src/frontend_files/resume_workout.h
         src/frontend_files/resume_workout.ui
 >>>>>>> Stashed changes
+        src/frontend_files/resume_workout.cpp
 )
 
 target_link_libraries(fittrack_frontend
