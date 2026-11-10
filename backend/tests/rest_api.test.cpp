@@ -75,6 +75,18 @@ void SendDelete(const std::string &path, const std::string &body,
   SendRequest(Delete, path, body, cookie, std::move(callback));
 }
 
+void SendPut(const std::string &path, const std::string &body,
+             const std::string &cookie,
+             std::function<void(const HttpResponsePtr &)> callback) {
+  SendRequest(Put, path, body, cookie, std::move(callback));
+}
+
+void SendPostWithCookie(const std::string &path, const std::string &body,
+                        const std::string &cookie,
+                        std::function<void(const HttpResponsePtr &)> callback) {
+  SendRequest(Post, path, body, cookie, std::move(callback));
+}
+
 std::string GetSessionId(const HttpResponsePtr &response) {
   if (!response) return "";
   const auto &cookie = response->getCookie("JSESSIONID");
@@ -430,6 +442,303 @@ DROGON_TEST(LoginEmptyCredentials) {
            [TEST_CTX](const HttpResponsePtr &response) {
              REQUIRE(response != nullptr);
              CHECK(response->statusCode() == k400BadRequest);
+           });
+}
+
+// Change username using active session
+DROGON_TEST(ChangeUsernameWithSession) {
+  const auto oldUsername = UniqueUsername("chg_user");
+  const auto newUsername = UniqueUsername("new_chg_user");
+  auto credentials = MakeCredentials(oldUsername, "password123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, credentials, oldUsername, newUsername](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             SendPost(LOGIN_URL, ToString(credentials),
+                      [TEST_CTX, oldUsername, newUsername](const HttpResponsePtr &loginResp) {
+                        REQUIRE(loginResp != nullptr);
+                        std::string sessionId = GetSessionId(loginResp);
+                        REQUIRE(!sessionId.empty());
+
+                        Json::Value changeBody;
+                        changeBody["new_username"] = newUsername;
+
+                        SendPut("/api/v1/UserApi/change-username", ToString(changeBody), sessionId,
+                                [TEST_CTX, sessionId, oldUsername, newUsername](const HttpResponsePtr &chgResp) {
+                                  REQUIRE(chgResp != nullptr);
+                                  CHECK(chgResp->statusCode() == k200OK);
+
+                                  auto json = chgResp->getJsonObject();
+                                  REQUIRE(json != nullptr);
+                                  CHECK((*json)["username"].asString() == newUsername);
+
+                                  // Check /auth/me reflects the new username
+                                  SendGet("/api/v1/UserApi/auth/me", sessionId,
+                                          [TEST_CTX, oldUsername, newUsername](const HttpResponsePtr &meResp) {
+                                            REQUIRE(meResp != nullptr);
+                                            CHECK(meResp->statusCode() == k200OK);
+                                            auto meJson = meResp->getJsonObject();
+                                            REQUIRE(meJson != nullptr);
+                                            CHECK((*meJson)["username"].asString() == newUsername);
+
+                                            // Old username login fails
+                                            auto oldCreds = MakeCredentials(oldUsername, "password123");
+                                            SendPost(LOGIN_URL, ToString(oldCreds),
+                                                     [TEST_CTX, newUsername](const HttpResponsePtr &oldLoginResp) {
+                                                       REQUIRE(oldLoginResp != nullptr);
+                                                       CHECK(oldLoginResp->statusCode() == k401Unauthorized);
+
+                                                       // New username login succeeds
+                                                       auto newCreds = MakeCredentials(newUsername, "password123");
+                                                       SendPost(LOGIN_URL, ToString(newCreds),
+                                                                [TEST_CTX](const HttpResponsePtr &newLoginResp) {
+                                                                  REQUIRE(newLoginResp != nullptr);
+                                                                  CHECK(newLoginResp->statusCode() == k200OK);
+                                                                });
+                                                     });
+                                          });
+                                });
+                      });
+           });
+}
+
+// Changing to an already-taken username returns 409 Conflict
+DROGON_TEST(ChangeUsernameConflict) {
+  const auto user1 = UniqueUsername("user1_conflict");
+  const auto user2 = UniqueUsername("user2_conflict");
+  auto creds1 = MakeCredentials(user1, "password123");
+  auto creds2 = MakeCredentials(user2, "password123");
+
+  SendPost(REGISTER_URL, ToString(creds1),
+           [TEST_CTX, creds1, creds2, user2](const HttpResponsePtr &reg1) {
+             REQUIRE(reg1 != nullptr);
+             REQUIRE(reg1->statusCode() == k201Created);
+
+             SendPost(REGISTER_URL, ToString(creds2),
+                      [TEST_CTX, creds1, user2](const HttpResponsePtr &reg2) {
+                        REQUIRE(reg2 != nullptr);
+                        REQUIRE(reg2->statusCode() == k201Created);
+
+                        SendPost(LOGIN_URL, ToString(creds1),
+                                 [TEST_CTX, user2](const HttpResponsePtr &loginResp) {
+                                   REQUIRE(loginResp != nullptr);
+                                   std::string sessionId = GetSessionId(loginResp);
+                                   REQUIRE(!sessionId.empty());
+
+                                   Json::Value changeBody;
+                                   changeBody["new_username"] = user2;
+
+                                   SendPut("/api/v1/UserApi/change-username", ToString(changeBody), sessionId,
+                                           [TEST_CTX](const HttpResponsePtr &chgResp) {
+                                             REQUIRE(chgResp != nullptr);
+                                             CHECK(chgResp->statusCode() == k409Conflict);
+                                           });
+                                 });
+                      });
+           });
+}
+
+// Change username without session by providing credentials
+DROGON_TEST(ChangeUsernameWithCredentials) {
+  const auto oldUsername = UniqueUsername("creds_user");
+  const auto newUsername = UniqueUsername("creds_user_new");
+  auto credentials = MakeCredentials(oldUsername, "password123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, oldUsername, newUsername](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             Json::Value body;
+             body["username"] = oldUsername;
+             body["password"] = "password123";
+             body["new_username"] = newUsername;
+
+             SendPut("/api/v1/UserApi/username", ToString(body), "",
+                     [TEST_CTX, newUsername](const HttpResponsePtr &chgResp) {
+                       REQUIRE(chgResp != nullptr);
+                       CHECK(chgResp->statusCode() == k200OK);
+
+                       auto newCreds = MakeCredentials(newUsername, "password123");
+                       SendPost(LOGIN_URL, ToString(newCreds),
+                                [TEST_CTX](const HttpResponsePtr &loginResp) {
+                                  REQUIRE(loginResp != nullptr);
+                                  CHECK(loginResp->statusCode() == k200OK);
+                                });
+                     });
+           });
+}
+
+// Change password using session
+DROGON_TEST(ChangePasswordWithSession) {
+  const auto username = UniqueUsername("pw_user");
+  auto credentials = MakeCredentials(username, "oldPassword123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, credentials, username](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             SendPost(LOGIN_URL, ToString(credentials),
+                      [TEST_CTX, username](const HttpResponsePtr &loginResp) {
+                        REQUIRE(loginResp != nullptr);
+                        std::string sessionId = GetSessionId(loginResp);
+                        REQUIRE(!sessionId.empty());
+
+                        Json::Value changeBody;
+                        changeBody["current_password"] = "oldPassword123";
+                        changeBody["new_password"] = "newPassword456";
+
+                        SendPut("/api/v1/UserApi/change-password", ToString(changeBody), sessionId,
+                                [TEST_CTX, username](const HttpResponsePtr &chgResp) {
+                                  REQUIRE(chgResp != nullptr);
+                                  CHECK(chgResp->statusCode() == k200OK);
+
+                                  // Old password fails
+                                  auto oldCreds = MakeCredentials(username, "oldPassword123");
+                                  SendPost(LOGIN_URL, ToString(oldCreds),
+                                           [TEST_CTX, username](const HttpResponsePtr &oldLoginResp) {
+                                             REQUIRE(oldLoginResp != nullptr);
+                                             CHECK(oldLoginResp->statusCode() == k401Unauthorized);
+
+                                             // New password succeeds
+                                             auto newCreds = MakeCredentials(username, "newPassword456");
+                                             SendPost(LOGIN_URL, ToString(newCreds),
+                                                      [TEST_CTX](const HttpResponsePtr &newLoginResp) {
+                                                        REQUIRE(newLoginResp != nullptr);
+                                                        CHECK(newLoginResp->statusCode() == k200OK);
+                                                      });
+                                           });
+                                });
+                      });
+           });
+}
+
+// Change password fails with incorrect current password
+DROGON_TEST(ChangePasswordWrongCurrentPassword) {
+  const auto username = UniqueUsername("pw_wrong_user");
+  auto credentials = MakeCredentials(username, "oldPassword123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, credentials](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             SendPost(LOGIN_URL, ToString(credentials),
+                      [TEST_CTX](const HttpResponsePtr &loginResp) {
+                        REQUIRE(loginResp != nullptr);
+                        std::string sessionId = GetSessionId(loginResp);
+                        REQUIRE(!sessionId.empty());
+
+                        Json::Value changeBody;
+                        changeBody["current_password"] = "completely_wrong";
+                        changeBody["new_password"] = "newPassword456";
+
+                        SendPut("/api/v1/UserApi/change-password", ToString(changeBody), sessionId,
+                                [TEST_CTX](const HttpResponsePtr &chgResp) {
+                                  REQUIRE(chgResp != nullptr);
+                                  CHECK(chgResp->statusCode() == k401Unauthorized);
+                                });
+                      });
+           });
+}
+
+// Change organization and account type
+DROGON_TEST(ChangeOrganizationAndAccountType) {
+  const auto username = UniqueUsername("org_user");
+  auto credentials = MakeCredentials(username, "password123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, credentials](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             SendPost(LOGIN_URL, ToString(credentials),
+                      [TEST_CTX](const HttpResponsePtr &loginResp) {
+                        REQUIRE(loginResp != nullptr);
+                        std::string sessionId = GetSessionId(loginResp);
+                        REQUIRE(!sessionId.empty());
+
+                        Json::Value orgBody;
+                        orgBody["organization"] = "SuperGym";
+
+                        SendPut("/api/v1/UserApi/organization", ToString(orgBody), sessionId,
+                                [TEST_CTX, sessionId](const HttpResponsePtr &orgResp) {
+                                  REQUIRE(orgResp != nullptr);
+                                  CHECK(orgResp->statusCode() == k200OK);
+
+                                  Json::Value typeBody;
+                                  typeBody["account_type"] = "gym";
+
+                                  SendPut("/api/v1/UserApi/account-type", ToString(typeBody), sessionId,
+                                          [TEST_CTX, sessionId](const HttpResponsePtr &typeResp) {
+                                            REQUIRE(typeResp != nullptr);
+                                            CHECK(typeResp->statusCode() == k200OK);
+
+                                            SendGet("/api/v1/UserApi/auth/me", sessionId,
+                                                    [TEST_CTX](const HttpResponsePtr &meResp) {
+                                                      REQUIRE(meResp != nullptr);
+                                                      CHECK(meResp->statusCode() == k200OK);
+
+                                                      auto meJson = meResp->getJsonObject();
+                                                      REQUIRE(meJson != nullptr);
+                                                      CHECK((*meJson)["organization"].asString() == "SuperGym");
+                                                      CHECK((*meJson)["type"].asInt() == 1);
+                                                    });
+                                          });
+                                });
+                      });
+           });
+}
+
+// Update multiple account fields via /update endpoint
+DROGON_TEST(UpdateAccountMultipleFields) {
+  const auto oldUsername = UniqueUsername("multi_user");
+  const auto newUsername = UniqueUsername("multi_user_updated");
+  auto credentials = MakeCredentials(oldUsername, "password123");
+
+  SendPost(REGISTER_URL, ToString(credentials),
+           [TEST_CTX, credentials, newUsername](const HttpResponsePtr &regResp) {
+             REQUIRE(regResp != nullptr);
+             REQUIRE(regResp->statusCode() == k201Created);
+
+             SendPost(LOGIN_URL, ToString(credentials),
+                      [TEST_CTX, newUsername](const HttpResponsePtr &loginResp) {
+                        REQUIRE(loginResp != nullptr);
+                        std::string sessionId = GetSessionId(loginResp);
+                        REQUIRE(!sessionId.empty());
+
+                        Json::Value updateBody;
+                        updateBody["new_username"] = newUsername;
+                        updateBody["organization"] = "FitGym Multi";
+                        updateBody["account_type"] = "gym";
+
+                        SendPut("/api/v1/UserApi/update", ToString(updateBody), sessionId,
+                                [TEST_CTX, sessionId, newUsername](const HttpResponsePtr &updResp) {
+                                  REQUIRE(updResp != nullptr);
+                                  CHECK(updResp->statusCode() == k200OK);
+
+                                  auto updJson = updResp->getJsonObject();
+                                  REQUIRE(updJson != nullptr);
+                                  CHECK((*updJson)["username"].asString() == newUsername);
+                                  CHECK((*updJson)["organization"].asString() == "FitGym Multi");
+                                  CHECK((*updJson)["type"].asInt() == 1);
+
+                                  SendGet("/api/v1/UserApi/auth/me", sessionId,
+                                          [TEST_CTX, newUsername](const HttpResponsePtr &meResp) {
+                                            REQUIRE(meResp != nullptr);
+                                            CHECK(meResp->statusCode() == k200OK);
+
+                                            auto meJson = meResp->getJsonObject();
+                                            REQUIRE(meJson != nullptr);
+                                            CHECK((*meJson)["username"].asString() == newUsername);
+                                            CHECK((*meJson)["organization"].asString() == "FitGym Multi");
+                                            CHECK((*meJson)["type"].asInt() == 1);
+                                          });
+                                });
+                      });
            });
 }
 
