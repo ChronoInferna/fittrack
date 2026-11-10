@@ -45,6 +45,8 @@ add_executable(fittrack_backend
 
         src/Api/UserApi.cpp
         src/Api/UserApi.hpp
+        src/Api/EquipmentApi.cpp
+        src/Api/EquipmentApi.hpp
         src/Util/HttpUtils.cpp
         src/Util/HttpUtils.h
 

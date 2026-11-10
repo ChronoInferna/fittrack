@@ -17,3 +17,10 @@ Json::Value ToJson(User user) {
   json["type"] = static_cast<int>(user.GetType());
   return json;
 }
+
+Json::Value ToJson(const Equipment &equipment) {
+  Json::Value json;
+  json["type"] = static_cast<int>(equipment.GetType());
+  json["count"] = equipment.GetCount();
+  return json;
+}
