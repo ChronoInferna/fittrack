@@ -28,7 +28,7 @@ project(
 
 #Emsdk doesn't need to be imported
 #Qt probably does that on its own
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network Test)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network)
 
 qt_standard_project_setup()
 
@@ -88,16 +88,15 @@ qt_add_executable(fittrack_frontend
         ../shared/src/Util.h
         src/Util/DataTypeUtil.cpp
         src/Util/DataTypeUtil.h
-<<<<<<< Updated upstream
+
         src/UI/MenuEnum.h
         src/Modules/EquipmentModule.cpp
         src/Modules/EquipmentModule.h
-=======
-        src/frontend_files/resume_workout.cpp
-        src/frontend_files/resume_workout.h
-        src/frontend_files/resume_workout.h
-        src/frontend_files/resume_workout.ui
->>>>>>> Stashed changes
+
+        src/UI/ResumeWorkout/resumeworkout.cpp
+        src/UI/ResumeWorkout/resumeworkout.h
+        src/UI/ResumeWorkout/resumeworkout.ui
+
 )
 
 target_link_libraries(fittrack_frontend
@@ -107,7 +106,6 @@ target_link_libraries(fittrack_frontend
         Qt6::Gui
         Qt6::SvgWidgets
         Qt6::Network
-        Qt6::Test
 )
 
 set_target_properties(
