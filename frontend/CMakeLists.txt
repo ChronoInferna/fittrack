@@ -88,17 +88,29 @@ qt_add_executable(fittrack_frontend
         ../shared/src/Util.h
         src/Util/DataTypeUtil.cpp
         src/Util/DataTypeUtil.h
-<<<<<<< Updated upstream
+
         src/UI/MenuEnum.h
         src/Modules/EquipmentModule.cpp
         src/Modules/EquipmentModule.h
-=======
+
         src/frontend_files/resume_workout.cpp
         src/frontend_files/resume_workout.h
         src/frontend_files/resume_workout.h
         src/frontend_files/resume_workout.ui
->>>>>>> Stashed changes
+
         src/frontend_files/resume_workout.cpp
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.h"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.h"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.ui"
 )
 
 target_link_libraries(fittrack_frontend
