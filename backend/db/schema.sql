@@ -27,3 +27,13 @@ CREATE TABLE IF NOT EXISTS workout_muscle_groups (
 
     PRIMARY KEY (workout_id, muscle_group_id)
 );
+
+-- The equipment each gym has. equipment_type uses the exercise dataset's labels,
+-- e.g. "leverage machine", so workouts can be matched against it.
+CREATE TABLE IF NOT EXISTS gym_equipment (
+    user_id        INTEGER      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    equipment_type VARCHAR(50)  NOT NULL,
+    count          INTEGER      NOT NULL CHECK (count > 0),
+
+    PRIMARY KEY (user_id, equipment_type)
+);
