@@ -37,8 +37,8 @@ void AccountModule::AttemptLogIn(const User &user) {
         const auto jsonObject = returnedJson.object();
 
         const User readUser = ReadJsonAsUser(jsonObject);
-        // ToDo read in real user data
-        // ToDo how are we authenticating the user?
+
+
         App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
