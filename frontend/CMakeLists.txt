@@ -110,7 +110,12 @@ qt_add_executable(fittrack_frontend
         "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.ui"
         "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
         "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.h"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
+
 )
 
 target_link_libraries(fittrack_frontend
