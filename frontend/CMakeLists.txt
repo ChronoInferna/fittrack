@@ -93,13 +93,9 @@ qt_add_executable(fittrack_frontend
         src/Modules/EquipmentModule.cpp
         src/Modules/EquipmentModule.h
 
-        src/frontend_files/resume_workout.cpp
-        src/frontend_files/resume_workout.h
-        src/frontend_files/resume_workout.h
-        src/frontend_files/resume_workout.ui
-
-        src/frontend_files/resume_workout.cpp
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
+        src/UI/ResumeWorkout/resumeworkout.cpp
+        src/UI/ResumeWorkout/resumeworkout.h
+        src/UI/ResumeWorkout/resumeworkout.ui
         "src/UI/AccountPage & Subsequent Dialogs/account_page.h"
         "src/UI/AccountPage & Subsequent Dialogs/account_page.ui"
         "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
