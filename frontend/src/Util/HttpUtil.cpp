@@ -21,9 +21,10 @@ QJsonObject MapToJson(std::map<QString, QString> in) {
 }
 
 QUrl GetHost() {
-  //Currently relies on hardcoded host. This could probably be changed...
-  const auto host = QString::fromStdString("127.0.0.1");
-  const auto port = 8080;
+  //https://forum.qt.io/topic/121720/get-url-local-ip-in-qt-wasm/3
+  const emscripten::val location = emscripten::val::global("location");
+  const auto host = QString::fromStdString(location["hostname"].as<std::string>());
+  const int port = stoi(location["port"].as<std::string>());
 
   auto url = QUrl();
   url.setHost(host);
