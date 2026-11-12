@@ -37,14 +37,17 @@ void AccountModule::AttemptLogIn(const User &user) {
         const auto jsonObject = returnedJson.object();
 
         const User readUser = ReadJsonAsUser(jsonObject);
-        // ToDo read in real user data
-        // ToDo how are we authenticating the user?
+
+
         App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
-        App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(readUser);
+
+        if (readUser.GetType() == AccountType::gym) {
+          App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(readUser);
+        }
     }
-    else if (code == 404) { // Incorrect
+    else if (code == 401) { // Incorrect
       App::Get()->mainWindow()->loginWindow()->ShowLogInError();
     }
     else {
@@ -73,7 +76,10 @@ void AccountModule::AttemptSignUp(const User &user) {
       App::Get()->moduleController()->accountModule()->LogIn(user);
       App::Get()->mainWindow()->userRegistrationWindow()->accept();
       App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
-      App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(user);
+
+      if (user.GetType() == AccountType::gym) {
+        App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(user);
+      }
     } else if (code == 409) { // Account already exists error
       App::Get()
       ->mainWindow()
