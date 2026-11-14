@@ -1,7 +1,3 @@
-//
-// Created by dougl on 11/11/2026.
-//
-
 // You may need to build the project (run Qt uic code generator) to get
 // "ui_ResumeWorkout.h" resolved
 

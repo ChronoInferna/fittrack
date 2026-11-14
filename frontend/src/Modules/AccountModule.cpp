@@ -31,14 +31,16 @@ void AccountModule::AttemptLogIn(const User &user) {
       reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (code == 200) { // Successful
+      //Get the new user data
         const auto returnedData = reply->readAll();
         const auto returnedJson = QJsonDocument::fromJson(returnedData);
 
         const auto jsonObject = returnedJson.object();
 
         const User readUser = ReadJsonAsUser(jsonObject);
+      //Authentication is handled automatically
 
-
+      //Set a bunch of stuff
         App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
@@ -72,7 +74,6 @@ void AccountModule::AttemptSignUp(const User &user) {
           reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (code == 201) { // Successful
-      // ToDo how are we authenticating the user?
       App::Get()->moduleController()->accountModule()->LogIn(user);
       App::Get()->mainWindow()->userRegistrationWindow()->accept();
       App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);

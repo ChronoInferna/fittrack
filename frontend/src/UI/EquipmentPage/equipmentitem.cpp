@@ -18,7 +18,7 @@ EquipmentItem::~EquipmentItem() { delete ui; }
 void EquipmentItem::CheckValidInput() {
   auto validInt = new bool;
   int amount = ui->countLineEdit->text().toInt(validInt);
-  if (validInt) {
+  if (*validInt && amount > 0) {
     _data.SetCount(amount);
   }
   else {

@@ -35,6 +35,9 @@ qt_standard_project_setup()
 qt_add_executable(fittrack_frontend
         src/frontend.cpp
 
+        src/UI/Style/Styles.cpp
+        src/UI/Style/Styles.h
+
         src/App.cpp
         src/App.h
 
@@ -96,7 +99,6 @@ qt_add_executable(fittrack_frontend
         src/UI/ResumeWorkout/resumeworkout.cpp
         src/UI/ResumeWorkout/resumeworkout.h
         src/UI/ResumeWorkout/resumeworkout.ui
-
 )
 
 target_link_libraries(fittrack_frontend
