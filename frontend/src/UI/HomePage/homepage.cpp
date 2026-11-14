@@ -1,8 +1,10 @@
 #include "homepage.h"
+#include "ui_homepage.h"
 
 #include <QPushButton>
 
-#include "ui_homepage.h"
+#include "../Style/Styles.h"
+
 #include "../../App.h"
 
 
@@ -11,11 +13,17 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent), ui(new Ui::HomePage) {
 
   setLayout(ui->mainLayout);
 
+  setPalette(GetMainWindowPalette());
+
   connect(ui->account_pushButton, &QPushButton::clicked, this, &HomePage::account_button);
   connect(ui->create_pushButton, &QPushButton::clicked, this, &HomePage::create_workout_button);
   connect(ui->resume_pushButton, &QPushButton::clicked, this, &HomePage::resume_workout_button);
   connect(ui->equip_pushButton, &QPushButton::clicked, this, &HomePage::equipment_button);
 
+}
+
+void HomePage::SetWelcomeText(const User& user) const {
+  ui->welcomeLabel->setText(("Welcome, " + user.GetUsername() + "!").c_str());
 }
 
 HomePage::~HomePage() { delete ui; }

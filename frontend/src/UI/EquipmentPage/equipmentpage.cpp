@@ -3,6 +3,8 @@
 
 #include <QVariant>
 
+#include "../Style/Styles.h"
+
 #include "../../App.h"
 
 #include "../../Util/DataTypeUtil.h"
@@ -21,6 +23,21 @@ EquipmentPage::EquipmentPage(QWidget *parent)
     AddEquipmentTypeToBox(static_cast<EquipmentType>(i));
   }
 
+  setPalette(GetMainWindowPalette());
+
+  auto pal = GetStandardPalette();
+  pal.setColor(QPalette::Button, Qt::lightGray);
+  pal.setColor(QPalette::Mid, Qt::gray);
+
+  ui->scrollArea->setPalette(pal);
+  ui->scrollAreaWidgetContents->setPalette(GetStandardPalette());
+
+  ui->equipmentTypeComboBox->setStyleSheet(
+    "QComboBox { background-color: #FCA103; border: 1px solid #FCA103; }"
+       "QComboBox QAbstractItemView { background-color: lightGray; selection-background-color: #FCA103; border: 1px solid lightGray; "
+       "color: black; selection-color: white; padding-left: 1px }"
+       );
+
   CheckValidInputs();
   connect(ui->addEquipmentButton, &QPushButton::clicked, this, &EquipmentPage::AddEquipmentEntryButtonClicked);
   connect(ui->equipmentTypeComboBox, &QComboBox::currentIndexChanged, this, &EquipmentPage::CheckValidInputs);
@@ -34,10 +51,10 @@ void EquipmentPage::CheckValidInputs() const {
     return;
   }
 
-  auto validInt = new bool;
+  const auto validInt = new bool;
   bool valid = false;
-  ui->amountLineEdit->text().toInt(validInt);
-  if (validInt) {
+  int amount = ui->amountLineEdit->text().toInt(validInt);
+  if (*validInt && amount > 0) {
     valid = true;
   }
   delete validInt;
@@ -100,6 +117,8 @@ void EquipmentPage::AddEquipmentTypeToBox(const EquipmentType type) const {
 }
 
 void EquipmentPage::SetListSize() const {
-  auto w = ui->scrollAreaWidgetContents->width();
-  ui->scrollAreaWidgetContents->resize(w, static_cast<int>(equipmentEntries.size()) * 50);
+  constexpr int itemHeight = 60;
+
+  ui->scrollAreaWidgetContents->setMinimumHeight(static_cast<int>(equipmentEntries.size()) * itemHeight);
+  ui->scrollAreaWidgetContents->updateGeometry();
 }

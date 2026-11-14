@@ -1,6 +1,6 @@
-#include <cassert>
-
 #include "App.h"
+
+#include <cassert>
 
 App *App::_instance{nullptr};
 std::mutex App::_mutex;
