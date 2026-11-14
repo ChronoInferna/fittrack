@@ -1,6 +1,8 @@
 #include "menubar.h"
 #include "ui_menubar.h"
 
+#include "../Style/Styles.h"
+
 #include "../../App.h"
 
 MenuBar::MenuBar(QWidget *parent) : QWidget(parent), ui(new Ui::MenuBar) {
@@ -8,6 +10,8 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent), ui(new Ui::MenuBar) {
 
   setLayout(ui->menuHoldingLayout);
   ui->menuBarWidget->setLayout(ui->menuBarLayout);
+
+  setPalette(GetStandardPalette());
 
   connect(ui->homeButton, &QPushButton::clicked, this, &MenuBar::HomeButtonClicked);
   connect(ui->signOutButton, &QPushButton::clicked, this, &MenuBar::SignOutButtonClicked);

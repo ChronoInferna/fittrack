@@ -14,6 +14,7 @@ int main() {
       .setLogPath("./")
       .setLogLevel(trantor::Logger::kWarn)
       .addListener("127.0.0.1", 8080)
+      //.addListener("192.168.1.110", 8080)
       //.registerPreRoutingAdvice(RequestLogger)
       .setThreadNum(16)
       .run();

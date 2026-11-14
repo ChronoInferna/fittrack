@@ -2,6 +2,7 @@
 #include "ui_user_registration.h"
 
 #include "../../../shared/src/Structs/User.h"
+#include "../UI/Style/Styles.h"
 
 #include "../App.h"
 
@@ -13,6 +14,17 @@ User_Registration::User_Registration(QWidget *parent)
   HideErrors();
 
   SetCurrentAccountType(AccountType::user);
+
+  setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint);
+
+  auto pal = GetStandardPalette();
+  pal.setColor(QPalette::Window, QColor::fromRgb(0, 0, 0, 0));
+  setPalette(pal);
+
+  setLayout(ui->frameLayout);
+  ui->frame->setPalette(GetStandardPalette());
+  ui->frame->setLayout(ui->mainLayout);
+  HideErrors();
 
   connect(ui->user_account_button, &QPushButton::clicked, this, &User_Registration::UserButton_clicked);
   connect(ui->gym_account_button, &QPushButton::clicked, this, &User_Registration::GymButton_clicked);

@@ -4,6 +4,7 @@
 #include <QWidget>
 
 #include "../../../../shared/src/Enums.h"
+#include "../../../../shared/src/Structs/User.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,6 +18,8 @@ class HomePage : public QWidget {
 public:
   explicit HomePage(QWidget *parent = nullptr);
   ~HomePage() override;
+  void SetWelcomeText(const User& user) const;
+
   void account_button();
   void create_workout_button();
   void resume_workout_button();

@@ -7,6 +7,7 @@
 
 #include "loginwindow.h"
 #include "../Modules/ModuleController.h"
+#include "../UI/Style/Styles.h"
 
 #include "../App.h"
 
@@ -40,6 +41,9 @@ MainWindow::MainWindow(QWidget *parent)
 
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
   setWindowFlags(Qt::WindowStaysOnBottomHint);
+
+  setAutoFillBackground(true);
+  setPalette(GetMainWindowPalette());
 
   connect(_mainPage->signUpButton, &QPushButton::clicked, this, &MainWindow::SignUpButton_clicked);
   connect(_mainPage->loginButton, &QPushButton::clicked, this, &MainWindow::profileTButton_click);
@@ -119,6 +123,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
   case MenuType::homePage:
     _menuBar->SetHomeButtonActive(false);
     _homePage->show();
+    _homePage->SetWelcomeText(App::Get()->moduleController()->accountModule()->GetCurrentUser().value());
     _menuBar->updateGeometry();
     break;
   case MenuType::accountPage:

@@ -5,6 +5,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
+#include <QFrame>
 #include <qsvgwidget.h>
 
 class QPushButton;
@@ -16,6 +17,7 @@ public:
   explicit MainPageWidget(QWidget* parent = nullptr);
   ~MainPageWidget() override;
 
+  QFrame* topFrame;
   QPushButton* loginButton;
   QPushButton* signUpButton;
   QPushButton* aboutButton;
