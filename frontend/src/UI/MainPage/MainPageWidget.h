@@ -1,12 +1,14 @@
 #ifndef FITTRACK_FRONTEND_MAINPAGEWIDGET_H
 #define FITTRACK_FRONTEND_MAINPAGEWIDGET_H
 
+#include <qsvgwidget.h>
+
 #include <QWidget>
+#include <QPushButton>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QFrame>
-#include <qsvgwidget.h>
 
 class QPushButton;
 
@@ -17,6 +19,8 @@ public:
   explicit MainPageWidget(QWidget* parent = nullptr);
   ~MainPageWidget() override;
 
+  void SetSvg(const QByteArray& data) const;
+
   QFrame* topFrame;
   QPushButton* loginButton;
   QPushButton* signUpButton;
@@ -24,7 +28,6 @@ public:
 
   QHBoxLayout* topButtonsLayout;
   QVBoxLayout* pageLayout;
-  QHBoxLayout* centerSpacingLayout;
   QVBoxLayout* centerLayout;
 
   QSvgWidget* logo;

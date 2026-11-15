@@ -9,12 +9,11 @@
 #include "../../../shared/src/Structs/User.h"
 
 class AccountModule {
-  std::optional<User> currentUser;
-  //TODO User key. This may just be a browser cookie
+  std::optional<User> currentUser = std::nullopt;
 
 public:
   void AttemptLogIn(const User& user);
-  void LogIn(User user); //TODO User key
+  void LogIn(User user);
   void LogOut();
 
   void DummyLogin();

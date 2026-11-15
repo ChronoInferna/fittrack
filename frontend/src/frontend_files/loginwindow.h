@@ -1,8 +1,8 @@
 #ifndef LOGINWINDOW_H
 #define LOGINWINDOW_H
 
-#include <QMainWindow>
 #include <QDialog>
+#include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

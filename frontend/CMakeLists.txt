@@ -35,9 +35,6 @@ qt_standard_project_setup()
 qt_add_executable(fittrack_frontend
         src/frontend.cpp
 
-        src/UI/Style/Styles.cpp
-        src/UI/Style/Styles.h
-
         src/App.cpp
         src/App.h
 
@@ -45,6 +42,12 @@ qt_add_executable(fittrack_frontend
 
         ../shared/src/Structs/User.cpp
         ../shared/src/Structs/User.h
+
+        ../shared/src/Structs/Equipment.cpp
+        ../shared/src/Structs/Equipment.h
+
+        ../shared/src/Util.cpp
+        ../shared/src/Util.h
 
         src/Util/HttpUtil.cpp
         src/Util/HttpUtil.h
@@ -54,11 +57,22 @@ qt_add_executable(fittrack_frontend
         src/Util/JsonUtil.cpp
         src/Util/JsonUtil.h
 
+        src/Util/DataTypeUtil.cpp
+        src/Util/DataTypeUtil.h
+
         src/Modules/ModuleController.cpp
         src/Modules/ModuleController.h
 
         src/Modules/AccountModule.cpp
         src/Modules/AccountModule.h
+
+        src/Modules/EquipmentModule.cpp
+        src/Modules/EquipmentModule.h
+
+        src/UI/MenuEnum.h
+
+        src/UI/Style/Styles.cpp
+        src/UI/Style/Styles.h
 
         src/UI/MainPage/MainPageWidget.h
         src/UI/MainPage/MainPageWidget.cpp
@@ -73,32 +87,28 @@ qt_add_executable(fittrack_frontend
         src/frontend_files/user_registration.cpp
         src/frontend_files/user_registration.h
         src/frontend_files/user_registration.ui
+
         src/UI/HomePage/homepage.cpp
         src/UI/HomePage/homepage.h
         src/UI/HomePage/homepage.ui
+
         src/UI/EquipmentPage/equipmentpage.cpp
         src/UI/EquipmentPage/equipmentpage.h
         src/UI/EquipmentPage/equipmentpage.ui
+
         src/UI/EquipmentPage/equipmentitem.cpp
         src/UI/EquipmentPage/equipmentitem.h
         src/UI/EquipmentPage/equipmentitem.ui
+
         src/UI/MenuBar/menubar.cpp
         src/UI/MenuBar/menubar.h
         src/UI/MenuBar/menubar.ui
-        ../shared/src/Structs/Equipment.cpp
-        ../shared/src/Structs/Equipment.h
-        ../shared/src/Util.cpp
-        ../shared/src/Util.h
-        src/Util/DataTypeUtil.cpp
-        src/Util/DataTypeUtil.h
-
-        src/UI/MenuEnum.h
-        src/Modules/EquipmentModule.cpp
-        src/Modules/EquipmentModule.h
 
         src/UI/ResumeWorkout/resumeworkout.cpp
         src/UI/ResumeWorkout/resumeworkout.h
         src/UI/ResumeWorkout/resumeworkout.ui
+        src/Modules/ResourceModule.cpp
+        src/Modules/ResourceModule.h
 )
 
 target_link_libraries(fittrack_frontend

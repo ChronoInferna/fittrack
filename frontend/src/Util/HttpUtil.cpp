@@ -1,24 +1,9 @@
 #include "HttpUtil.h"
 
-#include <utility>
-
-#include <QUrl>
-#include <QJsonObject>
-#include <QJsonValue>
-#include <QNetworkRequest>
-#include <QVariant>
-
 #include <emscripten/val.h>
 
-QJsonObject MapToJson(std::map<QString, QString> in) {
-  auto result = QJsonObject();
-
-  for (const auto &[k, v] : in) {
-    result[k] = v;
-  }
-
-  return result;
-}
+#include <QUrl>
+#include <QJsonValue>
 
 QUrl GetHost() {
   //https://forum.qt.io/topic/121720/get-url-local-ip-in-qt-wasm/3
