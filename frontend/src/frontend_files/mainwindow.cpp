@@ -21,6 +21,8 @@ MainWindow::MainWindow(QWidget *parent)
   _equipmentPage = new EquipmentPage(_menuBar);
   _homePage = new HomePage(_menuBar);
 
+  _activeMenu = MenuType::mainPage;
+
   _menuBar->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _equipmentPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _homePage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
@@ -122,6 +124,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     break;
   case MenuType::homePage:
     _menuBar->SetHomeButtonActive(false);
+    _menuBar->SetMenuBarVisible(true);
     _homePage->show();
     _homePage->SetWelcomeText(App::Get()->moduleController()->accountModule()->GetCurrentUser().value());
     _menuBar->updateGeometry();
