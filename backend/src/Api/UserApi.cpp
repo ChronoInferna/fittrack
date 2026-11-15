@@ -3,7 +3,6 @@
 #include <map>
 #include <mutex>
 #include <optional>
-#include <print>
 #include <spanstream>
 #include <string>
 #include <utility>
@@ -388,14 +387,14 @@ void UserApi::getCurrentUser(
   auto dbClient = drogon::app().getDbClient();
   Mapper<drogon_model::fittrack::Users> mapper(dbClient);
   try {
-    std::println("getCurrentUser: session username = {}", *usernameOpt);
-    std::println("Looking up username: {}", *usernameOpt);
+    //std::println("getCurrentUser: session username = {}", *usernameOpt);
+    //std::println("Looking up username: {}", *usernameOpt);
 
     auto count =
         mapper.count(Criteria(drogon_model::fittrack::Users::Cols::_username,
                               CompareOperator::EQ, *usernameOpt));
 
-    std::println("Matching database rows: {}", count);
+    //std::println("Matching database rows: {}", count);
     auto dbUser =
         mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
                                 CompareOperator::EQ, *usernameOpt));
@@ -627,11 +626,11 @@ void UserApi::changeUsername(
         mapper.findOne(Criteria(drogon_model::fittrack::Users::Cols::_username,
                                 CompareOperator::EQ, newUsername));
 
-    std::println("Updated DB username: {}", updatedUser.getValueOfUsername());
-    std::println("mapper.update affected rows: {}", count);
+    //std::println("Updated DB username: {}", updatedUser.getValueOfUsername());
+    //std::println("mapper.update affected rows: {}", count);
     users.erase(oldUsername);
   } catch (const DrogonDbException &e) {
-    std::println("mapper.update threw DrogonDbException: {}", e.base().what());
+    //std::println("mapper.update threw DrogonDbException: {}", e.base().what());
     LOG_ERROR << "Database error updating username: " << e.base().what();
     std::string errStr = e.base().what();
     if (errStr.find("unique") != std::string::npos ||
