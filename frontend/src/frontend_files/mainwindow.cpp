@@ -20,6 +20,7 @@ MainWindow::MainWindow(QWidget *parent)
   _menuBar = new MenuBar(this);
   _equipmentPage = new EquipmentPage(_menuBar);
   _homePage = new HomePage(_menuBar);
+  _accountPage = new account_page(this, _menuBar);
 
   _activeMenu = MenuType::mainPage;
 
@@ -27,6 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
   _equipmentPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _homePage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _accountPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
   setCentralWidget(_menuBar);
 
@@ -36,10 +38,12 @@ MainWindow::MainWindow(QWidget *parent)
 
   _homePage->hide();
   _equipmentPage->hide();
+  _accountPage->hide();
 
   _menuBar->AddMenu(_mainPage);
   _menuBar->AddMenu(_homePage);
   _menuBar->AddMenu(_equipmentPage);
+  _menuBar->AddMenu(_accountPage);
 
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
   setWindowFlags(Qt::WindowStaysOnBottomHint);
@@ -102,6 +106,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     _homePage->hide();
     break;
   case MenuType::accountPage:
+    _accountPage->hide();
     break;
   }
   _activeMenu = type;
@@ -131,6 +136,8 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     break;
   case MenuType::accountPage:
     _menuBar->SetHomeButtonActive(true);
+    _accountPage->show();
+    _menuBar->updateGeometry();
     break;
   }
 }

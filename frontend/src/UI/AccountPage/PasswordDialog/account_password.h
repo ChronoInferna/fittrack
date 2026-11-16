@@ -1,7 +1,3 @@
-//
-// Created by wilso on 11/11/2026.
-//
-
 #ifndef CONANFILE_PY_ACCOUNT_PASSWORD_H
 #define CONANFILE_PY_ACCOUNT_PASSWORD_H
 
@@ -25,6 +21,7 @@ public:
     ~account_password() override;
     void save_clicked();
     void cancel_clicked();
+    void EditFields();
 
 private:
     Ui::account_password *ui;

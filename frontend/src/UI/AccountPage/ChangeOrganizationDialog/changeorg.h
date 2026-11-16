@@ -26,6 +26,8 @@ public:
     void save_clicked();
     void cancel_clicked();
 
+    void EditFields();
+
 private:
     Ui::changeOrg *ui;
 };

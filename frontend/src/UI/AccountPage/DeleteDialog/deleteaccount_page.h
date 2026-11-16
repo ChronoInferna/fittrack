@@ -1,7 +1,3 @@
-//
-// Created by wilso on 11/11/2026.
-//
-
 #ifndef CONANFILE_PY_DELETEACCOUNT_PAGE_H
 #define CONANFILE_PY_DELETEACCOUNT_PAGE_H
 
