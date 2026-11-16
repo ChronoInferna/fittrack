@@ -28,7 +28,7 @@ project(
 
 #Emsdk doesn't need to be imported
 #Qt probably does that on its own
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui SvgWidgets Network Test)
 
 qt_standard_project_setup()
 
@@ -68,6 +68,9 @@ qt_add_executable(fittrack_frontend
 
         src/Modules/EquipmentModule.cpp
         src/Modules/EquipmentModule.h
+		
+		src/Modules/ResourceModule.cpp
+        src/Modules/ResourceModule.h
 
         src/UI/MenuEnum.h
 
@@ -107,8 +110,22 @@ qt_add_executable(fittrack_frontend
         src/UI/ResumeWorkout/resumeworkout.cpp
         src/UI/ResumeWorkout/resumeworkout.h
         src/UI/ResumeWorkout/resumeworkout.ui
-        src/Modules/ResourceModule.cpp
-        src/Modules/ResourceModule.h
+
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.h"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.ui"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.h"
+        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
+        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
+        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
 )
 
 target_link_libraries(fittrack_frontend
@@ -118,6 +135,7 @@ target_link_libraries(fittrack_frontend
         Qt6::Gui
         Qt6::SvgWidgets
         Qt6::Network
+        Qt6::Test
 )
 
 set_target_properties(

@@ -40,6 +40,7 @@ void HomePage::resume_workout_button() {
 }
 
 void HomePage::equipment_button() {
+<<<<<<< Updated upstream
   App::Get()->mainWindow()->SetCurrentMenu(MenuType::equipmentPage);
 }
 
@@ -56,4 +57,7 @@ void HomePage::SetVisibleButtons(const AccountType type) const {
     ui->equip_pushButton->show();
   } break;
   }
+=======
+  this->close();
+>>>>>>> Stashed changes
 }

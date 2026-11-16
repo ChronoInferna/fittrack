@@ -5,7 +5,6 @@
 
 #include "../../../shared/src/Enums.h"
 
-///Gets a string name for EquipmentType type
 std::string EquipmentTypeToFriendlyName(EquipmentType type);
 
 #endif // FITTRACK_DATATYPEUTIL_H
