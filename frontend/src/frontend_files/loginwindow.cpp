@@ -5,8 +5,10 @@
 #include <QDialog>
 
 #include "../../../shared/src/Structs/User.h"
+
 #include "user_registration.h"
 #include "mainwindow.h"
+
 #include "../UI/Style/Styles.h"
 
 #include "../App.h"

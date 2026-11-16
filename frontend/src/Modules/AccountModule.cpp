@@ -17,6 +17,7 @@ void AccountModule::AttemptLogIn(const User &user) {
     DummyLogin();
     return;
   }
+  
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/login");
   const QNetworkRequest request(url);

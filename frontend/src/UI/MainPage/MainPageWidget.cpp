@@ -2,8 +2,12 @@
 
 #include <qsvgwidget.h>
 
-#include <QtWidgets>
+#include <QWidget>
+#include <QPushButton>
 #include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <QFrame>
 
 #include "../Style/Styles.h"
 
@@ -47,22 +51,21 @@ MainPageWidget::MainPageWidget(QWidget *parent) :
   centerLayout = new QVBoxLayout;
   logo = new QSvgWidget();
   mainText = new QLabel(tr("A fitness planning app."));
+  mainText->setAlignment(Qt::AlignCenter);
 
   centerLayout->addWidget(logo);
   centerLayout->addWidget(mainText);
 
-  centerSpacingLayout = new QHBoxLayout;
-
-  centerSpacingLayout->addStretch(1);
-  centerSpacingLayout->addLayout(centerLayout);
-  centerSpacingLayout->addStretch(1);
-
   pageLayout = new QVBoxLayout;
   pageLayout->addWidget(topFrame);
   //pageLayout->addLayout(topButtonsLayout);
-  pageLayout->addLayout(centerSpacingLayout);
+  pageLayout->addLayout(centerLayout);
 
   setLayout(pageLayout);
+}
+
+void MainPageWidget::SetSvg(const QByteArray& data) const {
+  logo->load(data);
 }
 
 // Destructor
@@ -73,7 +76,6 @@ MainPageWidget::~MainPageWidget()
   delete aboutButton;
   delete topButtonsLayout;
   delete centerLayout;
-  delete centerSpacingLayout;
   delete pageLayout;
   delete logo;
   delete mainText;
