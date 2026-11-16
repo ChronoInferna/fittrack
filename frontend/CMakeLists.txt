@@ -111,21 +111,18 @@ qt_add_executable(fittrack_frontend
         src/UI/ResumeWorkout/resumeworkout.h
         src/UI/ResumeWorkout/resumeworkout.ui
 
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.h"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.h"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
+        src/UI/AccountPage/account_page.h
+        src/UI/AccountPage/account_page.ui
+        src/UI/AccountPage/PasswordDialog/account_password.cpp
+        src/UI/AccountPage/PasswordDialog/account_password.h
+        src/UI/AccountPage/PasswordDialog/account_password.ui
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.cpp
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.h
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.ui
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.h
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
+        src/UI/AccountPage/account_page.cpp
 )
 
 target_link_libraries(fittrack_frontend

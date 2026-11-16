@@ -7,9 +7,9 @@
 
 #include <QWidget>
 
-#include "Password Dialog/account_password.h"
-#include "DelAccount Dialog/deleteaccount_page.h"
-#include "Change Org_User Name/changeorg.h"
+#include "PasswordDialog/account_password.h"
+#include "DeleteDialog/deleteaccount_page.h"
+#include "ChangeOrganizationDialog/changeorganizationdialog.h"
 
 class account_page;
 class delAccount_page;
@@ -27,12 +27,14 @@ class account_page : public QWidget {
     Q_OBJECT
 
 public:
-    explicit account_page(QWidget *parent = nullptr);
+    explicit account_page(QWidget* mainWindow, QWidget *parent = nullptr);
 
     ~account_page() override;
     void delaccount_clicked();
     void changePass_clicked();
     void changeOrg_clicked();
+
+  //TODO set text
 
 private:
     Ui::account_page *ui;
