@@ -1,12 +1,12 @@
 // You may need to build the project (run Qt uic code generator) to get "ui_changeOrg.h" resolved
 
-#include "changeorg.h"
-#include "ui_changeOrg.h"
+#include "changeorganizationdialog.h"
+#include "ui_changeorganizationdialog.h"
 
 #include <QLineEdit>
 #include <QPushButton>
 
-changeOrg::changeOrg(QWidget *parent) : QDialog(parent), ui(new Ui::changeOrg) {
+changeOrg::changeOrg(QWidget *parent) : QDialog(parent), ui(new Ui::ChangeOrganizationDialog) {
     ui->setupUi(this);
 
     connect(ui->orgLineEdit, &QLineEdit::textEdited, this, &changeOrg::EditFields);

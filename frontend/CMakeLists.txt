@@ -119,9 +119,9 @@ qt_add_executable(fittrack_frontend
         src/UI/AccountPage/DeleteDialog/deleteaccount_page.cpp
         src/UI/AccountPage/DeleteDialog/deleteaccount_page.h
         src/UI/AccountPage/DeleteDialog/deleteaccount_page.ui
-        src/UI/AccountPage/ChangeOrganizationDialog/changeorg.cpp
-        src/UI/AccountPage/ChangeOrganizationDialog/changeorg.h
-        src/UI/AccountPage/ChangeOrganizationDialog/changeorg.cpp
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.h
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
         src/UI/AccountPage/account_page.cpp
 )
 

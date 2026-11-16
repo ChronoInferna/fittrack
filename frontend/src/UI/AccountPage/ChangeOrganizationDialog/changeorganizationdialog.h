@@ -11,7 +11,7 @@
 QT_BEGIN_NAMESPACE
 
 namespace Ui {
-    class changeOrg;
+    class ChangeOrganizationDialog;
 }
 
 QT_END_NAMESPACE
@@ -29,7 +29,7 @@ public:
     void EditFields();
 
 private:
-    Ui::changeOrg *ui;
+    Ui::ChangeOrganizationDialog *ui;
 };
 
 

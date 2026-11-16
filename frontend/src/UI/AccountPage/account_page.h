@@ -9,7 +9,7 @@
 
 #include "PasswordDialog/account_password.h"
 #include "DeleteDialog/deleteaccount_page.h"
-#include "ChangeOrganizationDialog/changeorg.h"
+#include "ChangeOrganizationDialog/changeorganizationdialog.h"
 
 class account_page;
 class delAccount_page;
