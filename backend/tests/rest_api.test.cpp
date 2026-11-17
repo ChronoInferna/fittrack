@@ -16,7 +16,7 @@ using namespace drogon;
 
 namespace {
 
-constexpr const char *BASE_URL = "http://127.0.0.1:8080";
+constexpr const char *BASE_URL = "https://127.0.0.1:8080";
 constexpr const char *REGISTER_URL = "/api/v1/UserApi/register";
 constexpr const char *LOGIN_URL = "/api/v1/UserApi/auth/login";
 
@@ -37,7 +37,7 @@ static bool IsPortInUse(int port) {
 void SendRequest(HttpMethod method, const std::string &path,
                  const std::string &body, const std::string &cookie,
                  std::function<void(const HttpResponsePtr &)> callback) {
-  auto client = HttpClient::newHttpClient(BASE_URL);
+  static auto client = HttpClient::newHttpClient(BASE_URL, drogon::app().getLoop(), false, false);
   auto request = HttpRequest::newHttpRequest();
   request->setMethod(method);
   request->setPath(path);
@@ -50,7 +50,7 @@ void SendRequest(HttpMethod method, const std::string &path,
   }
 
   client->sendRequest(request,
-                      [client, callback = std::move(callback)](
+                      [callback = std::move(callback)](
                           ReqResult result, const HttpResponsePtr &response) {
                         if (result != ReqResult::Ok || !response) {
                           callback(nullptr);
@@ -821,12 +821,36 @@ int main(int argc, char **argv) {
           drogon::app().loadConfigFile(configPath.string());
           break;
         }
+        if (std::filesystem::exists(configPath.parent_path() / "assets/config.json")) {
+          drogon::app().loadConfigFile((configPath.parent_path() / "assets/config.json").string());
+          break;
+        }
         configPath = "../" / configPath;
       }
+
+      std::filesystem::path certPath = "server.crt";
+      std::filesystem::path keyPath = "server.key";
+      for (int i = 0; i < 5; ++i) {
+        if (std::filesystem::exists(certPath) && std::filesystem::exists(keyPath)) {
+          break;
+        }
+        if (std::filesystem::exists(certPath.parent_path() / "assets/server.crt") &&
+            std::filesystem::exists(keyPath.parent_path() / "assets/server.key")) {
+          certPath = certPath.parent_path() / "assets/server.crt";
+          keyPath = keyPath.parent_path() / "assets/server.key";
+          break;
+        }
+        certPath = "../" / certPath;
+        keyPath = "../" / keyPath;
+      }
+      if (std::filesystem::exists(certPath) && std::filesystem::exists(keyPath)) {
+        drogon::app().setSSLFiles(std::filesystem::absolute(certPath).string(),
+                                  std::filesystem::absolute(keyPath).string());
+      }
+
       drogon::app()
           .enableSession(1200, drogon::Cookie::SameSite::kLax)
-          .setLogLevel(trantor::Logger::kWarn)
-          .addListener("127.0.0.1", 8080);
+          .setLogLevel(trantor::Logger::kWarn);
     }
 
     drogon::app().getLoop()->queueInLoop([&started] { started.set_value(); });

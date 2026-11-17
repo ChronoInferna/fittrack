@@ -18,34 +18,20 @@
       "svg"
     ]
   },
-/*
- //ssl:The global SSL settings. "key" and "cert" are the path to the SSL key and certificate. While
- //    "conf" is an array of 1 or 2-element tuples that supplies file style options for `SSL_CONF_cmd`.
- "ssl": {
-     "cert": "../../trantor/trantor/tests/server.crt",
-     "key": "../../trantor/trantor/tests/server.key",
-     "conf": [
-         //["Options", "-SessionTicket"],
-         //["Options", "Compression"]
-     ]
- },*/
- "listeners": [
-     {
-         "address": "127.0.0.1", //localhost
-         //"address": "192.168.1.110", //For external hosting
-         "port": 8080,
-         //"https": true,
-         //cert,key: Cert file path and key file path, empty by default,
-         //if empty, use the global setting
-         //"cert": "",
-         //"key": "",
-         //use_old_tls: enable the TLS1.0/1.1, false by default
-         //"use_old_tls": false,
-         //"ssl_conf": [
-             //["MinProtocol", "TLSv1.3"]
-         //]
-     }
- ],
+  "ssl": {
+      "cert": "assets/server.crt",
+      "key": "assets/server.key",
+      "conf": []
+  },
+  "listeners": [
+      {
+          "address": "127.0.0.1",
+          "port": 8080,
+          "https": true,
+          "cert": "",
+          "key": ""
+      }
+  ],
 "db_clients": [
  {
    "name": "default",
