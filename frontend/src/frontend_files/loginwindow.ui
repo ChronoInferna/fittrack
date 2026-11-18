@@ -2,6 +2,9 @@
 <ui version="4.0">
  <class>LoginWindow</class>
  <widget class="QDialog" name="LoginWindow">
+  <property name="windowModality">
+   <enum>Qt::WindowModality::WindowModal</enum>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -98,7 +101,11 @@
              </widget>
             </item>
             <item row="0" column="1">
-             <widget class="QLineEdit" name="username_lineEdit"/>
+             <widget class="QLineEdit" name="username_lineEdit">
+              <property name="tabletTracking">
+               <bool>true</bool>
+              </property>
+             </widget>
             </item>
             <item row="1" column="0">
              <widget class="QLabel" name="login_password_label">
@@ -113,6 +120,9 @@
                <font>
                 <pointsize>7</pointsize>
                </font>
+              </property>
+              <property name="tabletTracking">
+               <bool>true</bool>
               </property>
               <property name="echoMode">
                <enum>QLineEdit::EchoMode::Password</enum>

@@ -166,3 +166,5 @@ CMakeLists.txt.user*
 /build*/
 /.qtcreator/
 
+/assets/server.crt
+/assets/server.key

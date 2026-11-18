@@ -119,6 +119,14 @@ void EquipmentPage::AddEquipmentTypeToBox(const EquipmentType type) const {
 void EquipmentPage::SetListSize() const {
   constexpr int itemHeight = 60;
 
+  auto maxWidth = ui->scrollAreaWidgetContents->width();
+  for (const auto item : equipmentEntries | std::views::values) {
+    if (item->width() > maxWidth) {
+      maxWidth = item->width();
+    }
+  }
+
   ui->scrollAreaWidgetContents->setMinimumHeight(static_cast<int>(equipmentEntries.size()) * itemHeight);
+  ui->scrollAreaWidgetContents->setMinimumWidth(maxWidth);
   ui->scrollAreaWidgetContents->updateGeometry();
 }
