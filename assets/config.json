@@ -19,18 +19,21 @@
     ]
   },
   "ssl": {
-      "cert": "assets/server.crt",
-      "key": "assets/server.key",
-      "conf": []
+    "cert": "server.crt",
+    "key": "server.key",
+    "conf": []
   },
-  "listeners": [
-      {
-          "address": "127.0.0.1",
-          "port": 8080,
-          "https": true,
-          "cert": "",
-          "key": ""
-      }
+  "listeners": [ //localhost
+    {
+      "address": "127.0.0.1",
+      "port": 8443,
+      "https": false
+    },
+    { //For external hosting
+      "address": "192.168.1.110",
+      "port": 8080,
+      "https": true
+    }
   ],
 "db_clients": [
  {

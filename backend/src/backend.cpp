@@ -5,6 +5,9 @@
 #include "Util/RequestLogger.h"
 
 int main() {
+
+  drogon::app().setLogPath("./").setLogLevel(trantor::Logger::kWarn).setThreadNum(16);
+
   std::filesystem::path configPath = "config.json";
   if (!std::filesystem::exists(configPath)) {
     if (std::filesystem::exists("assets/config.json")) {
@@ -17,8 +20,10 @@ int main() {
   }
 
   if (std::filesystem::exists(configPath)) {
-    drogon::app().loadConfigFile(configPath.string());
+    drogon::app().loadConfigFile(std::filesystem::absolute(configPath).string());
   }
+
+  std::cout << "Loading config from: " << configPath.string() << std::endl;
 
   // Locate SSL certificate and private key files
   std::filesystem::path certPath = "server.crt";
@@ -41,9 +46,12 @@ int main() {
                               std::filesystem::absolute(keyPath).string());
   }
 
+  std::cout << "Loading key from: " << keyPath.string() << std::endl;
+
   if (std::filesystem::exists("assets/fittrack_frontend.html") &&
       !std::filesystem::exists("fittrack_frontend.html")) {
     drogon::app().setDocumentRoot("assets");
+    std::cout << "loading files from assets folder";
   }
 
   drogon::app()
@@ -52,9 +60,6 @@ int main() {
                              {"Cross-Origin-Opener-Policy", "same-origin"},
                              {"Cross-Origin-Embedder-Policy", "require-corp"},
                              {"Cross-Origin-Resource-Policy", "cross-origin"}})
-      .setLogPath("./")
-      .setLogLevel(trantor::Logger::kWarn)
       //.registerPreRoutingAdvice(RequestLogger)
-      .setThreadNum(16)
       .run();
 }
