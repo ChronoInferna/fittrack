@@ -15,26 +15,6 @@
 
 namespace {
 
-// Reads the request body as a JSON object.
-// Gives nothing if the body isn't a JSON object.
-std::optional<Json::Value> ParseJson(const HttpRequestPtr &req) {
-    Json::CharReaderBuilder builder;
-    Json::Value json;
-    std::string errors;
-
-    std::ispanstream stream(req->body());
-
-    if (!Json::parseFromStream(builder, stream, &json, &errors)) {
-        return std::nullopt;
-    }
-
-    if (!json.isObject()) {
-        return std::nullopt;
-    }
-
-    return json;
-}
-
 // Filters out equipment types that are not in the enum,
 // returning an empty string for those.
 std::string DBNameFromNumber(const int type) {

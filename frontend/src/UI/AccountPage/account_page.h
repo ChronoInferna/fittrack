@@ -11,6 +11,8 @@
 #include "DeleteDialog/deleteaccount_page.h"
 #include "ChangeOrganizationDialog/changeorganizationdialog.h"
 
+#include "../../../../shared/src/Structs/User.h"
+
 class account_page;
 class delAccount_page;
 class changeOrg;
@@ -34,7 +36,9 @@ public:
     void changePass_clicked();
     void changeOrg_clicked();
 
-  //TODO set text
+  void Setup(const User& user);
+
+  void Close();
 
 private:
     Ui::account_page *ui;
