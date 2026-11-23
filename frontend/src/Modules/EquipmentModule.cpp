@@ -15,6 +15,8 @@ EquipmentModule::EquipmentModule() {
 }
 
 void EquipmentModule::LoadEquipmentData(const User& user) {
+  _equipmentData.clear(); //Remove the old data in case we get a bad response.
+
   auto url = GetHost();
   url.setPath(("/api/v1/EquipmentApi/" + user.GetUsername()).c_str());
   const QNetworkRequest request(url);

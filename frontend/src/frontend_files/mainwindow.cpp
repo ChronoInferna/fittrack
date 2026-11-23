@@ -127,6 +127,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
   case MenuType::equipmentPage:
     _menuBar->SetHomeButtonActive(true);
     _equipmentPage->show();
+    _equipmentPage->RefreshEquipmentEntries();
     _menuBar->updateGeometry();
     break;
   case MenuType::homePage:
