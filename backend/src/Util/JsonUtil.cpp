@@ -1,5 +1,28 @@
 #include "JsonUtil.h"
 
+#include <spanstream>
+
+/// Reads HTTP request data as a json object.
+/// @param req The Input HTTP request
+/// @returns An optional containing the json object if valid, or null if invalid.
+std::optional<Json::Value> ParseJson(const drogon::HttpRequestPtr &req) {
+  Json::CharReaderBuilder builder;
+  Json::Value json;
+  std::string errors;
+
+  std::ispanstream stream(req->body());
+
+  if (!Json::parseFromStream(builder, stream, &json, &errors)) {
+    return std::nullopt;
+  }
+
+  if (!json.isObject()) {
+    return std::nullopt;
+  }
+
+  return json;
+}
+
 User ReadJsonAsUser(Json::Value json) {
   return {
     json["username"].as<std::string>(),

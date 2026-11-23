@@ -107,6 +107,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     break;
   case MenuType::accountPage:
     _accountPage->hide();
+    _accountPage->Close();
     break;
   }
   _activeMenu = type;
@@ -114,6 +115,7 @@ void MainWindow::SetCurrentMenu(MenuType type) {
   if (const auto user =
           App::Get()->moduleController()->accountModule()->GetCurrentUser()) {
     _homePage->SetVisibleButtons(user.value().GetType());
+    _accountPage->Setup(user.value());
   }
 
   switch (type) {
@@ -140,6 +142,13 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     _menuBar->updateGeometry();
     break;
   }
+}
+
+void MainWindow::RefreshAccountPage() {
+  if (const auto user =
+        App::Get()->moduleController()->accountModule()->GetCurrentUser()) {
+          _accountPage->Setup(user.value());
+        }
 }
 
 void MainWindow::HomeButtonClicked() {

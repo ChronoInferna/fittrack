@@ -1,9 +1,12 @@
 #pragma once
 
-#include "../../../shared/src/Structs/User.h"
 #include <drogon/HttpController.h>
 
+#include "../../../../shared/src/Structs/User.h"
+#include "../../models/Users.h"
+
 using namespace drogon;
+using namespace drogon::orm;
 
 namespace api::v1 {
 
@@ -75,6 +78,25 @@ public:
   UserApi() { LOG_DEBUG << "User constructor!"; }
 
 private:
+
+  //Helper Struct
+  struct AuthContext {
+    drogon_model::fittrack::Users user;
+    bool isSessionAuth = false;
+    std::string sessionUsername;
+  };
+
+  //Helper functions
+  static Json::Value PublicUserJson(const User &user);
+  static void InitUserSession(const HttpRequestPtr &req, const drogon_model::fittrack::Users &user);
+  static void UpdateSessionValue(const drogon::SessionPtr &session, const std::string &key, const std::string &value);
+  static std::optional<AuthContext> AuthenticateUser(const HttpRequestPtr &req,
+                 const std::optional<Json::Value> &json,
+                 std::function<void(const HttpResponsePtr &)> &callback,
+                 bool requirePasswordVerification = false);
+
+  //Old in-memory database
+  //TODO are these safe to remove?
   std::map<std::string, User> users;
   std::mutex usersMutex;
 };
