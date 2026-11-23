@@ -34,6 +34,7 @@ public:
 
   MenuType GetCurrentMenu() {return _activeMenu; }
   void SetCurrentMenu(MenuType type);
+  void RefreshAccountPage();
 
 public slots:
   void profileTButton_click();

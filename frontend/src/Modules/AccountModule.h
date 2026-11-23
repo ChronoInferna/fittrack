@@ -21,6 +21,10 @@ public:
   void AttemptSignUp(const User& user);
 
   std::optional<User> GetCurrentUser() {return currentUser;}
+
+  void ChangePassword(const std::string& newPassword);
+  void ChangeOrganization(const std::string& newOrganization);
+  void DeleteAccount();
 };
 
 #endif // FITTRACK_ACCOUNTMODULE_H

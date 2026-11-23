@@ -1,7 +1,7 @@
 #include <drogon/drogon.h>
 #include <filesystem>
 
-#include "Api/UserApi.hpp"
+#include "Api/User/UserApi.hpp"
 #include "Util/RequestLogger.h"
 
 int main() {

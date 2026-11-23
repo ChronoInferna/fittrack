@@ -116,3 +116,56 @@ void AccountModule::DummyLogin() {
   App::Get()->mainWindow()->loginWindow()->accept();
   App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 }
+
+void AccountModule::ChangePassword(const std::string& newPassword) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/password");
+  const QNetworkRequest request(url);
+
+  QJsonObject json;
+  json["newPassword"] = QString(newPassword.c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
+}
+
+void AccountModule::ChangeOrganization(const std::string& newOrganization) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/organization");
+  const QNetworkRequest request(url);
+
+  currentUser->SetOrganization(newOrganization);
+
+  QJsonObject json;
+  json["organization"] = QString(newOrganization.c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
+}
+
+void AccountModule::DeleteAccount() {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/delete");
+  const QNetworkRequest request(url);
+
+  currentUser = std::nullopt;
+
+  QJsonObject json;
+  json["username"] = QString(currentUser->GetUsername().c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  //Qt doesn't have built in support for the delete keyword, for some reason.
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
+}
