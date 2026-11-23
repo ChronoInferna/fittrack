@@ -44,6 +44,6 @@ Json::Value ToJson(User user) {
 Json::Value ToJson(const Equipment &equipment) {
   Json::Value json;
   json["type"] = static_cast<int>(equipment.GetType());
-  json["count"] = equipment.GetCount();
+  json["amount"] = equipment.GetCount();
   return json;
 }
