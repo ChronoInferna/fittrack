@@ -12,6 +12,11 @@ endfunction()
 
 add_fittrack_test(smoke)
 add_fittrack_test(rest_api)
+add_fittrack_test(workout_generator)
+target_sources(fittrack_test_workout_generator PRIVATE ../src/Workout/WorkoutGenerator.cpp)
+target_compile_definitions(fittrack_test_workout_generator PRIVATE
+    FITTRACK_EXERCISE_FILE="${CMAKE_CURRENT_SOURCE_DIR}/../../assets/exercises.json"
+)
 
 aux_source_directory(../src/models TEST_MODEL_SRC)
 target_sources(fittrack_test_rest_api PRIVATE

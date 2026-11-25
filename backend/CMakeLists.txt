@@ -47,6 +47,10 @@ add_executable(fittrack_backend
         src/Api/UserApi.hpp
         src/Api/EquipmentApi.cpp
         src/Api/EquipmentApi.hpp
+        src/Api/WorkoutApi.cpp
+        src/Api/WorkoutApi.hpp
+        src/Workout/WorkoutGenerator.cpp
+        src/Workout/WorkoutGenerator.h
         src/Util/HttpUtils.cpp
         src/Util/HttpUtils.h
 
