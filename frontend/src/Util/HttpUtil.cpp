@@ -21,11 +21,7 @@ QJsonObject MapToJson(std::map<QString, QString> in) {
 }
 
 QUrl GetHost() {
-
-  //TODO reimplement this once the server can properly host the page
-  //const emscripten::val location = emscripten::val::global("location");
-  //const auto host = QString::fromStdString(location["host"].as<std::string>());
-  //const auto port = stoi(location["port"].as<std::string>());
+  //Currently relies on hardcoded host. This could probably be changed...
   const auto host = QString::fromStdString("127.0.0.1");
   const auto port = 8080;
 
