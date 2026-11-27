@@ -1,11 +1,12 @@
 
 #include "EquipmentApi.hpp"
 
-#include <charconv>
 #include <functional>
 #include <optional>
+#include <set>
 #include <spanstream>
 #include <string>
+#include <vector>
 
 #include "../../../shared/src/Structs/Equipment.h"
 #include "../Util/DataTypeUtil.h"
@@ -13,26 +14,6 @@
 #include "../Util/JsonUtil.h"
 
 namespace {
-
-// Reads the request body as a JSON object.
-// Gives nothing if the body isn't a JSON object.
-std::optional<Json::Value> ParseJson(const HttpRequestPtr &req) {
-    Json::CharReaderBuilder builder;
-    Json::Value json;
-    std::string errors;
-
-    std::ispanstream stream(req->body());
-
-    if (!Json::parseFromStream(builder, stream, &json, &errors)) {
-        return std::nullopt;
-    }
-
-    if (!json.isObject()) {
-        return std::nullopt;
-    }
-
-    return json;
-}
 
 // Filters out equipment types that are not in the enum,
 // returning an empty string for those.
@@ -55,40 +36,64 @@ std::string DBNameFromJson(const Json::Value &type) {
     }
 }
 
-// Same, for the type at the end of a URL,
-// which might not be a number.
-std::string DBNameFromUrl(const std::string &type) {
-    int number = 0;
-
-    const char *end = type.data() + type.size();
-
-    const auto result = std::from_chars(
-        type.data(), end, number
-    );
-
-    if (result.ec != std::errc{}) {
-        return "";
-    }
-
-    if (result.ptr != end) {
-        return "";
-    }
-
-    return DBNameFromNumber(number);
-}
-
-// Make sure the equipment quantity is correct
+// Make sure the equipment amount is a whole number
 // and not negative or zero.
-bool IsValidCount(const Json::Value &count) {
-    if (!count.isInt()) {
+bool IsValidAmount(const Json::Value &amount) {
+    if (!amount.isInt()) {
         return false;
     }
 
-    if (count.asInt() <= 0) {
+    if (amount.asInt() <= 0) {
         return false;
     }
 
     return true;
+}
+
+// One item of a gym's list, ready to be saved.
+struct Row {
+    std::string name;
+    int amount;
+};
+
+// Reads the list from a request body like
+// {"equipment": [{"type": 5, "amount": 3}, ...]}.
+// Gives nothing if anything in it is wrong,
+// including the same type being listed twice.
+std::optional<std::vector<Row>> ReadList(const Json::Value &body) {
+    const Json::Value &list = body["equipment"];
+
+    if (!list.isArray()) {
+        return std::nullopt;
+    }
+
+    std::vector<Row> rows;
+    std::set<std::string> seen;
+
+    for (const auto &item : list) {
+        if (!item.isObject()) {
+            return std::nullopt;
+        }
+
+        const std::string name = DBNameFromJson(item["type"]);
+
+        if (name.empty()) {
+            return std::nullopt;
+        }
+
+        if (!IsValidAmount(item["amount"])) {
+            return std::nullopt;
+        }
+
+        // insert gives false if this type was already in the list.
+        if (!seen.insert(name).second) {
+            return std::nullopt;
+        }
+
+        rows.push_back({name, item["amount"].asInt()});
+    }
+
+    return rows;
 }
 
 // Gives the id of the gym account with this username.
@@ -118,6 +123,35 @@ std::optional<int> FindGymOrSendError(
     return gymId;
 }
 
+// Builds the gym's list the way the frontend reads it:
+// {"equipment": [{"type": 5, "amount": 3}, ...]}.
+// The database column for the amount is called count.
+Json::Value ListJson(const orm::DbClientPtr &db, const int gymId) {
+    const auto rows = db->execSqlSync(
+        "SELECT equipment_type, count FROM gym_equipment "
+        "WHERE user_id = $1 ORDER BY equipment_type",
+        gymId
+    );
+
+    Json::Value list(Json::arrayValue);
+
+    for (const auto &row : rows) {
+        std::string name = row["equipment_type"].as<std::string>();
+
+        EquipmentType type = DBNameToEquipmentType(name);
+
+        int amount = row["count"].as<int>();
+
+        Equipment equipment(type, amount);
+
+        list.append(ToJson(equipment));
+    }
+
+    Json::Value json;
+    json["equipment"] = list;
+    return json;
+}
+
 // Sends a successful JSON response back to the frontend.
 void SendJson(
     const Json::Value &json,
@@ -138,7 +172,7 @@ void SendJson(
 
 namespace api::v1 {
 
-// Gets all equipment owned by a gym.
+// Gets the gym's whole list.
 void EquipmentApi::getEquipment(
     const HttpRequestPtr &req,
     std::function<void(const HttpResponsePtr &)> &&callback,
@@ -150,34 +184,14 @@ void EquipmentApi::getEquipment(
         return;
     }
 
-    const auto rows = app().getDbClient()->execSqlSync(
-        "SELECT equipment_type, count FROM gym_equipment "
-        "WHERE user_id = $1 ORDER BY equipment_type",
-        gymId.value()
-    );
+    const Json::Value json = ListJson(app().getDbClient(), gymId.value());
 
-    Json::Value list(Json::arrayValue);
-
-    for (const auto &row : rows) {
-        std::string name = row["equipment_type"].as<std::string>();
-
-        EquipmentType type = DBNameToEquipmentType(name);
-
-        int count = row["count"].as<int>();
-
-        Equipment equipment(type, count);
-
-        Json::Value json = ToJson(equipment);
-
-        list.append(json);
-    }
-
-    SendJson(list, req, callback);
+    SendJson(json, req, callback);
 }
 
-// Adds equipment to a gym.
-// If the gym already owns this type, the counts are added.
-void EquipmentApi::addEquipment(
+// Replaces the gym's whole list.
+// The frontend sends the whole list every time something on the page changes.
+void EquipmentApi::saveEquipment(
     const HttpRequestPtr &req,
     std::function<void(const HttpResponsePtr &)> &&callback,
     std::string username) {
@@ -189,7 +203,7 @@ void EquipmentApi::addEquipment(
     }
 
     // A body that isn't JSON becomes empty JSON,
-    // which fails the checks below.
+    // which fails the check below.
     Json::Value body;
     auto parsed = ParseJson(req);
 
@@ -197,133 +211,39 @@ void EquipmentApi::addEquipment(
         body = parsed.value();
     }
 
-    const std::string name = DBNameFromJson(body["type"]);
+    const auto list = ReadList(body);
 
-    if (name.empty()) {
+    if (!list.has_value()) {
         SendStatus(req, callback, k400BadRequest);
         return;
     }
 
-    if (!IsValidCount(body["count"])) {
-        SendStatus(req, callback, k400BadRequest);
-        return;
-    }
+    Json::Value saved;
 
-    // If the gym already has this type,
-    // the counts are added together.
-    const auto rows = app().getDbClient()->execSqlSync(
-        "INSERT INTO gym_equipment (user_id, equipment_type, count) "
-        "VALUES ($1, $2, $3) "
-        "ON CONFLICT (user_id, equipment_type) "
-        "DO UPDATE SET count = gym_equipment.count + EXCLUDED.count "
-        "RETURNING count",
-        gymId.value(),
-        name,
-        body["count"].asInt()
-    );
+    {
+        // Everything done through the transaction is saved together.
+        // If any of it fails, none of it is saved.
+        const auto transaction = app().getDbClient()->newTransaction();
 
-    const int total = rows[0]["count"].as<int>();
+        transaction->execSqlSync(
+            "DELETE FROM gym_equipment WHERE user_id = $1",
+            gymId.value()
+        );
 
-    EquipmentType type = DBNameToEquipmentType(name);
+        for (const auto &row : list.value()) {
+            transaction->execSqlSync(
+                "INSERT INTO gym_equipment (user_id, equipment_type, count) "
+                "VALUES ($1, $2, $3)",
+                gymId.value(),
+                row.name,
+                row.amount
+            );
+        }
 
-    Equipment equipment(type, total);
+        saved = ListJson(transaction, gymId.value());
+    } // The transaction is saved when it goes away here.
 
-    Json::Value json = ToJson(equipment);
-
-    SendJson(json, req, callback);
-}
-
-// Updates the quantity of an existing equipment type.
-void EquipmentApi::updateEquipment(
-    const HttpRequestPtr &req,
-    std::function<void(const HttpResponsePtr &)> &&callback,
-    std::string username,
-    std::string type) {
-
-    const auto gymId = FindGymOrSendError(username, req, callback);
-
-    if (!gymId.has_value()) {
-        return;
-    }
-
-    Json::Value body;
-    auto parsed = ParseJson(req);
-
-    if (parsed.has_value()) {
-        body = parsed.value();
-    }
-
-    const std::string name = DBNameFromUrl(type);
-
-    if (name.empty()) {
-        SendStatus(req, callback, k400BadRequest);
-        return;
-    }
-
-    if (!IsValidCount(body["count"])) {
-        SendStatus(req, callback, k400BadRequest);
-        return;
-    }
-
-    const int count = body["count"].asInt();
-
-    const auto result = app().getDbClient()->execSqlSync(
-        "UPDATE gym_equipment SET count = $1 "
-        "WHERE user_id = $2 AND equipment_type = $3",
-        count,
-        gymId.value(),
-        name
-    );
-
-    // The gym doesn't have this equipment type.
-    if (result.affectedRows() == 0) {
-        SendStatus(req, callback, k404NotFound);
-        return;
-    }
-
-    EquipmentType equipmentType = DBNameToEquipmentType(name);
-
-    Equipment equipment(equipmentType, count);
-
-    Json::Value json = ToJson(equipment);
-
-    SendJson(json, req, callback);
-}
-
-// Removes an equipment type from a gym.
-void EquipmentApi::removeEquipment(
-    const HttpRequestPtr &req,
-    std::function<void(const HttpResponsePtr &)> &&callback,
-    std::string username,
-    std::string type) {
-
-    const auto gymId = FindGymOrSendError(username, req, callback);
-
-    if (!gymId.has_value()) {
-        return;
-    }
-
-    const std::string name = DBNameFromUrl(type);
-
-    if (name.empty()) {
-        SendStatus(req, callback, k400BadRequest);
-        return;
-    }
-
-    const auto result = app().getDbClient()->execSqlSync(
-        "DELETE FROM gym_equipment "
-        "WHERE user_id = $1 AND equipment_type = $2",
-        gymId.value(),
-        name
-    );
-
-    // The gym doesn't have this equipment type.
-    if (result.affectedRows() == 0) {
-        SendStatus(req, callback, k404NotFound);
-        return;
-    }
-
-    SendStatus(req, callback, k204NoContent);
+    SendJson(saved, req, callback);
 }
 
 } // namespace api::v1

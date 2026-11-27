@@ -20,8 +20,8 @@ target_compile_definitions(fittrack_test_workout_generator PRIVATE
 
 aux_source_directory(../src/models TEST_MODEL_SRC)
 target_sources(fittrack_test_rest_api PRIVATE
-    ../src/Api/UserApi.cpp
-    ../src/Api/UserApi.hpp
+        ../src/Api/User/UserApiChangeOrganization.cpp
+        ../src/Api/User/UserApi.hpp
     ../src/Util/HttpUtils.cpp
     ../src/Util/HttpUtils.h
     ../src/Util/JsonUtil.cpp

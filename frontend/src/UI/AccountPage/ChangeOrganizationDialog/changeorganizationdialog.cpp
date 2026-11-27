@@ -6,8 +6,24 @@
 #include <QLineEdit>
 #include <QPushButton>
 
+#include "../../Style/Styles.h"
+
+#include "../../../App.h"
+
 changeOrg::changeOrg(QWidget *parent) : QDialog(parent), ui(new Ui::ChangeOrganizationDialog) {
     ui->setupUi(this);
+
+  setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint);
+
+  auto pal = GetStandardPalette();
+  pal.setColor(QPalette::Window, QColor::fromRgb(0, 0, 0, 0));
+  setPalette(pal);
+
+  setLayout(ui->frameLayout);
+  ui->frame->setPalette(GetStandardPalette());
+  ui->frame->setLayout(ui->mainLayout);
+
+  ui->saveButton->setEnabled(false);
 
     connect(ui->orgLineEdit, &QLineEdit::textEdited, this, &changeOrg::EditFields);
     connect(ui->saveButton, &QPushButton::clicked, this, &changeOrg::save_clicked);
@@ -24,7 +40,10 @@ void changeOrg::save_clicked() {
     const QString newOrg = ui->orgLineEdit->text();
 
 
-    //TODO request org name change
+  App::Get()->moduleController()->accountModule()->ChangeOrganization(newOrg.toStdString());
+  App::Get()->mainWindow()->RefreshAccountPage();
+
+  this->close();
 }
 
 void changeOrg::EditFields() {

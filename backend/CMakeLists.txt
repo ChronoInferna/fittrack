@@ -43,8 +43,21 @@ add_executable(fittrack_backend
         src/Util/JsonUtil.cpp
         src/Util/JsonUtil.h
 
-        src/Api/UserApi.cpp
-        src/Api/UserApi.hpp
+        src/Api/User/UserApiChangeOrganization.cpp
+        src/Api/User/UserApiCurrentUser.cpp
+        src/Api/User/UserApiDelete.cpp
+        src/Api/User/UserApiChangeUsername.cpp
+        src/Api/User/UserApiChangeType.cpp
+        src/Api/User/UserApiUpdate.cpp
+        src/Api/User/UserApiChangePassword.cpp
+        src/Api/User/UserApiChangeOrganization.cpp
+        src/Api/User/UserApiLogin.cpp
+        src/Api/User/UserApiRegister.cpp
+        src/Api/User/UserApiLogout.cpp
+        src/Api/User/UserApiUtil.cpp
+
+        src/Api/User/UserApi.hpp
+
         src/Api/EquipmentApi.cpp
         src/Api/EquipmentApi.hpp
         src/Api/WorkoutApi.cpp
