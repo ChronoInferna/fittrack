@@ -34,6 +34,11 @@ CREATE TABLE IF NOT EXISTS gym_equipment (
     user_id        INTEGER      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     equipment_type VARCHAR(50)  NOT NULL,
     count          INTEGER      NOT NULL CHECK (count > 0),
+    -- How many pieces workout plans have marked as in use, up to count.
+    in_use         INTEGER      NOT NULL DEFAULT 0,
 
     PRIMARY KEY (user_id, equipment_type)
 );
+
+-- Adds in_use to databases made before it existed.
+ALTER TABLE gym_equipment ADD COLUMN IF NOT EXISTS in_use INTEGER NOT NULL DEFAULT 0;
