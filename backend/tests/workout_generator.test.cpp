@@ -13,20 +13,33 @@
 namespace {
 
 static Exercise MakeExercise(const std::string &id, const std::string &category,
+                             const std::string &bodyPart,
+                             const std::vector<std::string> &secondaryBodyParts,
                              const std::string &equipment) {
-  return {id, "exercise " + id, category, "", equipment, ""};
+  return {id,   "exercise " + id,   category,  bodyPart,
+          "",   {},                 secondaryBodyParts,
+          equipment, ""};
 }
 
 // A few exercises, enough to check the rules.
 const std::vector<Exercise> exercises = {
-    MakeExercise("1", "chest press", "body weight"),
-    MakeExercise("2", "chest press", "dumbbell"),
-    MakeExercise("3", "chest press", "leverage machine"),
-    MakeExercise("4", "chest fly", "cable"),
-    MakeExercise("5", "row", "dumbbell"),
-    MakeExercise("6", "row", "body weight"),
-    MakeExercise("7", "other", "body weight"),
+    MakeExercise("1", "chest press", "chest", {}, "body weight"),
+    MakeExercise("2", "chest press", "chest", {"upper arms"}, "dumbbell"),
+    MakeExercise("3", "chest press", "chest", {"shoulders", "upper arms"},
+                 "leverage machine"),
+    MakeExercise("4", "chest fly", "chest", {"shoulders"}, "cable"),
+    MakeExercise("5", "row", "back", {"upper arms"}, "dumbbell"),
+    MakeExercise("6", "row", "back", {"lower arms", "upper arms"},
+                 "body weight"),
+    MakeExercise("7", "biceps curl", "upper arms", {"lower arms"}, "dumbbell"),
+    MakeExercise("8", "forearm", "lower arms", {}, "body weight"),
+    MakeExercise("9", "other", "neck", {"back"}, "body weight"), // A stretch
+    MakeExercise("10", "shoulder press", "shoulders", {"upper arms"},
+                 "dumbbell"),
+    MakeExercise("11", "triceps extension", "upper arms", {}, "cable"),
 };
+
+const std::set<std::string> fullGym = {"dumbbell", "leverage machine", "cable"};
 
 static std::set<std::string> Ids(const std::vector<Exercise> &list) {
   std::set<std::string> ids;
@@ -50,8 +63,10 @@ static std::set<std::string> AllEquipment(const std::vector<Exercise> &list) {
 DROGON_TEST(LoadExercisesReadsTheFile) {
   auto path = std::filesystem::temp_directory_path() / "fittrack_exercises.json";
   std::ofstream(path) << R"([{"id": "0025", "name": "barbell bench press",
-    "category": "chest press", "target": "pectorals", "equipment": "barbell",
-    "instructions": "Press the bar."}])";
+    "category": "chest press", "body_part": "chest", "target": "chest",
+    "secondary_muscles": ["shoulders", "triceps"],
+    "secondary_body_parts": ["shoulders", "upper arms"],
+    "equipment": "barbell", "instructions": "Press the bar."}])";
 
   auto loaded = LoadExercises(path.string());
   std::filesystem::remove(path);
@@ -60,7 +75,12 @@ DROGON_TEST(LoadExercisesReadsTheFile) {
   CHECK(loaded[0].id == "0025");
   CHECK(loaded[0].name == "barbell bench press");
   CHECK(loaded[0].category == "chest press");
-  CHECK(loaded[0].target == "pectorals");
+  CHECK(loaded[0].bodyPart == "chest");
+  CHECK(loaded[0].target == "chest");
+  std::vector<std::string> muscles = {"shoulders", "triceps"};
+  CHECK(loaded[0].secondaryMuscles == muscles);
+  std::vector<std::string> parts = {"shoulders", "upper arms"};
+  CHECK(loaded[0].secondaryBodyParts == parts);
   CHECK(loaded[0].equipment == "barbell");
   CHECK(loaded[0].instructions == "Press the bar.");
 }
@@ -74,53 +94,99 @@ DROGON_TEST(LoadExercisesRejectsBadFiles) {
   std::filesystem::remove(path);
 }
 
-DROGON_TEST(EachSlotGetsAnExerciseItCanDo) {
-  WorkoutDay day = {"Test", "Test", {{"chest press", 4, "6-10"},
-                                     {"row", 3, "8-12"}}};
+DROGON_TEST(BodyPartsLeaveOutStretches) {
+  std::vector<std::string> parts = {"back", "chest", "lower arms",
+                                    "shoulders", "upper arms"};
+  CHECK(BodyParts(exercises) == parts);
+}
 
+DROGON_TEST(EachBodyPartGetsItsOwnExercises) {
+  // Three chest, then two upper arms and one shoulders. For chest, 3 works
+  // both other body parts, so it's picked first, then 2 and 4, which work
+  // one each, over 1.
   for (std::uint32_t seed = 0; seed < 20; seed++) {
-    auto workout = GenerateWorkout(exercises, day, {"dumbbell"}, seed);
+    auto plan = MakePlan(exercises, "chest", "upper arms", "shoulders",
+                         fullGym, seed);
 
-    REQUIRE(workout.size() == 2);
-    CHECK(workout[0].exercise.category == "chest press");
-    CHECK(workout[0].exercise.equipment != "leverage machine");
-    CHECK(workout[0].sets == 4);
-    CHECK(workout[0].reps == "6-10");
-    CHECK(workout[1].exercise.category == "row");
+    CHECK(plan.error.empty());
+    REQUIRE(plan.exercises.size() == 6);
+    CHECK(plan.exercises[0].id == "3");
+
+    std::set<std::string> chest = {plan.exercises[0].id, plan.exercises[1].id,
+                                   plan.exercises[2].id};
+    std::set<std::string> expectedChest = {"2", "3", "4"};
+    CHECK(chest == expectedChest);
+
+    std::set<std::string> rest = {plan.exercises[3].id, plan.exercises[4].id,
+                                  plan.exercises[5].id};
+    std::set<std::string> expectedRest = {"7", "10", "11"};
+    CHECK(rest == expectedRest);
   }
+}
+
+DROGON_TEST(PlansOnlyUseTheGymsEquipment) {
+  // Only two chest exercises work with dumbbells, so the plan has two.
+  for (std::uint32_t seed = 0; seed < 20; seed++) {
+    auto plan = MakePlan(exercises, "chest", "", "", {"dumbbell"}, seed);
+
+    CHECK(plan.error.empty());
+    std::set<std::string> expected = {"1", "2"};
+    CHECK(Ids(plan.exercises) == expected);
+  }
+}
+
+DROGON_TEST(ExercisesForOtherBodyPartsDontCount) {
+  // Both rows work upper arms, but upper arms and lower arms still get
+  // their own exercises. Only one upper arms exercise works with dumbbells.
+  auto plan =
+      MakePlan(exercises, "back", "upper arms", "lower arms", {"dumbbell"}, 1);
+
+  CHECK(plan.error.empty());
+  std::set<std::string> expected = {"5", "6", "7", "8"};
+  CHECK(Ids(plan.exercises) == expected);
+}
+
+DROGON_TEST(LaterBodyPartsPreferWorkingMoreOfThePlan) {
+  // For upper arms, the curl (7) also works lower arms, so it beats the
+  // triceps extension (11).
+  for (std::uint32_t seed = 0; seed < 20; seed++) {
+    auto plan = MakePlan(exercises, "chest", "lower arms", "upper arms",
+                         fullGym, seed);
+
+    auto ids = Ids(plan.exercises);
+    CHECK(ids.contains("7"));
+    CHECK(!ids.contains("11"));
+  }
+}
+
+DROGON_TEST(PickingABodyPartTwiceDoesntAddMore) {
+  auto plan = MakePlan(exercises, "chest", "chest", "", fullGym, 1);
+
+  CHECK(plan.exercises.size() == 3);
 }
 
 DROGON_TEST(NoExerciseIsUsedTwice) {
-  // Only two chest presses work without the machine, so the third slot is
-  // left out.
-  WorkoutDay day = {"Test", "Test", {{"chest press", 3, "10"},
-                                     {"chest press", 3, "10"},
-                                     {"chest press", 3, "10"}}};
+  auto plan = MakePlan(exercises, "chest", "back", "lower arms", fullGym, 1);
 
-  for (std::uint32_t seed = 0; seed < 20; seed++) {
-    auto workout = GenerateWorkout(exercises, day, {"dumbbell"}, seed);
-
-    REQUIRE(workout.size() == 2);
-    CHECK(workout[0].exercise.id != workout[1].exercise.id);
-  }
+  CHECK(Ids(plan.exercises).size() == plan.exercises.size());
 }
 
-DROGON_TEST(UsesTheBackupWhenNothingFits) {
-  // The only fly needs a cable, so the backup (chest press) fills the slot.
-  WorkoutDay day = {"Test", "Test", {{"chest fly", 3, "12"}}};
-  auto workout = GenerateWorkout(exercises, day, {}, 1);
+DROGON_TEST(GivesAnErrorWhenNoPlanFits) {
+  auto none = MakePlan(exercises, "", "chest", "", fullGym, 1);
+  CHECK(none.error == "Pick a primary body part");
 
-  REQUIRE(workout.size() == 1);
-  CHECK(workout[0].exercise.id == "1");
-}
+  auto noLegs = MakePlan(exercises, "lower legs", "", "", fullGym, 1);
+  CHECK(noLegs.error == "No lower legs exercise fits this gym's equipment");
+  CHECK(noLegs.exercises.empty());
 
-DROGON_TEST(LeavesOutSlotsNothingCanFill) {
-  WorkoutDay day = {"Test", "Test", {{"calf raise", 3, "12"},
-                                     {"row", 3, "12"}}};
-  auto workout = GenerateWorkout(exercises, day, {}, 1);
+  // The only shoulders exercise needs dumbbells.
+  auto noShoulders = MakePlan(exercises, "chest", "", "shoulders", {}, 1);
+  CHECK(noShoulders.error == "No shoulders exercise fits this gym's equipment");
+  CHECK(noShoulders.exercises.empty());
 
-  REQUIRE(workout.size() == 1);
-  CHECK(workout[0].exercise.id == "6");
+  // The only neck exercise is a stretch.
+  auto noNeck = MakePlan(exercises, "neck", "", "", fullGym, 1);
+  CHECK(!noNeck.error.empty());
 }
 
 DROGON_TEST(SwapGivesTheSameCategory) {
@@ -143,52 +209,44 @@ DROGON_TEST(SwapUsesTheBackupWhenNothingElseFits) {
 }
 
 DROGON_TEST(StretchesHaveNoSwaps) {
-  CHECK(SwapOptions(exercises, exercises[6], {}, {}).empty());
+  CHECK(SwapOptions(exercises, exercises[8], {}, {}).empty());
 }
 
-DROGON_TEST(FindDayFindsDays) {
-  REQUIRE(FindDay("Push Pull Legs", "Push") != nullptr);
-  CHECK(FindDay("Push Pull Legs", "Push")->slots.size() == 6);
-  CHECK(FindDay("Push Pull Legs", "Arms") == nullptr);
-}
+// The rest check the real exercises.
 
-// The rest check the real exercises against the workout days.
-
-DROGON_TEST(EveryDayFillsWithAFullGym) {
+DROGON_TEST(EveryBodyPartWorksWithAFullGym) {
   auto all = LoadExercises(FITTRACK_EXERCISE_FILE);
+  auto equipment = AllEquipment(all);
 
-  for (const auto &day : workoutDays) {
-    auto workout = GenerateWorkout(all, day, AllEquipment(all), 3);
-
-    REQUIRE(workout.size() == day.slots.size());
-    for (size_t i = 0; i < workout.size(); i++) {
-      CHECK(workout[i].exercise.category == day.slots[i].category);
+  for (const auto &part : BodyParts(all)) {
+    auto plan = MakePlan(all, part, "", "", equipment, 1);
+    CHECK(plan.error.empty());
+    REQUIRE(plan.exercises.size() == 3);
+    for (const auto &exercise : plan.exercises) {
+      CHECK(exercise.bodyPart == part);
     }
+
+    CHECK(MakePlan(all, "chest", part, "", equipment, 1).error.empty());
+    CHECK(MakePlan(all, "chest", "back", part, equipment, 1).error.empty());
   }
 }
 
-DROGON_TEST(EveryDayWorksWithNoEquipment) {
+DROGON_TEST(MostBodyPartsWorkWithNoEquipment) {
   auto all = LoadExercises(FITTRACK_EXERCISE_FILE);
 
-  for (const auto &day : workoutDays) {
-    // Lateral raises have no body weight version or backup, so they're
-    // the only slots that get left out.
-    size_t lateralRaises = 0;
-    for (const auto &slot : day.slots) {
-      if (slot.category == "lateral raise") {
-        lateralRaises++;
-      }
+  // Nothing for these body parts works without equipment.
+  std::set<std::string> needEquipment = {"lower arms", "shoulders"};
+
+  for (const auto &part : BodyParts(all)) {
+    auto plan = MakePlan(all, part, "", "", {}, 1);
+    CHECK(plan.error.empty() == !needEquipment.contains(part));
+    for (const auto &exercise : plan.exercises) {
+      CHECK((exercise.equipment == "body weight" ||
+             exercise.equipment == "assisted"));
     }
 
-    for (std::uint32_t seed = 0; seed < 10; seed++) {
-      auto workout = GenerateWorkout(all, day, {}, seed);
-
-      CHECK(workout.size() == day.slots.size() - lateralRaises);
-      for (const auto &item : workout) {
-        CHECK((item.exercise.equipment == "body weight" ||
-               item.exercise.equipment == "assisted"));
-      }
-    }
+    auto withChest = MakePlan(all, "chest", part, "", {}, 1);
+    CHECK(withChest.error.empty() == !needEquipment.contains(part));
   }
 }
 

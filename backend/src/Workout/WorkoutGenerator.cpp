@@ -1,101 +1,12 @@
 #include "WorkoutGenerator.h"
 
+#include <algorithm>
 #include <fstream>
 #include <map>
 #include <random>
 #include <stdexcept>
 
 #include <json/json.h>
-
-// Each day lists its slots with the big lifts first.
-const std::vector<WorkoutDay> workoutDays = {
-    {"Push Pull Legs", "Push", {
-        {"chest press", 4, "6-10"},
-        {"incline chest press", 3, "8-12"},
-        {"shoulder press", 3, "8-12"},
-        {"chest fly", 3, "10-15"},
-        {"lateral raise", 3, "12-15"},
-        {"triceps extension", 3, "10-15"},
-    }},
-    {"Push Pull Legs", "Pull", {
-        {"vertical pull", 4, "6-10"},
-        {"row", 4, "8-12"},
-        {"pullover", 3, "10-15"},
-        {"rear delt", 3, "12-15"},
-        {"biceps curl", 3, "8-12"},
-        {"biceps curl", 3, "10-15"},
-    }},
-    {"Push Pull Legs", "Legs", {
-        {"squat", 4, "6-10"},
-        {"hip hinge", 3, "8-10"},
-        {"lunge", 3, "10-12"},
-        {"leg curl", 3, "10-15"},
-        {"leg extension", 3, "12-15"},
-        {"calf raise", 4, "12-15"},
-    }},
-    {"Upper Lower", "Upper", {
-        {"chest press", 4, "6-10"},
-        {"row", 4, "6-10"},
-        {"shoulder press", 3, "8-12"},
-        {"vertical pull", 3, "8-12"},
-        {"biceps curl", 3, "10-12"},
-        {"triceps extension", 3, "10-12"},
-    }},
-    {"Upper Lower", "Lower", {
-        {"squat", 4, "6-10"},
-        {"hip hinge", 4, "6-10"},
-        {"lunge", 3, "10-12"},
-        {"leg curl", 3, "10-15"},
-        {"calf raise", 3, "12-15"},
-        {"leg raise", 3, "12-15"},
-    }},
-    {"Chest Back Legs Arms", "Chest", {
-        {"chest press", 4, "6-10"},
-        {"incline chest press", 4, "8-12"},
-        {"chest fly", 3, "10-15"},
-        {"shoulder press", 3, "8-12"},
-        {"lateral raise", 3, "12-15"},
-    }},
-    {"Chest Back Legs Arms", "Back", {
-        {"vertical pull", 4, "6-10"},
-        {"row", 4, "8-12"},
-        {"row", 3, "10-12"},
-        {"pullover", 3, "10-15"},
-        {"rear delt", 3, "12-15"},
-        {"shrug", 3, "10-15"},
-    }},
-    {"Chest Back Legs Arms", "Legs", {
-        {"squat", 4, "6-10"},
-        {"hip hinge", 4, "8-10"},
-        {"lunge", 3, "10-12"},
-        {"leg extension", 3, "12-15"},
-        {"leg curl", 3, "10-15"},
-        {"calf raise", 4, "12-15"},
-    }},
-    {"Chest Back Legs Arms", "Arms", {
-        {"biceps curl", 3, "8-12"},
-        {"triceps press", 3, "8-12"},
-        {"biceps curl", 3, "10-15"},
-        {"triceps extension", 3, "10-15"},
-        {"forearm", 3, "12-15"},
-    }},
-    {"Full Body", "Full Body", {
-        {"squat", 3, "8-12"},
-        {"chest press", 3, "8-12"},
-        {"row", 3, "8-12"},
-        {"hip hinge", 3, "8-12"},
-        {"shoulder press", 3, "10-12"},
-        {"plank", 3, "30 sec"},
-    }},
-    {"Cardio", "Cardio", {
-        {"cardio", 1, "10 min"},
-        {"power", 3, "10"},
-        {"cardio", 3, "45 sec"},
-        {"power", 3, "10"},
-        {"plank", 3, "30 sec"},
-        {"crunch", 3, "15-20"},
-    }},
-};
 
 namespace {
 
@@ -143,6 +54,86 @@ static bool CanDo(const Exercise &exercise,
          equipment.contains(exercise.equipment);
 }
 
+// How many exercises each part of a plan gets.
+const int primaryCount = 3;
+const int secondaryCount = 2;
+const int tertiaryCount = 1;
+
+// True if the exercise works the body part, as its own body part or through
+// its secondary muscles.
+static bool Works(const Exercise &exercise, const std::string &part) {
+  return exercise.bodyPart == part ||
+         std::ranges::find(exercise.secondaryBodyParts, part) !=
+             exercise.secondaryBodyParts.end();
+}
+
+// How many of the body parts the exercise works.
+static int CountWorked(const Exercise &exercise,
+                       const std::set<std::string> &parts) {
+  int count = 0;
+  for (const auto &part : parts) {
+    if (Works(exercise, part)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+// Finds the exercise for a body part that works the most of the plan's
+// body parts. Gives nullptr if nothing fits.
+static const Exercise *Best(const std::vector<const Exercise *> &usable,
+                            const std::string &part,
+                            const std::set<std::string> &planParts,
+                            const std::set<std::string> &used) {
+  const Exercise *best = nullptr;
+  int bestCount = -1;
+
+  for (const auto *exercise : usable) {
+    if (used.contains(exercise->id) || exercise->bodyPart != part) {
+      continue;
+    }
+
+    int count = CountWorked(*exercise, planParts);
+    if (count > bestCount) {
+      best = exercise;
+      bestCount = count;
+    }
+  }
+
+  return best;
+}
+
+// Adds exercises for the body part until the plan has count of them, or
+// nothing else fits. Gives how many the plan has.
+static int Fill(Plan &plan, std::set<std::string> &used,
+                const std::vector<const Exercise *> &usable,
+                const std::string &part, int count,
+                const std::set<std::string> &planParts) {
+  // Only counts more than 0 when a body part is picked twice.
+  int have = 0;
+  for (const auto &exercise : plan.exercises) {
+    if (exercise.bodyPart == part) {
+      have++;
+    }
+  }
+
+  while (have < count) {
+    auto exercise = Best(usable, part, planParts, used);
+    if (!exercise) {
+      break;
+    }
+    plan.exercises.push_back(*exercise);
+    used.insert(exercise->id);
+    have++;
+  }
+
+  return have;
+}
+
+static Plan NoFit(const std::string &part) {
+  return {{}, "No " + part + " exercise fits this gym's equipment"};
+}
+
 // Finds the exercises in the category that can be done with the equipment,
 // leaving out the ids in skip.
 static std::vector<Exercise> InCategory(const std::vector<Exercise> &exercises,
@@ -185,21 +176,33 @@ std::vector<Exercise> LoadExercises(const std::string &path) {
 
   std::vector<Exercise> exercises;
   for (const auto &item : json) {
+    std::vector<std::string> muscles;
+    for (const auto &muscle : item["secondary_muscles"]) {
+      muscles.push_back(muscle.asString());
+    }
+
+    std::vector<std::string> parts;
+    for (const auto &part : item["secondary_body_parts"]) {
+      parts.push_back(part.asString());
+    }
+
     exercises.push_back({item["id"].asString(), item["name"].asString(),
-                         item["category"].asString(), item["target"].asString(),
-                         item["equipment"].asString(),
+                         item["category"].asString(),
+                         item["body_part"].asString(), item["target"].asString(),
+                         muscles, parts, item["equipment"].asString(),
                          item["instructions"].asString()});
   }
   return exercises;
 }
 
-const WorkoutDay *FindDay(const std::string &plan, const std::string &day) {
-  for (const auto &workoutDay : workoutDays) {
-    if (workoutDay.plan == plan && workoutDay.day == day) {
-      return &workoutDay;
+std::vector<std::string> BodyParts(const std::vector<Exercise> &exercises) {
+  std::set<std::string> parts;
+  for (const auto &exercise : exercises) {
+    if (exercise.category != "other") {
+      parts.insert(exercise.bodyPart);
     }
   }
-  return nullptr;
+  return {parts.begin(), parts.end()};
 }
 
 const Exercise *FindExercise(const std::vector<Exercise> &exercises,
@@ -212,28 +215,52 @@ const Exercise *FindExercise(const std::vector<Exercise> &exercises,
   return nullptr;
 }
 
-std::vector<WorkoutExercise>
-GenerateWorkout(const std::vector<Exercise> &exercises, const WorkoutDay &day,
-                const std::set<std::string> &equipment, std::uint32_t seed) {
-  std::mt19937 random(seed);
-  std::vector<WorkoutExercise> workout;
-  std::set<std::string> used;
-
-  for (const auto &slot : day.slots) {
-    auto choices = Choices(exercises, slot.category, equipment, used);
-
-    // Leave the slot out if nothing fits, like lateral raises with no
-    // equipment.
-    if (choices.empty()) {
-      continue;
-    }
-
-    auto pick = choices[random() % choices.size()];
-    workout.push_back({pick, slot.sets, slot.reps});
-    used.insert(pick.id);
+Plan MakePlan(const std::vector<Exercise> &exercises,
+              const std::string &primary, const std::string &secondary,
+              const std::string &tertiary,
+              const std::set<std::string> &equipment, std::uint32_t seed) {
+  if (primary.empty()) {
+    return {{}, "Pick a primary body part"};
   }
 
-  return workout;
+  // Stretches and skills ("other") aren't used in plans. The rest are
+  // shuffled so exercises that tie are picked at random.
+  std::vector<const Exercise *> usable;
+  for (const auto &exercise : exercises) {
+    if (exercise.category != "other" && CanDo(exercise, equipment)) {
+      usable.push_back(&exercise);
+    }
+  }
+  std::mt19937 random(seed);
+  std::ranges::shuffle(usable, random);
+
+  // Exercises that also work the plan's other body parts are picked first.
+  std::set<std::string> planParts = {primary};
+  if (!secondary.empty()) {
+    planParts.insert(secondary);
+  }
+  if (!tertiary.empty()) {
+    planParts.insert(tertiary);
+  }
+
+  Plan plan;
+  std::set<std::string> used; // Ids of the exercises in the plan
+
+  if (Fill(plan, used, usable, primary, primaryCount, planParts) == 0) {
+    return NoFit(primary);
+  }
+
+  if (!secondary.empty() &&
+      Fill(plan, used, usable, secondary, secondaryCount, planParts) == 0) {
+    return NoFit(secondary);
+  }
+
+  if (!tertiary.empty() &&
+      Fill(plan, used, usable, tertiary, tertiaryCount, planParts) == 0) {
+    return NoFit(tertiary);
+  }
+
+  return plan;
 }
 
 std::vector<Exercise> SwapOptions(const std::vector<Exercise> &exercises,

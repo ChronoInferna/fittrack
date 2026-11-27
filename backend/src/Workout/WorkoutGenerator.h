@@ -6,50 +6,45 @@
 #include <string>
 #include <vector>
 
-// One exercise from assets/exercises.json. Exercises with the same category
-// work the same muscles, so they can be swapped for each other.
+// One exercise from assets/exercises.json.
+// bodyPart is the body part it works most, like "chest", and
+// secondaryBodyParts is the other body parts its secondary muscles are in.
+// Exercises with the same category can be swapped for each other.
 struct Exercise {
   std::string id;
   std::string name;
   std::string category;
+  std::string bodyPart;
   std::string target;
+  std::vector<std::string> secondaryMuscles;
+  std::vector<std::string> secondaryBodyParts;
   std::string equipment;
   std::string instructions;
 };
 
-// One spot in a workout day. Any exercise in the category can fill it.
-struct Slot {
-  std::string category;
-  int sets;
-  std::string reps;
+// The exercises picked for a plan. If no plan fits, error says why and
+// exercises is empty.
+struct Plan {
+  std::vector<Exercise> exercises;
+  std::string error;
 };
-
-// One day of a workout type, like the Push day of Push Pull Legs.
-struct WorkoutDay {
-  std::string plan;
-  std::string day;
-  std::vector<Slot> slots;
-};
-
-struct WorkoutExercise {
-  Exercise exercise;
-  int sets;
-  std::string reps;
-};
-
-extern const std::vector<WorkoutDay> workoutDays;
 
 std::vector<Exercise> LoadExercises(const std::string &path);
 
-const WorkoutDay *FindDay(const std::string &plan, const std::string &day);
+// The body parts a plan can be made for, like "chest" and "upper legs".
+std::vector<std::string> BodyParts(const std::vector<Exercise> &exercises);
 
 const Exercise *FindExercise(const std::vector<Exercise> &exercises,
                              const std::string &id);
 
-// Picks an exercise for each slot of the day.
-std::vector<WorkoutExercise>
-GenerateWorkout(const std::vector<Exercise> &exercises, const WorkoutDay &day,
-                const std::set<std::string> &equipment, std::uint32_t seed);
+// Picks three exercises for the primary body part, two for the secondary
+// and one for the tertiary. Exercises that also work the plan's other body
+// parts come first. secondary and tertiary can be "". equipment is what the
+// gym has.
+Plan MakePlan(const std::vector<Exercise> &exercises,
+              const std::string &primary, const std::string &secondary,
+              const std::string &tertiary,
+              const std::set<std::string> &equipment, std::uint32_t seed);
 
 // Gives the exercises that can replace this one.
 std::vector<Exercise> SwapOptions(const std::vector<Exercise> &exercises,
