@@ -24,7 +24,6 @@ public:
   QFrame* topFrame;
   QPushButton* loginButton;
   QPushButton* signUpButton;
-  QPushButton* aboutButton;
 
   QHBoxLayout* topButtonsLayout;
   QVBoxLayout* pageLayout;

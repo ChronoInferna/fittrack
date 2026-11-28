@@ -1,12 +1,7 @@
-//
-// Created by wilso on 11/12/2026.
-//
-
 #ifndef CONANFILE_PY_CREATE_WORKOUT_PAGE_H
 #define CONANFILE_PY_CREATE_WORKOUT_PAGE_H
 
 #include <QWidget>
-
 
 QT_BEGIN_NAMESPACE
 
@@ -24,12 +19,13 @@ public:
 
     ~create_workout_page() override;
 
-    void CheckValidInputs() const;
-    void AddWorkoutButtonClicked();
-    void AddPrimBodyPartToDrop() const;
-    void AddSecBodyPartToDrop() const;
-    void AddTertBodyPartToDrop() const;
-    void AddGymToDrop() const;
+    void Setup();
+
+    void ValidateInputs() const;
+    void CreatePlanButtonClicked();
+
+    void AddGymsToDrop() const;
+    void AddBodyPartsToDrop() const;
 
 
 private:

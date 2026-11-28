@@ -13,6 +13,7 @@
 #include "../UI/HomePage/homepage.h"
 #include "../UI/AccountPage/account_page.h"
 #include "../UI/ResumeWorkout/resumeworkout.h"
+#include "../UI/CreateWorkout/create_workout_page.h"
 #include "../UI/MenuEnum.h"
 #include "loginwindow.h"
 #include "user_registration.h"
@@ -33,6 +34,7 @@ public:
   [[nodiscard]] HomePage* homePage() const { return _homePage; }
   [[nodiscard]] account_page* accountPage() const { return _accountPage; }
   [[nodiscard]] ResumeWorkout* resumeWorkout() const { return _resumeWorkout; }
+  [[nodiscard]] create_workout_page* createWorkout() const { return _createWorkout; }
 
   MenuType GetCurrentMenu() {return _activeMenu; }
   void SetCurrentMenu(MenuType type);
@@ -60,6 +62,7 @@ private:
   HomePage* _homePage;
   account_page* _accountPage;
   ResumeWorkout* _resumeWorkout;
+  create_workout_page* _createWorkout;
 };
 
 #endif // MAINWINDOW_H

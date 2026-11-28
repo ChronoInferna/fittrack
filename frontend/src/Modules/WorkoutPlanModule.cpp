@@ -3,13 +3,14 @@
 #include <QNetworkReply>
 #include <QUrl>
 #include <QJsonArray>
+#include <utility>
 
 #include "../Util/HttpUtil.h"
 #include "../Util/JsonUtil.h"
 
 #include "../App.h"
 
-void WorkoutPlanModule::CreateWorkoutPlan() {
+void WorkoutPlanModule::CreateWorkoutPlan(QString newGym, QString primary, QString secondary) {
 
 
   auto url = GetHost();
@@ -18,10 +19,10 @@ void WorkoutPlanModule::CreateWorkoutPlan() {
 
   QJsonObject json;
 
-  gym = "UserB";
+  gym = std::move(newGym);
   json["gym"] = gym;
-  json["primary"] = "chest";
-  json["secondary"] = "upper arms";
+  json["primary"] = primary;
+  json["secondary"] = secondary;
 
   const auto jsonDoc = QJsonDocument(json);
 
@@ -42,6 +43,75 @@ void WorkoutPlanModule::CreateWorkoutPlan() {
       exercises = ReadJsonAsExerciseArray(jsonObject);
 
       App::Get()->mainWindow()->homePage()->RefreshResumeWorkoutButton();
+      App::Get()->mainWindow()->SetCurrentMenu(MenuType::resumeWorkout);
+    }
+
+    //TODO error reporting
+  reply->deleteLater();
+  });
+}
+
+void WorkoutPlanModule::GetGyms() {
+  auto url = GetHost();
+  url.setPath("/api/v1/WorkoutApi/gyms");
+  const QNetworkRequest request(url);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->get(
+      request);
+
+  QObject::connect(reply, &QNetworkReply::finished, [=, this]() {
+    const auto code =
+      reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+
+    if (code == 200) { // Successful
+      const auto returnedData = reply->readAll();
+      const auto returnedJson = QJsonDocument::fromJson(returnedData);
+
+      const auto jsonObject = returnedJson.object();
+
+      QJsonArray gymArray = jsonObject["gyms"].toArray();
+
+      gyms.clear();
+      for (auto entry : gymArray) {
+        const auto userJson = entry.toObject();
+        User user = {
+          userJson["username"].toString().toStdString(),
+          "",
+          userJson["organization"].toString().toStdString(),
+          AccountType::gym
+        };
+        gyms.push_back(user);
+      }
+
+      App::Get()->mainWindow()->createWorkout()->AddGymsToDrop();
+    }
+
+    //TODO error reporting
+  reply->deleteLater();
+  });
+}
+
+void WorkoutPlanModule::GetBodyParts() {
+  auto url = GetHost();
+  url.setPath("/api/v1/WorkoutApi/bodyparts");
+  const QNetworkRequest request(url);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->get(
+      request);
+
+  QObject::connect(reply, &QNetworkReply::finished, [=, this]() {
+    const auto code =
+      reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+
+    if (code == 200) { // Successful
+      const auto returnedData = reply->readAll();
+      const auto returnedJson = QJsonDocument::fromJson(returnedData);
+
+      const auto jsonObject = returnedJson.object();
+
+      bodyParts = ReadJsonAsStringArray(jsonObject["body_parts"]);
+
+      App::Get()->mainWindow()->createWorkout()->AddBodyPartsToDrop();
     }
 
     //TODO error reporting

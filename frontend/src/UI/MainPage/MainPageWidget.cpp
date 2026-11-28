@@ -26,14 +26,9 @@ MainPageWidget::MainPageWidget(QWidget *parent) :
   signUpButton->setFlat(true);
   signUpButton->setAutoFillBackground(true);
 
-  aboutButton = new QPushButton(tr("About"));
-  aboutButton->setFlat(true);
-  aboutButton->setAutoFillBackground(true);
-
   topButtonsLayout->addWidget(loginButton);
   topButtonsLayout->addWidget(signUpButton);
   topButtonsLayout->addStretch(1);
-  topButtonsLayout->addWidget(aboutButton);
   topFrame->setLayout(topButtonsLayout);
 
   topFrame->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
@@ -73,7 +68,6 @@ MainPageWidget::~MainPageWidget()
 {
   delete loginButton;
   delete signUpButton;
-  delete aboutButton;
   delete topButtonsLayout;
   delete centerLayout;
   delete pageLayout;

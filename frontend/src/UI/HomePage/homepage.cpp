@@ -34,6 +34,7 @@ void HomePage::account_button() {
 }
 
 void HomePage::create_workout_button() {
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::createWorkout);
 }
 
 void HomePage::resume_workout_button() {
