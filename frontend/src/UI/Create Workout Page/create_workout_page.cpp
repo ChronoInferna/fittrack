@@ -106,7 +106,7 @@ void create_workout_page::AddTertBodyPartToDrop() const {
 }
 
 void create_workout_page::AddWorkoutButtonClicked() {
-    //get workout
+    //get workout based on gym 
 
     //Populate tables//
 
