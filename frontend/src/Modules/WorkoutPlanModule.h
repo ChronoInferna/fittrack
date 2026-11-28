@@ -26,6 +26,8 @@ public:
   void FinishWorkout();
 
   void SkipWorkout();
+
+  void EndWorkoutPlan();
 };
 
 #endif // FITTRACK_WORKOUTPLANMODULE_H

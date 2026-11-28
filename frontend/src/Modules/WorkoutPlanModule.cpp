@@ -51,6 +51,10 @@ void WorkoutPlanModule::CreateWorkoutPlan() {
 
 void WorkoutPlanModule::FinishWorkout() {
   exercises.erase(exercises.begin());
+
+  if (exercises.empty()) {
+    EndWorkoutPlan();
+  }
 }
 
 void WorkoutPlanModule::SkipWorkout() {
@@ -97,6 +101,11 @@ void WorkoutPlanModule::SkipWorkout() {
         auto ex = *exs.begin();
         exercises.insert(exercises.begin(), ex);
       }
+      else {
+        if (exercises.empty()) {
+          EndWorkoutPlan();
+        }
+      }
 
       App::Get()->mainWindow()->resumeWorkout()->Refresh();
     }
@@ -104,4 +113,9 @@ void WorkoutPlanModule::SkipWorkout() {
     //TODO error reporting
   reply->deleteLater();
   });
+}
+
+void WorkoutPlanModule::EndWorkoutPlan() {
+  hasWorkoutPlan = false;
+  App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 }

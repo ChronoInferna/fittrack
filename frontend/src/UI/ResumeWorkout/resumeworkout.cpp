@@ -50,6 +50,8 @@ void ResumeWorkout::InUseButtonClicked() {
 void ResumeWorkout::Refresh() {
   auto plan = App::Get()->moduleController()->workoutPlanModule()->Exercises();
 
+  if (plan.empty()) { return; } //Don't do anything if there is no valid data to display.
+
   auto iter = plan.begin();
 
   Exercise first = *iter;
