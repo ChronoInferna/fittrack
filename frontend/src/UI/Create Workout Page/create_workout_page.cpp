@@ -10,6 +10,33 @@
 
 create_workout_page::create_workout_page(QWidget *parent) : QWidget(parent), ui(new Ui::create_workout_page) {
     ui->setupUi(this);
+
+    AddPrimBodyPartToDrop();
+    AddSecBodyPartToDrop();
+    AddTertBodyPartToDrop();
+    AddGymToDrop();
+
+    CheckValidInputs();
+    connect(ui->add_pushButton, &QPushButton::clicked, this, &create_workout_page::AddWorkoutButtonClicked);
+
+    //Initialize Prim Table
+    ui->prim_tableWidget->setRowCount(1);
+    ui->prim_tableWidget->setColumnCount(3);
+    ui->prim_tableWidget->setHorizontalHeaderLabels({"Name","Sets", "Reps"});
+    ui->prim_tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+
+    //Initialize Sec Table
+    ui->sec_tableWidget->setRowCount(1);
+    ui->sec_tableWidget->setColumnCount(3);
+    ui->sec_tableWidget->setHorizontalHeaderLabels({"Name","Sets", "Reps"});
+    ui->sec_tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+
+    //Initialize Tert Table
+    ui->tert_tableWidget->setRowCount(1);
+    ui->tert_tableWidget->setColumnCount(3);
+    ui->tert_tableWidget->setHorizontalHeaderLabels({"Name","Sets", "Reps"});
+    ui->tert_tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+
 }
 
 create_workout_page::~create_workout_page() {
