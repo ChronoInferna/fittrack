@@ -24,6 +24,14 @@ public:
 
     ~create_workout_page() override;
 
+    void CheckValidInputs() const;
+    void AddWorkoutButtonClicked();
+    void AddPrimBodyPartToDrop() const;
+    void AddSecBodyPartToDrop() const;
+    void AddTertBodyPartToDrop() const;
+    void AddGymToDrop() const;
+
+
 private:
     Ui::create_workout_page *ui;
 };
