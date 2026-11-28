@@ -196,7 +196,7 @@ void create_workout_page::AddWorkoutButtonClicked() {
 void create_workout_page::AddGymToDrop() const {
     //Change
     for (int i = 0; i < ui->gym_comboBox->count(); ++i) {
-        ui->gym_comboBox->addItem();
+        ui->gym_comboBox->addItem(); //Input the gym name
     }
 
 }
