@@ -6,6 +6,7 @@
 
 #include "../../../shared/src/Structs/User.h"
 #include "../../../shared/src/Structs/Equipment.h"
+#include "../../../shared/src/Structs/Exercise.h"
 
 User ReadJsonAsUser(QJsonObject json);
 
@@ -22,5 +23,11 @@ QJsonObject ToJson(const std::vector<Equipment>& equipment);
 std::map<EquipmentType, Equipment> ReadJsonAsEquipmentMap(QJsonObject json);
 
 QJsonObject ToJson(const std::map<EquipmentType, Equipment>& equipment);
+
+std::vector<Exercise> ReadJsonAsExerciseArray(QJsonObject json);
+
+Exercise ReadJsonAsExercise(QJsonObject json);
+
+std::vector<std::string> ReadJsonAsStringArray(const QJsonValue& json);
 
 #endif // FITTRACK_JSONUTIL_H

@@ -21,6 +21,7 @@ MainWindow::MainWindow(QWidget *parent)
   _equipmentPage = new EquipmentPage(_menuBar);
   _homePage = new HomePage(_menuBar);
   _accountPage = new account_page(this, _menuBar);
+  _resumeWorkout = new ResumeWorkout(_menuBar);
 
   _activeMenu = MenuType::mainPage;
 
@@ -29,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
   _homePage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _mainPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
   _accountPage->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  _resumeWorkout->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
   setCentralWidget(_menuBar);
 
@@ -39,11 +41,13 @@ MainWindow::MainWindow(QWidget *parent)
   _homePage->hide();
   _equipmentPage->hide();
   _accountPage->hide();
+  _resumeWorkout->hide();
 
   _menuBar->AddMenu(_mainPage);
   _menuBar->AddMenu(_homePage);
   _menuBar->AddMenu(_equipmentPage);
   _menuBar->AddMenu(_accountPage);
+  _menuBar->AddMenu(_resumeWorkout);
 
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
   setWindowFlags(Qt::WindowStaysOnBottomHint);
@@ -109,6 +113,8 @@ void MainWindow::SetCurrentMenu(MenuType type) {
     _accountPage->hide();
     _accountPage->Close();
     break;
+  case MenuType::resumeWorkout:
+    _resumeWorkout->hide();
   }
   _activeMenu = type;
 
@@ -140,6 +146,12 @@ void MainWindow::SetCurrentMenu(MenuType type) {
   case MenuType::accountPage:
     _menuBar->SetHomeButtonActive(true);
     _accountPage->show();
+    _menuBar->updateGeometry();
+    break;
+  case MenuType::resumeWorkout:
+    _menuBar->SetHomeButtonActive(true);
+    _resumeWorkout->Refresh();
+    _resumeWorkout->show();
     _menuBar->updateGeometry();
     break;
   }

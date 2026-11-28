@@ -4,6 +4,8 @@
 #include <QJsonArray>
 #include <utility>
 
+#include "DataTypeUtil.h"
+
 User ReadJsonAsUser(QJsonObject json) {
   return {
     json["username"].toString().toStdString(),
@@ -78,4 +80,44 @@ QJsonObject ToJson(const std::map<EquipmentType, Equipment>& equipment) {
   }
 
   return ToJson(toProcess);
+}
+
+std::vector<Exercise> ReadJsonAsExerciseArray(QJsonObject json) {
+  QJsonArray array = json["exercises"].toArray();
+  std::vector<Exercise> res;
+
+  for (const auto val : array) {
+    res.push_back(ReadJsonAsExercise(val.toObject()));
+  }
+
+  return res;
+}
+
+Exercise ReadJsonAsExercise(QJsonObject json) {
+  Exercise exercise;
+  exercise.id = json["id"].toString().toStdString();
+  exercise.name = json["name"].toString().toStdString();
+  exercise.category = json["category"].toString().toStdString();
+  exercise.bodyPart = json["bodyPart"].toString().toStdString();
+  exercise.target = json["target"].toString().toStdString();
+  exercise.secondaryMuscles = ReadJsonAsStringArray(json["secondaryMuscles"]);
+  exercise.secondaryBodyParts = ReadJsonAsStringArray(json["secondaryBodyParts"]);
+  exercise.equipment = EquipmentTypeToFriendlyName(
+      static_cast<EquipmentType>(json["equipment"].toInt()));
+
+  exercise.instructions = json["instructions"].toString().toStdString();
+
+  return exercise;
+}
+
+std::vector<std::string> ReadJsonAsStringArray(const QJsonValue& json) {
+  QJsonArray array = json.toArray();
+  std::vector<std::string> res;
+
+  for (const auto val : array) {
+    res.push_back(val.toString().toStdString());
+  }
+
+  return res;
+
 }

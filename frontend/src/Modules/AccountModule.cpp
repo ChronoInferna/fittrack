@@ -49,6 +49,10 @@ void AccountModule::AttemptLogIn(const User &user) {
         if (readUser.GetType() == AccountType::gym) {
           App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(readUser);
         }
+        //TODO debugging code, remove
+        else {
+          App::Get()->moduleController()->workoutPlanModule()->CreateWorkoutPlan();
+        }
     }
     else if (code == 401) { // Incorrect
       App::Get()->mainWindow()->loginWindow()->ShowLogInError();

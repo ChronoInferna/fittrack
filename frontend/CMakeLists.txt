@@ -123,6 +123,8 @@ qt_add_executable(fittrack_frontend
         src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.h
         src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
         src/UI/AccountPage/account_page.cpp
+        src/Modules/WorkoutPlanModule.cpp
+        src/Modules/WorkoutPlanModule.h
 )
 
 target_link_libraries(fittrack_frontend
