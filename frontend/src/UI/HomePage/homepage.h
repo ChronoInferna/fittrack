@@ -26,6 +26,7 @@ public:
   void equipment_button();
 
   void SetVisibleButtons(AccountType type) const;
+  void RefreshResumeWorkoutButton() const;
 private:
   Ui::HomePage *ui;
 

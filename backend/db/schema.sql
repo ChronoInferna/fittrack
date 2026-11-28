@@ -1,6 +1,6 @@
 -- FitTrack database schema (PostgreSQL).
 -- Load it into your local database with:
---   psql -d fittrack -f backend/db/schema.sql
+-- psql -d fittrack -f backend/db/schema.sql
 
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,

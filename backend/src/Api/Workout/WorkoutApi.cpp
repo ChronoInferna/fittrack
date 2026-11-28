@@ -10,9 +10,9 @@
 #include <string>
 #include <vector>
 
-#include "../Util/DataTypeUtil.h"
-#include "../Util/HttpUtils.h"
-#include "../Workout/WorkoutGenerator.h"
+#include "../../Util/DataTypeUtil.h"
+#include "../../Util/HttpUtils.h"
+#include "../../Workout/WorkoutGenerator.h"
 
 namespace {
 

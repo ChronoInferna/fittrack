@@ -5,6 +5,8 @@ enum MenuType {
   mainPage,
   equipmentPage,
   homePage,
-  accountPage
+  accountPage,
+  createWorkout,
+  resumeWorkout,
 };
 #endif // FITTRACK_MENUENUM_H

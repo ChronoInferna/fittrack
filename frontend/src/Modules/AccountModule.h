@@ -16,8 +16,6 @@ public:
   void LogIn(User user);
   void LogOut();
 
-  void DummyLogin();
-
   void AttemptSignUp(const User& user);
 
   std::optional<User> GetCurrentUser() {return currentUser;}

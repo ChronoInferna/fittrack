@@ -60,8 +60,8 @@ add_executable(fittrack_backend
 
         src/Api/EquipmentApi.cpp
         src/Api/EquipmentApi.hpp
-        src/Api/WorkoutApi.cpp
-        src/Api/WorkoutApi.hpp
+        src/Api/Workout/WorkoutApi.cpp
+        src/Api/Workout/WorkoutApi.hpp
         src/Workout/WorkoutGenerator.cpp
         src/Workout/WorkoutGenerator.h
         src/Util/HttpUtils.cpp
@@ -76,6 +76,7 @@ add_executable(fittrack_backend
 
         ${MODEL_SRC}
         ${CONTROLLER_SRC}
+        ../shared/src/Structs/Exercise.h
 )
 
 find_package(libpqxx)

@@ -16,6 +16,12 @@ public:
   explicit ResumeWorkout(QWidget *parent = nullptr);
   ~ResumeWorkout() override;
 
+  void FinishedButtonClicked();
+
+  void InUseButtonClicked();
+
+  void Refresh();
+
 private:
   Ui::ResumeWorkout *ui;
 };

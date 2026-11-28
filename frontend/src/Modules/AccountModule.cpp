@@ -11,12 +11,6 @@
 #include "../App.h"
 
 void AccountModule::AttemptLogIn(const User &user) {
-
-  //TODO test code that should be removed when it isn't needed
-  if (user.GetUsername() == "Dummy" && user.GetPassword() == "Dummy") {
-    DummyLogin();
-    return;
-  }
   
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/login");
@@ -109,12 +103,6 @@ void AccountModule::LogOut() {
 
   App::Get()->moduleController()->qnam()->get(request);
   //We aren't going to do anything with this.
-}
-
-void AccountModule::DummyLogin() {
-  currentUser = User("Dummy", "Dummy", "Dummy", AccountType::gym);
-  App::Get()->mainWindow()->loginWindow()->accept();
-  App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 }
 
 void AccountModule::ChangePassword(const std::string& newPassword) {

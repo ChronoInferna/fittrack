@@ -5,6 +5,7 @@ ModuleController::ModuleController() {
   _accountModule = new AccountModule();
   _equipmentModule = new EquipmentModule();
   _resourceModule = new ResourceModule();
+  _workoutPlanModule = new WorkoutPlanModule();
 }
 
 ModuleController::~ModuleController() {
@@ -12,4 +13,5 @@ ModuleController::~ModuleController() {
   delete _accountModule;
   delete _equipmentModule;
   delete _resourceModule;
+  delete _workoutPlanModule;
 }
