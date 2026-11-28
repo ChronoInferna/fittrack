@@ -1,6 +1,6 @@
-#include <cassert>
-
 #include "App.h"
+
+#include <cassert>
 
 App *App::_instance{nullptr};
 std::mutex App::_mutex;
@@ -17,6 +17,9 @@ App::App(int argc, char **argv) {
 void App::Setup(int argc, char **argv) {
   assert(_instance == nullptr);
   _instance = new App(argc, argv);
+
+  //This has to be called after loading App, so it's called here
+  _instance->moduleController()->resourceModule()->LoadResources();
 }
 
 App *App::Get() {

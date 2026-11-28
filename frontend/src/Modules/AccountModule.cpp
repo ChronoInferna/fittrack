@@ -17,6 +17,7 @@ void AccountModule::AttemptLogIn(const User &user) {
     DummyLogin();
     return;
   }
+  
   auto url = GetHost();
   url.setPath("/api/v1/UserApi/login");
   const QNetworkRequest request(url);
@@ -31,20 +32,26 @@ void AccountModule::AttemptLogIn(const User &user) {
       reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (code == 200) { // Successful
+      //Get the new user data
         const auto returnedData = reply->readAll();
         const auto returnedJson = QJsonDocument::fromJson(returnedData);
 
         const auto jsonObject = returnedJson.object();
 
         const User readUser = ReadJsonAsUser(jsonObject);
+      //Authentication is handled automatically
 
-
+      //Set a bunch of stuff
         App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 
         if (readUser.GetType() == AccountType::gym) {
           App::Get()->moduleController()->equipmentModule()->LoadEquipmentData(readUser);
+        }
+        //TODO debugging code, remove
+        else {
+          App::Get()->moduleController()->workoutPlanModule()->CreateWorkoutPlan();
         }
     }
     else if (code == 401) { // Incorrect
@@ -72,7 +79,6 @@ void AccountModule::AttemptSignUp(const User &user) {
           reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (code == 201) { // Successful
-      // ToDo how are we authenticating the user?
       App::Get()->moduleController()->accountModule()->LogIn(user);
       App::Get()->mainWindow()->userRegistrationWindow()->accept();
       App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
@@ -113,4 +119,57 @@ void AccountModule::DummyLogin() {
   currentUser = User("Dummy", "Dummy", "Dummy", AccountType::gym);
   App::Get()->mainWindow()->loginWindow()->accept();
   App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
+}
+
+void AccountModule::ChangePassword(const std::string& newPassword) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/password");
+  const QNetworkRequest request(url);
+
+  QJsonObject json;
+  json["newPassword"] = QString(newPassword.c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
+}
+
+void AccountModule::ChangeOrganization(const std::string& newOrganization) {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/organization");
+  const QNetworkRequest request(url);
+
+  currentUser->SetOrganization(newOrganization);
+
+  QJsonObject json;
+  json["organization"] = QString(newOrganization.c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
+}
+
+void AccountModule::DeleteAccount() {
+  auto url = GetHost();
+  url.setPath("/api/v1/UserApi/delete");
+  const QNetworkRequest request(url);
+
+  currentUser = std::nullopt;
+
+  QJsonObject json;
+  json["username"] = QString(currentUser->GetUsername().c_str());
+
+  const auto jsonDoc = QJsonDocument(json);
+
+  //Qt doesn't have built in support for the delete keyword, for some reason.
+  QNetworkReply *reply = App::Get()->moduleController()->qnam()->post(
+      request, jsonDoc.toJson());
+
+  //QObject::connect(reply, &QNetworkReply::finished, [=]() {});
 }

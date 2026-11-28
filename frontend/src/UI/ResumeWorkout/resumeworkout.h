@@ -1,7 +1,3 @@
-//
-// Created by dougl on 11/11/2026.
-//
-
 #ifndef FITTRACK_RESUMEWORKOUT_H
 #define FITTRACK_RESUMEWORKOUT_H
 
@@ -19,6 +15,12 @@ class ResumeWorkout : public QWidget {
 public:
   explicit ResumeWorkout(QWidget *parent = nullptr);
   ~ResumeWorkout() override;
+
+  void FinishedButtonClicked();
+
+  void InUseButtonClicked();
+
+  void Refresh();
 
 private:
   Ui::ResumeWorkout *ui;

@@ -9,12 +9,11 @@
 #include "../../../shared/src/Structs/User.h"
 
 class AccountModule {
-  std::optional<User> currentUser;
-  //TODO User key. This may just be a browser cookie
+  std::optional<User> currentUser = std::nullopt;
 
 public:
   void AttemptLogIn(const User& user);
-  void LogIn(User user); //TODO User key
+  void LogIn(User user);
   void LogOut();
 
   void DummyLogin();
@@ -22,6 +21,10 @@ public:
   void AttemptSignUp(const User& user);
 
   std::optional<User> GetCurrentUser() {return currentUser;}
+
+  void ChangePassword(const std::string& newPassword);
+  void ChangeOrganization(const std::string& newOrganization);
+  void DeleteAccount();
 };
 
 #endif // FITTRACK_ACCOUNTMODULE_H

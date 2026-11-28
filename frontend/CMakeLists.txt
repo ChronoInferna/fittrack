@@ -43,6 +43,12 @@ qt_add_executable(fittrack_frontend
         ../shared/src/Structs/User.cpp
         ../shared/src/Structs/User.h
 
+        ../shared/src/Structs/Equipment.cpp
+        ../shared/src/Structs/Equipment.h
+
+        ../shared/src/Util.cpp
+        ../shared/src/Util.h
+
         src/Util/HttpUtil.cpp
         src/Util/HttpUtil.h
 
@@ -51,11 +57,25 @@ qt_add_executable(fittrack_frontend
         src/Util/JsonUtil.cpp
         src/Util/JsonUtil.h
 
+        src/Util/DataTypeUtil.cpp
+        src/Util/DataTypeUtil.h
+
         src/Modules/ModuleController.cpp
         src/Modules/ModuleController.h
 
         src/Modules/AccountModule.cpp
         src/Modules/AccountModule.h
+
+        src/Modules/EquipmentModule.cpp
+        src/Modules/EquipmentModule.h
+		
+		src/Modules/ResourceModule.cpp
+        src/Modules/ResourceModule.h
+
+        src/UI/MenuEnum.h
+
+        src/UI/Style/Styles.cpp
+        src/UI/Style/Styles.h
 
         src/UI/MainPage/MainPageWidget.h
         src/UI/MainPage/MainPageWidget.cpp
@@ -70,48 +90,41 @@ qt_add_executable(fittrack_frontend
         src/frontend_files/user_registration.cpp
         src/frontend_files/user_registration.h
         src/frontend_files/user_registration.ui
+
         src/UI/HomePage/homepage.cpp
         src/UI/HomePage/homepage.h
         src/UI/HomePage/homepage.ui
+
         src/UI/EquipmentPage/equipmentpage.cpp
         src/UI/EquipmentPage/equipmentpage.h
         src/UI/EquipmentPage/equipmentpage.ui
+
         src/UI/EquipmentPage/equipmentitem.cpp
         src/UI/EquipmentPage/equipmentitem.h
         src/UI/EquipmentPage/equipmentitem.ui
+
         src/UI/MenuBar/menubar.cpp
         src/UI/MenuBar/menubar.h
         src/UI/MenuBar/menubar.ui
-        ../shared/src/Structs/Equipment.cpp
-        ../shared/src/Structs/Equipment.h
-        ../shared/src/Util.cpp
-        ../shared/src/Util.h
-        src/Util/DataTypeUtil.cpp
-        src/Util/DataTypeUtil.h
-
-        src/UI/MenuEnum.h
-        src/Modules/EquipmentModule.cpp
-        src/Modules/EquipmentModule.h
 
         src/UI/ResumeWorkout/resumeworkout.cpp
         src/UI/ResumeWorkout/resumeworkout.h
         src/UI/ResumeWorkout/resumeworkout.ui
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.h"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.ui"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.h"
-        "src/UI/AccountPage & Subsequent Dialogs/Change Org_User Name/changeorg.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/Password Dialog/account_password.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.h"
-        "src/UI/AccountPage & Subsequent Dialogs/DelAccount Dialog/deleteaccount_page.cpp"
-        "src/UI/AccountPage & Subsequent Dialogs/account_page.cpp"
 
+        src/UI/AccountPage/account_page.h
+        src/UI/AccountPage/account_page.ui
+        src/UI/AccountPage/PasswordDialog/account_password.cpp
+        src/UI/AccountPage/PasswordDialog/account_password.h
+        src/UI/AccountPage/PasswordDialog/account_password.ui
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.cpp
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.h
+        src/UI/AccountPage/DeleteDialog/deleteaccount_page.ui
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.h
+        src/UI/AccountPage/ChangeOrganizationDialog/changeorganizationdialog.cpp
+        src/UI/AccountPage/account_page.cpp
+        src/Modules/WorkoutPlanModule.cpp
+        src/Modules/WorkoutPlanModule.h
 )
 
 target_link_libraries(fittrack_frontend

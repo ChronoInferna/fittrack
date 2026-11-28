@@ -11,6 +11,8 @@
 #include "../UI/MenuBar/menubar.h"
 #include "../UI/EquipmentPage/equipmentpage.h"
 #include "../UI/HomePage/homepage.h"
+#include "../UI/AccountPage/account_page.h"
+#include "../UI/ResumeWorkout/resumeworkout.h"
 #include "../UI/MenuEnum.h"
 #include "loginwindow.h"
 #include "user_registration.h"
@@ -29,9 +31,12 @@ public:
   [[nodiscard]] User_Registration* userRegistrationWindow() const { return _userRegistrationWindow; }
   [[nodiscard]] EquipmentPage* equipmentPage() const { return _equipmentPage; }
   [[nodiscard]] HomePage* homePage() const { return _homePage; }
+  [[nodiscard]] account_page* accountPage() const { return _accountPage; }
+  [[nodiscard]] ResumeWorkout* resumeWorkout() const { return _resumeWorkout; }
 
   MenuType GetCurrentMenu() {return _activeMenu; }
   void SetCurrentMenu(MenuType type);
+  void RefreshAccountPage();
 
 public slots:
   void profileTButton_click();
@@ -53,6 +58,8 @@ private:
 
   EquipmentPage* _equipmentPage;
   HomePage* _homePage;
+  account_page* _accountPage;
+  ResumeWorkout* _resumeWorkout;
 };
 
 #endif // MAINWINDOW_H

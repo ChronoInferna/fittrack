@@ -5,8 +5,11 @@
 #include <QDialog>
 
 #include "../../../shared/src/Structs/User.h"
+
 #include "user_registration.h"
 #include "mainwindow.h"
+
+#include "../UI/Style/Styles.h"
 
 #include "../App.h"
 
@@ -17,6 +20,15 @@ LoginWindow::LoginWindow(QWidget *parent)
 
   setWindowTitle(QString("Log In"));
 
+  setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint);
+
+  auto pal = GetStandardPalette();
+  pal.setColor(QPalette::Window, QColor::fromRgb(0, 0, 0, 0));
+  setPalette(pal);
+
+  setLayout(ui->frameLayout);
+  ui->frame->setPalette(GetStandardPalette());
+  ui->frame->setLayout(ui->mainLayout);
   HideErrors();
 
   connect(ui->login_login_pushbutton, &QPushButton::clicked, this, &LoginWindow::loginButton_click);

@@ -1,7 +1,3 @@
-//
-// Created by dougl on 11/8/2026.
-//
-
 #ifndef FITTRACK_EQUIPMENTMODULE_H
 #define FITTRACK_EQUIPMENTMODULE_H
 
@@ -16,7 +12,7 @@ class EquipmentModule {
 public:
   EquipmentModule();
 
-  void LoadEquipmentData(const User& user); //This should require authorization
+  void LoadEquipmentData(const User& user);
   void SendEquipmentData() const;
 
   std::map<EquipmentType, Equipment> GetEquipmentData() { return _equipmentData; }

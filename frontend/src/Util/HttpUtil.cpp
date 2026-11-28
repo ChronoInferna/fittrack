@@ -1,32 +1,22 @@
 #include "HttpUtil.h"
 
-#include <utility>
-
-#include <QUrl>
-#include <QJsonObject>
-#include <QJsonValue>
-#include <QNetworkRequest>
-#include <QVariant>
-
 #include <emscripten/val.h>
 
-QJsonObject MapToJson(std::map<QString, QString> in) {
-  auto result = QJsonObject();
-
-  for (const auto &[k, v] : in) {
-    result[k] = v;
-  }
-
-  return result;
-}
+#include <QUrl>
+#include <QJsonValue>
 
 QUrl GetHost() {
-  //Currently relies on hardcoded host. This could probably be changed...
-  const auto host = QString::fromStdString("127.0.0.1");
-  const auto port = 8080;
+  //https://forum.qt.io/topic/121720/get-url-local-ip-in-qt-wasm/3
+  const emscripten::val location = emscripten::val::global("location");
+  const auto host = QString::fromStdString(location["hostname"].as<std::string>());
+  const auto proto = QString::fromStdString(location["protocol"].as<std::string>()).remove(':');
+  const auto portStr = location["port"].as<std::string>();
 
   auto url = QUrl();
+  url.setScheme(proto.isEmpty() ? QStringLiteral("https") : proto);
   url.setHost(host);
-  url.setPort(port);
+  if (!portStr.empty()) {
+    url.setPort(std::stoi(portStr));
+  }
   return url;
 }
