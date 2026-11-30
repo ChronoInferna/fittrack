@@ -26,6 +26,7 @@ public:
   void HideErrors();
   void ShowLogInError();
   void ShowGeneralError();
+  void ClearFields();
 
 private:
   Ui::LoginWindow *ui;

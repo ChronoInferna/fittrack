@@ -24,6 +24,7 @@ public:
   void ShowUsernameAlreadyExists();
   void ShowPasswordsAreNotTheSame();
   void ShowGeneralError();
+  void ClearFields();
 
 public slots:
   void UserButton_clicked();

@@ -1,0 +1,16 @@
+.git
+.venv
+.cache
+.idea
+.qtcreator
+build
+Build
+build-*
+cmake-build*
+CMakeUserPresets.json
+compile_commands.json
+drogon.log
+uploads
+Testing
+assets/server.crt
+assets/server.key

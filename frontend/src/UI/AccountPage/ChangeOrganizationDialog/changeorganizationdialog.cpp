@@ -44,6 +44,7 @@ void changeOrg::save_clicked() {
   App::Get()->mainWindow()->RefreshAccountPage();
 
   this->close();
+  ClearFields();
 }
 
 void changeOrg::EditFields() {
@@ -56,5 +57,10 @@ void changeOrg::EditFields() {
 void changeOrg::cancel_clicked() {
     //closes window
     this->close();
+    ClearFields();
 }
 
+void changeOrg::ClearFields() {
+  ui->orgLineEdit->clear();
+  EditFields();
+}

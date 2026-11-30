@@ -138,7 +138,6 @@ void WorkoutPlanModule::SkipWorkout() {
   Exercise toSkip = *exercises.begin();
   exercises.erase(exercises.begin());
 
-  gym = "UserB";
   json["gym"] = gym;
   json["exercise"] = toSkip.id.c_str();
 
@@ -166,7 +165,7 @@ void WorkoutPlanModule::SkipWorkout() {
 
       const auto jsonObject = returnedJson.object();
 
-      auto exs = ReadJsonAsExerciseArray(jsonObject);
+      auto exs = ReadJsonAsExerciseArray(jsonObject["options"]);
       if (!exs.empty()) {
         auto ex = *exs.begin();
         exercises.insert(exercises.begin(), ex);
@@ -188,4 +187,9 @@ void WorkoutPlanModule::SkipWorkout() {
 void WorkoutPlanModule::EndWorkoutPlan() {
   hasWorkoutPlan = false;
   App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
+}
+
+void WorkoutPlanModule::EraseAllData() {
+  hasWorkoutPlan = false;
+  exercises.clear();
 }

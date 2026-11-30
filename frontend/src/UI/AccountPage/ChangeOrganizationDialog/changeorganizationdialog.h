@@ -27,6 +27,7 @@ public:
     void cancel_clicked();
 
     void EditFields();
+    void ClearFields();
 
 private:
     Ui::ChangeOrganizationDialog *ui;

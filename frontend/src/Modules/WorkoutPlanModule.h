@@ -37,6 +37,9 @@ public:
   void SkipWorkout();
 
   void EndWorkoutPlan();
+
+  ///Erases state for the next user
+  void EraseAllData();
 };
 
 #endif // FITTRACK_WORKOUTPLANMODULE_H

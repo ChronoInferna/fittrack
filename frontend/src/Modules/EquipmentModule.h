@@ -20,6 +20,9 @@ public:
   void SetEquipmentDataMap(std::map<EquipmentType, Equipment> map);
   void SetEquipmentData(Equipment data);
   void EraseEquipmentData(EquipmentType type);
+
+  ///Erases state for the next user
+  void EraseAllData();
 };
 
 #endif // FITTRACK_EQUIPMENTMODULE_H

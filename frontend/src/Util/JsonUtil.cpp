@@ -83,7 +83,11 @@ QJsonObject ToJson(const std::map<EquipmentType, Equipment>& equipment) {
 }
 
 std::vector<Exercise> ReadJsonAsExerciseArray(QJsonObject json) {
-  QJsonArray array = json["exercises"].toArray();
+  return ReadJsonAsExerciseArray(json["exercises"]);
+}
+
+std::vector<Exercise> ReadJsonAsExerciseArray(const QJsonValue& json) {
+  QJsonArray array = json.toArray();
   std::vector<Exercise> res;
 
   for (const auto val : array) {

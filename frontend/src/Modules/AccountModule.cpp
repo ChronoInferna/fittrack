@@ -38,6 +38,7 @@ void AccountModule::AttemptLogIn(const User &user) {
       //Set a bunch of stuff
         App::Get()->moduleController()->accountModule()->LogIn(readUser);
         App::Get()->mainWindow()->loginWindow()->accept();
+        App::Get()->mainWindow()->loginWindow()->ClearFields();
         App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 
         if (readUser.GetType() == AccountType::gym) {
@@ -70,6 +71,7 @@ void AccountModule::AttemptSignUp(const User &user) {
 
     if (code == 201) { // Successful
       App::Get()->moduleController()->accountModule()->LogIn(user);
+      App::Get()->mainWindow()->userRegistrationWindow()->ClearFields();
       App::Get()->mainWindow()->userRegistrationWindow()->accept();
       App::Get()->mainWindow()->SetCurrentMenu(MenuType::homePage);
 
@@ -103,6 +105,9 @@ void AccountModule::LogOut() {
 
   App::Get()->moduleController()->qnam()->get(request);
   //We aren't going to do anything with this.
+
+  App::Get()->moduleController()->equipmentModule()->EraseAllData();
+  App::Get()->moduleController()->workoutPlanModule()->EraseAllData();
 }
 
 void AccountModule::ChangePassword(const std::string& newPassword) {
