@@ -39,6 +39,7 @@ void account_password::save_clicked() {
   App::Get()->moduleController()->accountModule()->ChangePassword(newp.toStdString());
 
   this->close();
+  ClearFields();
 }
 
 void account_password::EditFields() {
@@ -54,8 +55,15 @@ void account_password::EditFields() {
 void account_password::cancel_clicked() {
     //closes window
     this->close();
+  ClearFields();
 }
 
 account_password::~account_password() {
     delete ui;
+}
+
+void account_password::ClearFields() {
+  ui->newPass->clear();
+  ui->confirmNewPass->clear();
+  EditFields();
 }

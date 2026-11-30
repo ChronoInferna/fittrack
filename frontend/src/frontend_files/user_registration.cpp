@@ -84,6 +84,7 @@ void User_Registration::EditFields() {
 void User_Registration::cancelbutton_click(){
   HideErrors();
   this->close();
+  ClearFields();
 }
 
 void User_Registration::UserButton_clicked() {
@@ -106,6 +107,14 @@ void User_Registration::HideErrors() {
   ui->username_error->setVisible(false);
   ui->password_error->setVisible(false);
   ui->general_error->setVisible(false);
+}
+
+void User_Registration::ClearFields() {
+  ui->username_lineEdit->clear();
+  ui->password_lineEdit->clear();
+  ui->organization_lineEdit->clear();
+  ui->confirm_password_lineEdit->clear();
+  EditFields();
 }
 
 void User_Registration::ShowUsernameAlreadyExists() {

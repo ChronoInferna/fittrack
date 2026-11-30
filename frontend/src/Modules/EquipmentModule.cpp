@@ -89,3 +89,7 @@ void EquipmentModule::EraseEquipmentData(EquipmentType type) {
 
   SendEquipmentData();
 }
+
+void EquipmentModule::EraseAllData() {
+  _equipmentData.clear();
+}

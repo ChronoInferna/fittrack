@@ -26,6 +26,8 @@ QJsonObject ToJson(const std::map<EquipmentType, Equipment>& equipment);
 
 std::vector<Exercise> ReadJsonAsExerciseArray(QJsonObject json);
 
+std::vector<Exercise> ReadJsonAsExerciseArray(const QJsonValue& json);
+
 Exercise ReadJsonAsExercise(QJsonObject json);
 
 std::vector<std::string> ReadJsonAsStringArray(const QJsonValue& json);

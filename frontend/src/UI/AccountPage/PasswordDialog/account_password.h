@@ -23,6 +23,8 @@ public:
     void cancel_clicked();
     void EditFields();
 
+    void ClearFields();
+
 private:
     Ui::account_password *ui;
 };
