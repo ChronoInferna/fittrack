@@ -1,5 +1,15 @@
 # FitTrack
 
+## Downloading
+
+Download via git:
+
+```bash
+git clone https://github.com/ChronoInferna/fittrack --config core.autocrlf=input
+```
+
+The configuration setting prevents a build crash on Windows.
+
 ## Running with Docker Compose
 
 Build and start the database and FitTrack server in the background:
