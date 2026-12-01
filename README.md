@@ -42,7 +42,7 @@ Usually, if you click the right buttons, browsers will allow access.
 
 The program is incompatible with certain browsers.
 Known compatible browsers:
-  - Firefox (Windows, MacOS)
+  - Firefox (Windows, Linux)
   - Safari (iOS)
 
 Chrome on iOS is known to be incompatible with the user interface.
